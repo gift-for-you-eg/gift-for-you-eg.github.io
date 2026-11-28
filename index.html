@@ -265,6 +265,7 @@
   .setup.show{display:block;animation:fadeUp .7s ease both}
   .setup h1{font-family:var(--font-serif);font-size:30px;text-align:center;margin:10px 0 6px;
     background:linear-gradient(180deg,#fff7f4,var(--rose-soft) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hrt{width:20px;height:18px;fill:var(--rose);vertical-align:-2px}
   .setup .sub{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 20px}
   .fcard{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);
     border-radius:22px;padding:18px 16px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
@@ -336,7 +337,7 @@
 
 <!-- ====================== الإعداد ====================== -->
 <div class="setup" id="setup">
-  <h1>اعمل موقع هدية 💌</h1>
+  <h1>اكتب حكاية حبنا <svg class="hrt"><use href="#heartShape"/></svg></h1>
   <p class="sub">املا البيانات دي وهيطلعلك موقع رومانسي بباسورد، رسالة، عداد أيام وصور، باسمك إنت. كله بيتحفظ على موبايلك بس.</p>
 
   <div class="fcard">
@@ -397,7 +398,7 @@
 
 <div class="modal" id="shareModal">
   <div class="mbox">
-    <h3>لينك الهدية 🎁</h3>
+    <h3>لينك الهدية <svg class="hrt"><use href="#heartShape"/></svg></h3>
     <p>انسخ اللينك وابعته لحبيبك، وابعتله الباسورد معاه. هيفتح الموقع على موبايله بنفس اللي عملته.</p>
     <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 10px;color:var(--cream)"><input type="checkbox" id="withPhotos" checked style="width:auto"> ضيف الصور في اللينك (بتصغر جدا)</label>
     <input type="text" id="shareUrl" readonly>
@@ -412,7 +413,7 @@
 <div class="lock hidden" id="lock">
   <div class="lock-card" id="lockCard">
     <div class="lock-seal"><svg><use href="#heartShape"/></svg></div>
-    <h1 id="lockTitle">في حاجة مستنياكي 💌</h1>
+    <h1 id="lockTitle">في حاجة مستنياكي</h1>
     <p class="hint" id="hint"></p>
     <div class="dots" id="dots"></div>
     <div class="pad" id="pad"></div>
@@ -1089,7 +1090,7 @@ $('shareBtn').addEventListener('click',()=>{
   $('shareModal').classList.add('show'); refreshShare();
   if(navigator.share) $('nativeShare').style.display='block';
 });
-$('nativeShare').addEventListener('click',()=>{ navigator.share({title:'هدية ليكي 💌',url:$('shareUrl').value}).catch(()=>{}); });
+$('nativeShare').addEventListener('click',()=>{ navigator.share({title:'هدية ليكي',url:$('shareUrl').value}).catch(()=>{}); });
 $('copyBtn').addEventListener('click',async()=>{
   const inp=$('shareUrl');
   try{ await navigator.clipboard.writeText(inp.value); }catch(e){ inp.select(); inp.setSelectionRange(0,99999); document.execCommand('copy'); }
