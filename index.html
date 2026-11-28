@@ -128,17 +128,17 @@
   .hero .from{font-size:12.5px;color:var(--muted);letter-spacing:.16em;margin-bottom:34px}
 
   .counter{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%;max-width:420px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;max-width:420px;
     margin-bottom:14px;
   }
   .cell{
     background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.11);border-radius:18px;
-    padding:13px 4px 11px;text-align:center;
+    padding:11px 3px 9px;text-align:center;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
   }
   .cell b{
-    display:block;font-size:clamp(19px,5.4vw,25px);font-weight:600;
+    display:block;font-size:clamp(17px,4.9vw,22px);font-weight:600;
     font-variant-numeric:tabular-nums;color:#fff6f3;letter-spacing:.5px;
   }
   .cell span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.06em}
@@ -270,11 +270,15 @@
   .fcard h3{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--rose-soft)}
   .fcard label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 5px}
   .fcard label:first-of-type{margin-top:0}
-  .setup input[type=text],.setup input[type=tel],.setup input[type=date],.setup textarea{
+  .setup input[type=text],.setup input[type=tel],.setup select,.setup textarea{
     width:100%;font-family:var(--font-ui);font-size:16px;color:var(--cream);background:rgba(0,0,0,.28);
     border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;outline:none;direction:rtl}
   .setup input:focus,.setup textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(232,160,168,.18)}
-  .setup input[type=date]{color-scheme:dark;text-align:right}
+  .setup select{color-scheme:dark;text-align:center;text-align-last:center;padding:12px 6px}
+  .daterow{display:grid;grid-template-columns:1fr 1.3fr 1.15fr;gap:8px}
+  .daterow select{width:100%}
+  .dpreview{font-size:12.5px;color:var(--rose-soft);margin-top:10px;line-height:1.8;min-height:22px}
+  .dpreview b{color:#fff6f3;font-weight:600}
   .setup textarea{min-height:170px;line-height:1.9;resize:vertical;font-family:var(--font-serif);font-size:18px}
   .setup input.pw{letter-spacing:.5em;text-align:center;direction:ltr}
   .setup ::placeholder{color:rgba(246,201,204,.35)}
@@ -352,8 +356,13 @@
 
   <div class="fcard">
     <h3>العداد</h3>
-    <label for="fDate">العداد يبدأ من أنهي يوم؟</label>
-    <input type="date" id="fDate">
+    <label for="fDay">العداد يبدأ من أنهي يوم؟</label>
+    <div class="daterow">
+      <select id="fDay" aria-label="اليوم"><option value="">يوم</option></select>
+      <select id="fMonth" aria-label="الشهر"><option value="">شهر</option></select>
+      <select id="fYear" aria-label="السنة"><option value="">سنة</option></select>
+    </div>
+    <div class="dpreview" id="dPreview"></div>
     <label for="fSince">الكلمة قبل التاريخ</label>
     <input type="text" id="fSince" maxlength="20" value="من يوم">
   </div>
@@ -426,8 +435,10 @@
 
     <div class="counter">
       <div class="cell"><b id="cD">0</b><span>يوم</span></div>
+      <div class="cell"><b id="cM">0</b><span>شهر</span></div>
+      <div class="cell"><b id="cY">0</b><span>سنة</span></div>
       <div class="cell"><b id="cH">0</b><span>ساعة</span></div>
-      <div class="cell"><b id="cM">0</b><span>دقيقة</span></div>
+      <div class="cell"><b id="cMin">0</b><span>دقيقة</span></div>
       <div class="cell"><b id="cS">0</b><span>ثانية</span></div>
     </div>
     <div class="since" id="sinceLine"></div>
@@ -636,19 +647,26 @@ function startSite(){
   document.getElementById('footName').textContent = 'اتعمل بحب • '+CFG.sigName;
   document.getElementById('gallerySub').textContent = CFG.gallerySub || "";
 
-  const body=document.getElementById('letterBody');
-  CFG.letter.forEach(t=>{
-    const p=document.createElement('p'); p.textContent=t; body.appendChild(p);
-  });
+  // العداد: يتشغل الأول عشان يظهر مهما حصل
+  try{
+    let sd=new Date(CFG.startDate);
+    if(isNaN(sd)){ CFG.startDate=new Date().toISOString(); sd=new Date(CFG.startDate); }
+    const fmt=sd.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('sinceLine').textContent = fmt ? ((CFG.sinceLabel||'من يوم')+" "+fmt) : "";
+    tickCounter(); setInterval(tickCounter,1000);
+  }catch(e){}
 
-  // التاريخ
-  const d=new Date(CFG.startDate);
-  const fmt = isNaN(d) ? "" : d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('sinceLine').textContent = fmt ? (CFG.sinceLabel+" "+fmt) : "";
+  try{
+    const body=document.getElementById('letterBody');
+    (CFG.letter||[]).forEach(t=>{
+      const p=document.createElement('p'); p.textContent=t; body.appendChild(p);
+    });
+  }catch(e){}
 
   // الصور
+  try{
   const shots=document.getElementById('shots');
-  CFG.photos.forEach(ph=>{
+  (CFG.photos||[]).forEach(ph=>{
     const card=document.createElement('div'); card.className='polaroid';
     const box=document.createElement('div'); box.className='ph';
     if(ph.src){
@@ -663,25 +681,38 @@ function startSite(){
     card.appendChild(box); card.appendChild(cap); shots.appendChild(card);
   });
 
-  tickCounter(); setInterval(tickCounter,1000);
+  }catch(e){}
   observeReveals();
   setupMusic();
   showTip();
 }
 
 /* ================= العداد ================= */
+function breakdown(startDate, now){
+  now=now||new Date();
+  const start=new Date(startDate);
+  let y=0,mo=0,d=0,h=0,mi=0,se=0;
+  if(!isNaN(start) && now>start){
+    y=now.getFullYear()-start.getFullYear();
+    mo=now.getMonth()-start.getMonth();
+    d=now.getDate()-start.getDate();
+    h=now.getHours()-start.getHours();
+    mi=now.getMinutes()-start.getMinutes();
+    se=now.getSeconds()-start.getSeconds();
+    if(se<0){ se+=60; mi--; }
+    if(mi<0){ mi+=60; h--; }
+    if(h<0){ h+=24; d--; }
+    if(d<0){ mo--; d+=new Date(now.getFullYear(),now.getMonth(),0).getDate(); }
+    if(mo<0){ y--; mo+=12; }
+    if(y<0){ y=0; mo=0; d=0; h=0; mi=0; se=0; }
+  }
+  return {y:y,mo:mo,d:d,h:h,mi:mi,se:se};
+}
 function tickCounter(){
-  const start=new Date(CFG.startDate).getTime();
-  let diff=Date.now()-start;
-  if(isNaN(diff)||diff<0) diff=0;
-  const s=Math.floor(diff/1000);
-  const days=Math.floor(s/86400);
-  const h=Math.floor(s%86400/3600);
-  const m=Math.floor(s%3600/60);
-  const sec=s%60;
-  const set=(id,v)=>{const el=document.getElementById(id); if(el.textContent!==String(v)) el.textContent=v;};
-  set('cD',days); set('cH',String(h).padStart(2,'0'));
-  set('cM',String(m).padStart(2,'0')); set('cS',String(sec).padStart(2,'0'));
+  const t=breakdown(CFG.startDate);
+  const set=(id,v)=>{const el=document.getElementById(id); if(el&&el.textContent!==String(v)) el.textContent=v;};
+  set('cY',t.y); set('cM',t.mo); set('cD',t.d);
+  set('cH',String(t.h).padStart(2,'0')); set('cMin',String(t.mi).padStart(2,'0')); set('cS',String(t.se).padStart(2,'0'));
 }
 
 /* ================= ظهور العناصر ================= */
@@ -883,15 +914,68 @@ function shrink(file){
     img.src=url;
   });
 }
+const MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function buildDateSelects(){
+  const dS=$('fDay'), mS=$('fMonth'), yS=$('fYear');
+  if(mS.options.length<=1){
+    MONTHS_AR.forEach((n,i)=>{ const o=document.createElement('option'); o.value=String(i+1); o.textContent=n; mS.appendChild(o); });
+    const thisYear=new Date().getFullYear();
+    for(let y=thisYear;y>=1990;y--){ const o=document.createElement('option'); o.value=String(y); o.textContent=String(y); yS.appendChild(o); }
+    mS.addEventListener('change',()=>{fillDays();updatePreview();});
+    yS.addEventListener('change',()=>{fillDays();updatePreview();});
+    dS.addEventListener('change',updatePreview);
+  }
+  fillDays();
+}
+function fillDays(){
+  const dS=$('fDay'), mS=$('fMonth'), yS=$('fYear');
+  const mo=parseInt(mS.value||'1',10), yr=parseInt(yS.value||String(new Date().getFullYear()),10);
+  const max=new Date(yr,mo,0).getDate();
+  const cur=parseInt(dS.value||'',10);
+  if(dS.options.length-1!==max){
+    while(dS.options.length>1) dS.remove(1);
+    for(let i=1;i<=max;i++){ const o=document.createElement('option'); o.value=String(i); o.textContent=String(i); dS.appendChild(o); }
+  }
+  if(cur && cur<=max) dS.value=String(cur);
+}
+function updatePreview(){
+  const el=$('dPreview'); if(!el) return;
+  const v=getDateValue();
+  if(!v){ el.textContent='اختار اليوم والشهر والسنة عشان تشوف شكل العداد.'; return; }
+  const t=breakdown(v+'T00:00:00');
+  const fmt=new Date(v+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  el.innerHTML='العداد هيبدأ من <b>'+fmt+'</b> وهيظهر: <b>'+t.y+' سنة · '+t.mo+' شهر · '+t.d+' يوم</b> + الساعة والدقيقة والثانية';
+}
+function setDateValue(iso){
+  buildDateSelects();
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');
+  if(!m){ return; }
+  $('fYear').value=m[1]; $('fMonth').value=String(parseInt(m[2],10)); fillDays();
+  $('fDay').value=String(parseInt(m[3],10));
+  updatePreview();
+}
+function getDateValue(){
+  const d=$('fDay').value, m=$('fMonth').value, y=$('fYear').value;
+  if(!d||!m||!y) return '';
+  const p=n=>String(n).padStart(2,'0');
+  return y+'-'+p(m)+'-'+p(d);
+}
+function showErr(m){
+  const e=$('setupErr'); e.textContent=m;
+  try{ e.scrollIntoView({behavior:'smooth',block:'center'}); }catch(_){}
+  return m;
+}
 function fillForm(d){
   $('fTo').value=d.herName||''; $('fFrom').value=(d.sigName||'');
-  $('fHint').value=d.hint||''; $('fDate').value=(d.startDate||'').slice(0,10);
+  $('fHint').value=d.hint||''; setDateValue(d.startDate||'');
   $('fSince').value=d.sinceLabel||'من يوم'; $('fLetter').value=(d.letter||[]).join('\n');
   $('fOutro').value=d.outroText||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):'';
   (d.photos||[]).forEach((p,i)=>{ if(i<6){ photoData[i]=p.src||null; capData[i]=p.caption||''; } });
 }
 function showSetup(edit){
   setupEl.classList.add('show'); lockEl.classList.add('hidden');
+  buildDateSelects();
+  updatePreview();
   buildSlots();
   if(edit) $('cancelEdit').style.display='block';
   window.scrollTo(0,0);
@@ -899,14 +983,14 @@ function showSetup(edit){
 $('saveBtn').addEventListener('click',()=>{
   const err=$('setupErr'); err.textContent='';
   const to=$('fTo').value.trim(), from=$('fFrom').value.trim(), pw=$('fPw').value.replace(/\D/g,''),
-        date=$('fDate').value, letter=$('fLetter').value.split('\n').map(x=>x.trim()).filter(Boolean);
+        date=getDateValue(), letter=$('fLetter').value.split('\n').map(x=>x.trim()).filter(Boolean);
   const editing=!!localStorage.getItem(LS_KEY);
   const old=editing?JSON.parse(localStorage.getItem(LS_KEY)):null;
-  if(!to) return err.textContent='اكتب اسم حبيبك أو حبيبتك.';
-  if(!from) return err.textContent='اكتب اسمك.';
-  if(pw.length<4 && !(old && !pw)) return err.textContent='الباسورد لازم يكون من 4 لـ 6 أرقام.';
-  if(!date) return err.textContent='اختار تاريخ العداد.';
-  if(!letter.length) return err.textContent='اكتب الرسالة.';
+  if(!to) return showErr('اكتب اسم حبيبك أو حبيبتك.');
+  if(!from) return showErr('اكتب اسمك.');
+  if(pw.length<4 && !(old && !pw)) return showErr('الباسورد لازم يكون من 4 لـ 6 أرقام.');
+  if(!date) return showErr('اختار يوم وشهر وسنة العداد.');
+  if(!letter.length) return showErr('اكتب الرسالة.');
   const photos=[];
   for(let i=0;i<6;i++){
     if(photoData[i]||capData[i]) photos.push({src:photoData[i]||'',caption:capData[i]||''});
@@ -918,7 +1002,7 @@ $('saveBtn').addEventListener('click',()=>{
     letter, photos, outroText:$('fOutro').value.trim(), yt:ytId($('fSong').value)
   };
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
-  catch(e){ return err.textContent='الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'; }
+  catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
   history.replaceState(null,'',location.pathname); location.reload();
 });
 $('demoBtn').addEventListener('click',()=>{ setupEl.classList.remove('show'); CFG=DEMO_CFG; MODE='demo'; initLock(); $('mkown').style.display='block'; });
