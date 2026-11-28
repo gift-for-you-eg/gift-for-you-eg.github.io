@@ -248,6 +248,7 @@
   #musicBtn:not(.playing) .off{display:grid}
   #musicBtn:not(.playing) .eq{display:none}
   #musicBtn .off svg{width:20px;height:20px;fill:var(--rose-soft)}
+  #ytHost{position:fixed;left:-9999px;top:0;width:240px;height:200px;overflow:hidden;pointer-events:none;z-index:-1;opacity:.01}
   .tip{
     position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:18px;z-index:9;
     background:rgba(20,10,16,.85);border:1px solid rgba(255,255,255,.12);
@@ -488,6 +489,7 @@
 </button>
 <div class="tip" id="tip">شغّل اللحن</div>
 <audio id="audio" loop preload="none"></audio>
+<div id="ytHost" aria-hidden="true"></div>
 
 <script>
 /* ============================================================
@@ -726,32 +728,87 @@ function observeReveals(){
 /* ================= الموسيقى ================= */
 const musicBtn=document.getElementById('musicBtn');
 const audio=document.getElementById('audio');
-let synth=null, playing=false, ytOn=false;
+let synth=null, playing=false, ytPlayer=null, ytReady=false, ytFailed=false, ytApi=null;
 
+/* يوتيوب بيشتغل جوه الصفحة نفسها (مشغل مخفي)، من غير ما يفتح أي تطبيق تاني */
+function loadYTApi(){
+  if(window.YT && window.YT.Player) return Promise.resolve();
+  if(!ytApi){
+    ytApi=new Promise(function(res){
+      const prev=window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady=function(){ try{ if(prev) prev(); }catch(e){} res(); };
+      const sc=document.createElement('script');
+      sc.src='https://www.youtube.com/iframe_api';
+      sc.onerror=function(){ res(); };
+      document.head.appendChild(sc);
+    });
+  }
+  return ytApi;
+}
+function prepareYT(id){
+  if(!id) return;
+  loadYTApi().then(function(){
+    if(!(window.YT && window.YT.Player) || ytPlayer) return;
+    const host=document.getElementById('ytHost');
+    if(!host) return;
+    let box=document.getElementById('ytPlayerEl');
+    if(!box){ box=document.createElement('div'); box.id='ytPlayerEl'; host.appendChild(box); }
+    try{
+      ytPlayer=new window.YT.Player('ytPlayerEl',{
+        height:'200', width:'240', videoId:id,
+        playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,loop:1,playlist:id,rel:0,modestbranding:1,iv_load_policy:3,fs:0},
+        events:{
+          onReady:function(){ ytReady=true; },
+          onError:function(){ ytFailed=true; },
+          onStateChange:function(e){
+            if(e.data===1){ playing=true; musicBtn.classList.add('playing'); }
+            if(e.data===0){ try{ ytPlayer.seekTo(0); ytPlayer.playVideo(); }catch(_){} }
+          }
+        }
+      });
+    }catch(e){ ytFailed=true; }
+  });
+}
+function playingTip(){
+  const t=document.getElementById('tip');
+  if(!t) return;
+  t.textContent='الموسيقى شغالة ♪';
+  t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); },2600);
+}
 function setupMusic(){
   if(CFG.song){ audio.src=CFG.song; }
   musicBtn.classList.add('show');
   musicBtn.addEventListener('click',toggleMusic);
+  if(CFG.yt){ prepareYT(CFG.yt); }   /* نجهزه بدري عشان أول دوسة تشغله على طول */
 }
 async function toggleMusic(){
   if(playing){ stopMusic(); return; }
-  let ok=false;
-  if(CFG.yt){
-    const f=document.createElement('iframe'); f.id='ytf'; f.allow='autoplay; encrypted-media';
-    f.style.cssText='position:fixed;bottom:0;left:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none';
-    f.src='https://www.youtube.com/embed/'+CFG.yt+'?autoplay=1&loop=1&playlist='+CFG.yt+'&playsinline=1';
-    document.body.appendChild(f); ok=true; ytOn=true;
+  if(CFG.yt && !ytFailed){
+    if(ytPlayer && ytReady){
+      try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){ ytFailed=true; }
+      if(!ytFailed){ playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip(); return; }
+    }else{
+      prepareYT(CFG.yt);
+      playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip();
+      setTimeout(function(){
+        if(playing && ytPlayer && ytReady && !ytFailed){
+          try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){}
+        }
+      },1200);
+      return;
+    }
   }
-  if(!ok && CFG.song){
-    try{ await audio.play(); ok=true; }catch(e){ ok=false; }
+  if(CFG.song){
+    try{ await audio.play(); playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip(); return; }catch(e){}
   }
-  if(!ok){ startSynth(); ok=true; }
-  playing=true; musicBtn.classList.add('playing'); hideTip();
+  startSynth(); playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip();
 }
 function stopMusic(){
   playing=false; musicBtn.classList.remove('playing');
   try{ audio.pause(); }catch(e){}
-  const yf=document.getElementById('ytf'); if(yf){ yf.remove(); ytOn=false; }
+  try{ if(ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); }catch(e){}
+  const yf=document.getElementById('ytf'); if(yf){ yf.remove(); }
   if(synth){ synth.stop(); synth=null; }
 }
 
