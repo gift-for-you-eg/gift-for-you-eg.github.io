@@ -221,6 +221,9 @@
   @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.11)}24%{transform:scale(1)}36%{transform:scale(1.07)}48%{transform:scale(1)}}
   .taps{font-size:12.5px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
   .taps b{color:var(--rose-soft);font-weight:600}
+  .surprise{margin-top:16px;font-size:21px;font-weight:700;color:var(--rose-soft);opacity:0;transform:scale(.5);transition:opacity .55s,transform .55s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+  .surprise.show{opacity:1;transform:scale(1)}
+  .surprise .hrt{width:24px;height:22px;fill:var(--rose);vertical-align:-4px;animation:beat 1.6s ease-in-out infinite}
 
   footer{
     text-align:center;font-size:11px;color:rgba(246,201,204,.38);
@@ -375,6 +378,8 @@
     <textarea id="fLetter" placeholder="حبيبتي،&#10;من أول يوم عرفتك فيه والدنيا بقت أحلى..."></textarea>
     <label for="fOutro">آخر جملة في الصفحة (اختياري)</label>
     <input type="text" id="fOutro" maxlength="90" placeholder="وكل ده نقطة صغيرة في بحر حبي ليكي">
+    <label for="fSurprise">جملة المفاجأة (بتظهر لما تدوس على القلب الكبير في الآخر)</label>
+    <input type="text" id="fSurprise" maxlength="90" placeholder="بحبك يا أغلى من عمري" autocomplete="off">
   </div>
 
   <div class="fcard">
@@ -475,6 +480,7 @@
       <svg><use href="#heartShape"/></svg>
     </button>
     <div class="taps">دوس على القلب • <b id="tapCount">0</b> قلب</div>
+    <div class="surprise" id="surprise"><span id="surpriseText">بحبك يا أغلى من عمري</span> <svg class="hrt"><use href="#heartShape"/></svg></div>
     <div class="tools" id="tools" style="display:none">
       <button class="btn" id="shareBtn" type="button">📤 ابعت الهدية</button>
       <button class="btn ghost" id="editBtn" type="button" style="margin-top:0">✏️ عدّل</button>
@@ -560,7 +566,7 @@ function normalize(d){
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
     startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
-    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', song:'', yt:d.yt||''
+    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||''
   };
 }
 const DEMO_CFG = normalize(Object.assign({},DEMO,{pwh:hashPw('2001'),pwlen:4,
@@ -647,6 +653,7 @@ function startSite(){
   document.getElementById('fromLine').textContent = CFG.fromLine;
   document.getElementById('sigName').textContent = CFG.sigName;
   document.getElementById('outroText').textContent = CFG.outroText;
+  document.getElementById('surpriseText').textContent = CFG.surprise || 'بحبك يا أغلى من عمري';
   document.getElementById('footName').textContent = 'اتعمل بحب • '+CFG.sigName;
   document.getElementById('gallerySub').textContent = CFG.gallerySub || "";
 
@@ -915,6 +922,8 @@ requestAnimationFrame(loop);
 let taps=0;
 document.getElementById('bigHeart').addEventListener('click',()=>{
   taps++; document.getElementById('tapCount').textContent=taps;
+  const sp=document.getElementById('surprise');
+  if(sp){ sp.classList.remove('show'); void sp.offsetWidth; sp.classList.add('show'); }
   for(let i=0;i<10;i++){
     const s=.9+Math.random()*2;
     parts.push({x:W/2+(Math.random()-.5)*70, y:H*.72, s,
@@ -1027,7 +1036,7 @@ function fillForm(d){
   $('fTo').value=d.herName||''; $('fFrom').value=(d.sigName||'');
   $('fHint').value=d.hint||''; setDateValue(d.startDate||'');
   $('fSince').value=d.sinceLabel||'من يوم'; $('fLetter').value=(d.letter||[]).join('\n');
-  $('fOutro').value=d.outroText||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):'';
+  $('fOutro').value=d.outroText||''; $('fSurprise').value=d.surprise||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):'';
   (d.photos||[]).forEach((p,i)=>{ if(i<6){ photoData[i]=p.src||null; capData[i]=p.caption||''; } });
 }
 function showSetup(edit){
@@ -1057,7 +1066,7 @@ $('saveBtn').addEventListener('click',()=>{
     pwh: pw? hashPw(pw) : old.pwh, pwlen: pw? pw.length : old.pwlen,
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
     startDate:date+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
-    letter, photos, outroText:$('fOutro').value.trim(), yt:ytId($('fSong').value)
+    letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value)
   };
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
