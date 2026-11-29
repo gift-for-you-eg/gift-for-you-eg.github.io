@@ -1878,7 +1878,6 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .addph svg{width:24px;height:24px;fill:none;stroke:#f6c9cc;stroke-width:1.8;stroke-linejoin:round}
 .addph input{display:none}.addph.full{opacity:.5;cursor:default}
 
-/* memories v2: one circular frame per photo, slow zoom + own motion */
 .gallery.mem .shots{display:flex;flex-direction:column;align-items:center;gap:46px;max-width:520px;padding:6px 0 0}
 .gallery.mem .polaroid,.gallery.mem .polaroid.feat,.gallery.mem .polaroid:nth-child(n){--s:min(72vw,270px);position:relative;width:var(--s);max-width:none;margin:0;padding:0;background:none;border-radius:0;box-shadow:none;transform:none;grid-column:auto;animation:mfa 9s ease-in-out infinite}
 .gallery.mem .polaroid.feat{--s:min(84vw,330px)}
@@ -1894,15 +1893,7 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .ph,.gallery.mem .polaroid.feat .ph{width:100%;aspect-ratio:1/1;border-radius:50%;border:0;overflow:hidden;position:relative;
  box-shadow:0 0 0 6px #fff,0 0 0 7.5px rgba(229,138,160,.5),0 0 0 15px rgba(255,255,255,.45),0 26px 44px -20px rgba(150,70,90,.6);
  isolation:isolate}
-.gallery.mem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;animation:kb1 18s ease-in-out infinite alternate;will-change:transform}
-.gallery.mem .polaroid:nth-child(2) .ph img{animation-name:kb2;animation-duration:21s}
-.gallery.mem .polaroid:nth-child(3) .ph img{animation-name:kb3;animation-duration:16s}
-.gallery.mem .polaroid:nth-child(4) .ph img{animation-name:kb2;animation-duration:24s;transform-origin:30% 70%}
-.gallery.mem .polaroid:nth-child(5) .ph img{animation-name:kb1;animation-duration:19s;transform-origin:70% 30%}
-.gallery.mem .polaroid:nth-child(6) .ph img{animation-name:kb3;animation-duration:22s}
-@keyframes kb1{from{transform:scale(1) translate(0,0)}to{transform:scale(1.22) translate(-3%,-2%)}}
-@keyframes kb2{from{transform:scale(1.2) translate(3%,2%)}to{transform:scale(1) translate(0,0)}}
-@keyframes kb3{from{transform:scale(1.05) translate(-2%,3%)}to{transform:scale(1.25) translate(3%,-3%)}}
+.gallery.mem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
 .gallery.mem .ph>svg{width:34%;height:34%;fill:rgba(255,255,255,.9);animation:mpl 3.6s ease-in-out infinite}
 @keyframes mpl{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .gallery.mem .polaroid::after{content:"";position:absolute;top:7%;inset-inline-end:2%;width:26px;height:24px;z-index:2;display:block;left:auto;right:auto;bottom:auto;height:24px;
@@ -1912,7 +1903,6 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 @media(min-width:720px){.gallery.mem .shots{max-width:560px}}
 @media(prefers-reduced-motion:reduce){.gallery.mem .polaroid,.gallery.mem .ph img,.gallery.mem .ph>svg,.gallery.mem .polaroid::after{animation:none!important}}
 
-/* memories v3: film strip, arch frames */
 .gallery.mem .shots{flex-direction:row;align-items:stretch;gap:0;max-width:none;margin:0 -16px;padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#141012;box-shadow:0 18px 36px -22px rgba(60,20,35,.7),inset 0 0 0 1px #000}
 .gallery.mem .shots::-webkit-scrollbar{display:none}
 .gallery.mem .shots .polaroid:nth-child(n){flex:0 0 246px;width:246px;max-width:none;--s:auto;position:relative;display:flex;flex-direction:column;align-items:center;padding:38px 0 26px;margin:0;background:#141012;border-inline:1px solid #2a2024;border-radius:0;box-shadow:none;transform:none;translate:none;animation:none;scroll-snap-align:center}
@@ -1929,7 +1919,6 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e58aa0}
 @media(min-width:900px){.gallery.mem .shots{margin:0 auto;max-width:860px;border-radius:6px}}
 
-/* breathing zoom inside each arch */
 .gallery.mem .ph img{animation:brz 8s ease-in-out infinite!important;transform-origin:50% 55%}
 .gallery.mem .polaroid:nth-child(2) .ph img{animation-duration:9.5s!important;animation-delay:-3s!important}
 .gallery.mem .polaroid:nth-child(3) .ph img{animation-duration:7s!important;animation-delay:-5s!important}
@@ -1941,7 +1930,6 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 
 .gallery.mem .shots .polaroid:nth-child(n)::before,.gallery.mem .shots .polaroid:nth-child(n)::after{transform:none;margin:0;opacity:1;box-shadow:none}
 
-/* memories v4: stacked arches, white frames, no strip */
 .gallery.mem .shots{flex-direction:column;align-items:center;gap:44px;overflow:visible;margin:0 auto;max-width:520px;background:none;box-shadow:none;scroll-snap-type:none;padding:6px 0 0}
 .gallery.mem .shots .polaroid:nth-child(n){flex:none;width:min(74vw,280px);padding:0;background:none;border:0;translate:none;scroll-snap-align:none}
 .gallery.mem .shots .polaroid:nth-child(n):nth-child(even){translate:-9% 0}
@@ -1955,10 +1943,6 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .shots .polaroid:nth-child(n) .dt{color:#b07485}
 .gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e58aa0}
 
-/* memories v5: black arch frames, soft dark shadow only */
-.gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border-color:#0b0709;box-shadow:0 22px 34px -16px rgba(40,15,25,.55)}
-
-/* memories v6: side-by-side arches over a romantic background image */
 .gallery.mem{background:var(--membg,linear-gradient(#3b1f4a,#1d0f2a));color:#fff4ee;box-shadow:0 -18px 40px -22px rgba(0,0,0,.7)}
 .gallery.mem::before{display:none}
 .gallery.mem .sec-title h2{color:#fff4ee;text-shadow:0 2px 14px rgba(0,0,0,.55)}
@@ -1974,6 +1958,24 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .shots .polaroid:nth-child(n) .dt{color:#f6c9cc;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#ffb3c4}
 @media(min-width:900px){.gallery.mem .shots{margin:0 auto;max-width:900px}}
+
+.gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border-color:#050304;box-shadow:0 0 0 1.5px rgba(232,190,128,.9),0 0 0 4px rgba(5,3,4,.55),0 0 26px 2px rgba(255,186,110,.28),0 26px 38px -14px rgba(0,0,0,.85)}
+.gallery.mem .shots .polaroid:nth-child(n) .ph img{filter:contrast(1.1) saturate(.9) sepia(.14) hue-rotate(-8deg) brightness(.95)}
+.gallery.mem .shots .polaroid:nth-child(n) .ph::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(120% 70% at 28% 8%,rgba(255,196,130,.34),transparent 60%),radial-gradient(90% 50% at 80% 100%,rgba(70,120,160,.22),transparent 70%)}
+.gallery.mem .shots .polaroid:nth-child(n) .ph::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 22%,transparent 70%,rgba(0,0,0,.38))}
+.gallery.mem .shots .polaroid:nth-child(n) .meta{padding:22px 4px 0;position:relative}
+.gallery.mem .shots .polaroid:nth-child(n) .meta::before{content:"";display:block;width:34px;height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,#e8be80,transparent)}
+.gallery.mem .shots .polaroid:nth-child(n) .cap{font-size:20px;letter-spacing:.01em;color:#fff1e0;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.gallery.mem .shots .polaroid:nth-child(n) .dt{color:#e8be80;font-size:11px;letter-spacing:.14em;margin-top:6px}
+.gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e8be80;width:9px;height:8px}
+
+.gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border:12px solid transparent;
+ background:linear-gradient(145deg,#fde3e6,#e9a9b8) padding-box,linear-gradient(140deg,#5a4849 0%,#1a1213 28%,#050304 55%,#2e2325 82%,#0c0809 100%) border-box;
+ box-shadow:0 0 0 1.5px rgba(232,190,128,.85),0 0 0 3.5px rgba(5,3,4,.6),0 0 28px 2px rgba(255,186,110,.26),0 30px 34px -14px rgba(0,0,0,.9),0 10px 14px -6px rgba(0,0,0,.7)}
+.gallery.mem .shots .polaroid:nth-child(n) .ph::after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 14px 22px -8px rgba(0,0,0,.75),inset 0 -3px 8px rgba(255,255,255,.07)}
+.gallery.mem .shots .polaroid:nth-child(n) .ph::before{background:linear-gradient(118deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 26%,transparent 38%),radial-gradient(120% 70% at 28% 8%,rgba(255,196,130,.3),transparent 60%),radial-gradient(90% 50% at 80% 100%,rgba(70,120,160,.2),transparent 70%)}
 </style>
 <script>
 (function(){try{
