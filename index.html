@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --night:#150c14; --night2:#2a1420;
@@ -471,6 +471,105 @@
   .mbox .btn.ghost.out{margin-top:0}
   .snote{margin:12px 0 0;font-size:11.5px;line-height:1.9;color:var(--muted)}
 
+
+  /* ---------- GIFT PAGE: night sky ---------- */
+  body:has(.site.show){
+    background:
+      radial-gradient(60% 24% at 85% 12%, rgba(150,80,130,.38), transparent 70%),
+      radial-gradient(70% 22% at 8% 45%, rgba(170,90,120,.28), transparent 70%),
+      radial-gradient(90% 20% at 50% 98%, rgba(240,150,120,.20), transparent 70%),
+      linear-gradient(180deg,#120d2c 0%,#1d1340 22%,#2d1948 50%,#3a1f4f 75%,#2a1438 100%);
+    background-attachment:fixed}
+  body:has(.site.show)::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(1.3px 1.3px at 20px 30px,#ffe9d6,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.6px 1.6px at 150px 20px,#ffd2b8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),radial-gradient(1.2px 1.2px at 170px 120px,#ffe9d6,transparent);
+    background-size:190px 170px;opacity:.7;animation:twinkle 5s ease-in-out infinite alternate}
+  .hero > .sky.sky{position:absolute;inset:0;z-index:0}
+  .hero .skymoon{top:8px}
+  .hero{padding-top:150px;justify-content:flex-start}
+  .halo{background:radial-gradient(circle, rgba(240,165,143,.16) 0%, rgba(240,165,143,.05) 42%, rgba(240,165,143,0) 68%)}
+  .hero .to{color:#f9d7c6;letter-spacing:.3em;margin-bottom:6px}
+  .hero h1{font-family:"Aref Ruqaa","Amiri","Noto Naskh Arabic",serif;font-size:clamp(60px,21vw,88px);line-height:1.35;
+    background:linear-gradient(180deg,#fffaf3 5%,#ffd9c4 45%,#f0a58f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,190,160,.55)) drop-shadow(0 0 34px rgba(240,140,130,.35))}
+  .orn span{background:linear-gradient(90deg,transparent,rgba(244,185,164,.85),transparent)}
+  .orn svg{fill:#f0a58f;filter:drop-shadow(0 0 6px rgba(240,165,143,.9))}
+  .hero .from{color:#f9d7c6;margin-bottom:26px}
+  .counter{grid-template-columns:repeat(3,1fr);gap:12px 10px;max-width:340px}
+  .cell{aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;position:relative;
+    background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.30),rgba(255,255,255,.07) 38%,rgba(150,70,120,.28) 72%,rgba(90,40,100,.35));
+    border:1px solid rgba(244,185,164,.6);
+    box-shadow:0 0 22px -2px rgba(240,165,143,.45),inset 0 -8px 18px rgba(240,140,130,.18),inset 0 6px 12px rgba(255,255,255,.12)}
+  .cell::after{content:"";position:absolute;top:10%;left:18%;width:26%;height:14%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px);transform:rotate(-25deg)}
+  .cell b{font-size:clamp(24px,7.5vw,30px);font-weight:700;color:#fffaf3;text-shadow:0 0 12px rgba(255,200,170,.7)}
+  .cell span{font-size:12px;color:#f9d7c6;margin-top:1px}
+  .since{color:#f3c7b4;opacity:.8}
+  .scroll-cue{color:rgba(249,215,198,.7)}
+
+  /* letter: torn paper + envelope + wax seal */
+  .letter-wrap{padding-top:60px;padding-bottom:30px;position:relative}
+  .paper{background:
+      repeating-linear-gradient(180deg,transparent 0 37px,rgba(150,110,70,.13) 37px 38px),
+      linear-gradient(180deg,#f8ecd6,#f1dfbf 70%,#e9d3ad);
+    color:#4a3020;border-radius:0;padding:36px 24px 78px;margin-bottom:-52px;position:relative;z-index:1;
+    clip-path:polygon(0.0% 2.3px,3.8% 1.1px,7.7% 4.6px,11.5% 0.5px,15.4% 3.8px,19.2% 2.6px,23.1% 0.4px,26.9% 3.6px,30.8% 0.3px,34.6% 3.0px,38.5% 0.5px,42.3% 0.6px,46.2% 3.0px,50.0% 5.8px,53.8% 0.9px,57.7% 1.6px,61.5% 4.4px,65.4% 6.6px,69.2% 4.0px,73.1% 2.8px,76.9% 6.8px,80.8% 0.3px,84.6% 6.0px,88.5% 2.0px,92.3% 1.0px,96.2% 0.8px,100.0% 2.2px,100.0% calc(100% - 5.3px),96.2% calc(100% - 2.9px),92.3% calc(100% - 0.8px),88.5% calc(100% - 6.9px),84.6% calc(100% - 2.0px),80.8% calc(100% - 5.1px),76.9% calc(100% - 6.1px),73.1% calc(100% - 3.7px),69.2% calc(100% - 4.0px),65.4% calc(100% - 1.7px),61.5% calc(100% - 4.9px),57.7% calc(100% - 5.6px),53.8% calc(100% - 2.1px),50.0% calc(100% - 3.2px),46.2% calc(100% - 4.1px),42.3% calc(100% - 2.2px),38.5% calc(100% - 3.0px),34.6% calc(100% - 4.8px),30.8% calc(100% - 1.4px),26.9% calc(100% - 0.4px),23.1% calc(100% - 0.4px),19.2% calc(100% - 3.8px),15.4% calc(100% - 2.6px),11.5% calc(100% - 4.5px),7.7% calc(100% - 4.1px),3.8% calc(100% - 1.3px),0.0% calc(100% - 5.7px));
+    box-shadow:none;transform:rotate(-.8deg)}
+  .paper::before{display:none}
+  .paper p{color:#4a3020}
+  .sig{border-top:none;margin-top:14px;padding-top:0}
+  .sig .name{color:#8c4d5c}
+  .sig .seal{display:none}
+  .envfront{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+
+  /* gallery: polaroids on fairy lights */
+  .sec-title h2{font-family:var(--font-ui);font-weight:700;background:linear-gradient(180deg,#fffaf3,#ffd9c4 60%,#f4a99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-title p{color:#f9d7c6;opacity:.8}
+  .gallery{padding-top:50px}
+  .shots{grid-template-columns:repeat(2,1fr);gap:46px 12px;padding-top:26px}
+  .polaroid{position:relative;overflow:visible;background:#fbf1e2;padding:8px 8px 0;border-radius:3px;box-shadow:0 18px 28px -14px rgba(0,0,0,.85)}
+  .polaroid:nth-child(4n+1){transform:rotate(-3deg)}
+  .polaroid:nth-child(4n+2){transform:rotate(2.4deg) translateY(10px)}
+  .polaroid:nth-child(4n+3){transform:rotate(1.6deg)}
+  .polaroid:nth-child(4n){transform:rotate(-2.2deg) translateY(8px)}
+  .polaroid::before{content:"";position:absolute;top:-11px;left:50%;width:52px;height:19px;margin-left:-26px;transform:rotate(-4deg);z-index:2;opacity:.92;
+    background:repeating-linear-gradient(45deg,rgba(246,176,196,.9) 0 6px,rgba(255,232,238,.9) 6px 12px);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+  .polaroid:nth-child(even)::before{background:repeating-linear-gradient(-45deg,rgba(168,208,224,.9) 0 6px,rgba(240,250,255,.9) 6px 12px);transform:rotate(5deg)}
+  .polaroid::after{content:"";position:absolute;left:-8px;right:-8px;top:-34px;height:30px;pointer-events:none;
+    background:
+      radial-gradient(circle at 22% 72%,#fff3c4 0 2.2px,rgba(255,196,110,.55) 3px,transparent 8px),
+      radial-gradient(circle at 58% 82%,#fff3c4 0 2.2px,rgba(255,196,110,.55) 3px,transparent 8px),
+      radial-gradient(circle at 90% 62%,#fff3c4 0 2.2px,rgba(255,196,110,.55) 3px,transparent 8px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q50 34 100 6' fill='none' stroke='%23ffdcaa' stroke-opacity='.75' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .ph{border-radius:2px}
+  .cap{font-size:13.5px;color:#6a4155;padding:9px 4px 12px}
+
+  /* song: vinyl + player */
+  .songsec{padding-top:50px;padding-bottom:10px}
+  .vwrap{position:relative;width:230px;height:230px;margin:0 auto 22px}
+  .vinyl{width:210px;height:210px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(240,165,143,.25))}
+  .songsec.playing .vinyl{animation:spin 5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tonearm{position:absolute;top:-10px;right:-22px;width:64px;height:152px;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+  .tonearm .arm{transform-origin:62px 22px;transform:rotate(-24deg);transition:transform .8s ease}
+  .songsec.playing .tonearm .arm{transform:rotate(2deg)}
+  .pbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:999px;max-width:340px;margin:0 auto;direction:rtl;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(244,185,164,.5);box-shadow:0 0 18px -4px rgba(240,165,143,.4)}
+  .pplay{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;padding:0;background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 16px rgba(240,165,143,.6)}
+  .pplay svg{width:20px;height:20px;fill:#3a1622;grid-area:1/1}
+  .pplay .ic-pause{display:none}.songsec.playing .pplay .ic-pause{display:block}.songsec.playing .pplay .ic-play{display:none}
+  .ptrack{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;direction:ltr}
+  .ptrack i{display:block;height:100%;width:30%;border-radius:4px;background:linear-gradient(90deg,#f7c6ad,#e29a8e)}
+  .songsec.playing .ptrack i{animation:slide 4s ease-in-out infinite alternate}
+  @keyframes slide{from{margin-left:0}to{margin-left:70%}}
+  .pnote{width:22px;height:22px;fill:none;stroke:#f6c9cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:6px}
+
+  /* outro */
+  .outro h2{background:linear-gradient(180deg,#fffaf3,#ffd9c4 60%,#f4a99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big-heart svg{filter:drop-shadow(0 0 22px rgba(240,140,130,.7))}
+  .surprise{display:inline-block;padding:10px 22px;border-radius:999px;color:#fff0e4;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(244,185,164,.5);box-shadow:0 0 22px -2px rgba(240,165,143,.5)}
+  footer{color:rgba(249,215,198,.5)}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001s!important;transition-duration:.001s!important}
   }
@@ -492,6 +591,7 @@
     <radialGradient id="wax" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#e5495a"/><stop offset=".6" stop-color="#b01e32"/><stop offset="1" stop-color="#6e0f1d"/></radialGradient>
     <radialGradient id="lg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#ffb870"/><stop offset="1" stop-color="#d9705a"/></radialGradient>
     <mask id="moonMask2"><rect width="120" height="100" fill="#fff"/><circle cx="72" cy="40" r="30" fill="#000"/></mask>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".6" stop-color="#e29a8e"/><stop offset="1" stop-color="#b9707c"/></linearGradient>
     <radialGradient id="moonGrad" cx="35%" cy="35%" r="80%"><stop offset="0" stop-color="#ffe3cf"/><stop offset=".6" stop-color="#f0a58f"/><stop offset="1" stop-color="#c9788a"/></radialGradient>
     <symbol id="lant" viewBox="0 0 20 30"><path d="M10 0v4" stroke="#ffd7a8" stroke-width="1"/><path d="M5 5h10l3 6v12l-3 4H5l-3-4V11z" fill="url(#lg)"/><path d="M5 5h10M3 11h14M3 22h14" stroke="#b5503f" stroke-width=".6" opacity=".6" fill="none"/></symbol>
     <symbol id="moonSym" viewBox="0 0 120 100"><circle cx="52" cy="50" r="31" fill="url(#moonGrad)" mask="url(#moonMask2)"/></symbol>
@@ -551,7 +651,7 @@
 
   <div class="fld">
     <label for="fSong">رابط الأغنية <span class="opt">(اختياري)</span></label>
-    <div class="gl ic-link"><input type="text" id="fSong" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off"></div>
+    <div class="gl ic-link"><input type="text" id="fSong" dir="ltr" placeholder="youtu.be/xxxxxxxx" autocomplete="off"></div>
     <p class="note">بتشتغل جوه الموقع لما الشخص يدوس على زرار الموسيقى. لو سيبتها فاضية بيشتغل لحن هادي.</p>
   </div>
 
@@ -650,6 +750,10 @@
 <main class="site" id="site">
 
   <section class="hero">
+    <div class="sky" aria-hidden="true">
+    <svg class="skymoon"><use href="#moonSym"/></svg>
+    <svg class="ln l1"><use href="#lant"/></svg><svg class="ln l2"><use href="#lant"/></svg><svg class="ln l3"><use href="#lant"/></svg><svg class="ln l4"><use href="#lant"/></svg><svg class="ln l5"><use href="#lant"/></svg>
+  </div>
     <div class="halo"></div>
     <div class="to">إلى</div>
     <h1 id="herName">حبيبتي</h1>
@@ -684,6 +788,15 @@
         <div class="seal"><svg><use href="#heartShape"/></svg></div>
       </div>
     </div>
+    <svg class="envfront reveal" viewBox="0 0 360 130" aria-hidden="true">
+      <defs><linearGradient id="envg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e8cf"/><stop offset="1" stop-color="#e3c9a2"/></linearGradient></defs>
+      <path d="M0 22L180 82 360 22V122a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="url(#envg)" stroke="#caa97c" stroke-width="1"/>
+      <path d="M0 128L130 62M360 128L230 62" stroke="#caa97c" stroke-width="1" opacity=".7" fill="none"/>
+      <path d="M0 22L180 82 360 22" fill="none" stroke="#d9bc90" stroke-width="1.5"/>
+      <ellipse cx="180" cy="84" rx="26" ry="7" fill="#000" opacity=".18"/>
+      <use href="#heartShape" x="152" y="52" width="56" height="52" fill="url(#wax)"/>
+      <path d="M180 76c-5-6-13-2-11 5 1 4 6 7 11 11 5-4 10-7 11-11 2-7-6-11-11-5z" fill="none" stroke="#f08a93" stroke-width="1.2" opacity=".6"/>
+    </svg>
   </section>
 
   <section class="gallery">
@@ -692,6 +805,31 @@
       <p id="gallerySub">كل صورة فيها حكاية</p>
     </div>
     <div class="shots" id="shots"></div>
+  </section>
+
+  <section class="songsec" id="songsec">
+    <div class="sec-title reveal">
+      <h2>أغنيتنا</h2>
+      <p>شغّل اللحن واسمعها وإنت بتقرا</p>
+    </div>
+    <div class="vwrap reveal">
+      <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="#0d0a14" stroke="#2a2036" stroke-width="2"/>
+        <g fill="none" stroke="#ffffff" stroke-opacity=".07"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="50"/></g>
+        <path d="M100 100L40 30A92 92 0 0 1 100 8z" fill="#fff" opacity=".05"/>
+        <circle cx="100" cy="100" r="34" fill="url(#gold2)"/>
+        <use href="#heartShape" x="86" y="88" width="28" height="26" fill="#7c3646" opacity=".9"/>
+        <circle cx="100" cy="100" r="3" fill="#0d0a14"/>
+      </svg>
+      <svg class="tonearm" viewBox="0 0 80 190" aria-hidden="true">
+        <g class="arm"><circle cx="62" cy="22" r="14" fill="#2b2238" stroke="#caa97c" stroke-width="2"/><circle cx="62" cy="22" r="5" fill="#caa97c"/><path d="M62 22L40 150" stroke="#e8c9a8" stroke-width="5" stroke-linecap="round"/><rect x="30" y="146" width="18" height="30" rx="4" transform="rotate(14 40 150)" fill="#caa97c"/></g>
+      </svg>
+    </div>
+    <div class="pbar reveal">
+      <button class="pplay" id="songPlay" type="button" aria-label="تشغيل أو إيقاف الأغنية"><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <div class="ptrack"><i></i></div>
+      <svg class="pnote" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>
+    </div>
   </section>
 
   <section class="outro">
@@ -850,6 +988,12 @@ function check(){
   }
 }
 document.getElementById('openBtn').addEventListener('click',()=>press('ok'));
+(function(){
+  const mb=document.getElementById('musicBtn'), sec=document.getElementById('songsec'), pl=document.getElementById('songPlay');
+  const sync=()=>sec.classList.toggle('playing',mb.classList.contains('playing'));
+  new MutationObserver(sync).observe(mb,{attributes:true,attributeFilter:['class']});
+  pl.addEventListener('click',()=>mb.click());
+})();
 document.addEventListener('keydown',e=>{
   if(lockEl.classList.contains('away')||lockEl.classList.contains('hidden')) return;
   if(/^[0-9]$/.test(e.key)) press(e.key);
