@@ -1911,6 +1911,23 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .polaroid.feat .cap{font-size:22px}
 @media(min-width:720px){.gallery.mem .shots{max-width:560px}}
 @media(prefers-reduced-motion:reduce){.gallery.mem .polaroid,.gallery.mem .ph img,.gallery.mem .ph>svg,.gallery.mem .polaroid::after{animation:none!important}}
+
+/* memories v3: film strip, arch frames */
+.gallery.mem .shots{flex-direction:row;align-items:stretch;gap:0;max-width:none;margin:0 -16px;padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#141012;box-shadow:0 18px 36px -22px rgba(60,20,35,.7),inset 0 0 0 1px #000}
+.gallery.mem .shots::-webkit-scrollbar{display:none}
+.gallery.mem .shots .polaroid:nth-child(n){flex:0 0 246px;width:246px;max-width:none;--s:auto;position:relative;display:flex;flex-direction:column;align-items:center;padding:38px 0 26px;margin:0;background:#141012;border-inline:1px solid #2a2024;border-radius:0;box-shadow:none;transform:none;translate:none;animation:none;scroll-snap-align:center}
+.gallery.mem .shots .polaroid:nth-child(n)::before,.gallery.mem .shots .polaroid:nth-child(n)::after{content:"";position:absolute;left:0;right:0;inset-inline-end:0;width:auto;height:14px;display:block;border-radius:0;filter:none;animation:none;z-index:1;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Crect x='6' y='2' width='12' height='10' rx='3' fill='%23f3ebe4' fill-opacity='.92'/%3E%3C/svg%3E") 0 0/24px 14px repeat-x}
+.gallery.mem .shots .polaroid:nth-child(n)::before{top:10px;bottom:auto}
+.gallery.mem .shots .polaroid:nth-child(n)::after{bottom:10px;top:auto}
+.gallery.mem .shots .polaroid:nth-child(n) .ph{width:190px;aspect-ratio:3/4;border-radius:95px 95px 12px 12px;border:7px solid #fff;box-shadow:none;background:linear-gradient(145deg,#fde3e6,#f4c3cc 55%,#e9a9b8)}
+.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border-color:#07050a;box-shadow:0 0 0 2px #f3ebe4}
+.gallery.mem .shots .polaroid:nth-child(n) .meta{padding:16px 16px 0;text-align:center}
+.gallery.mem .shots .polaroid:nth-child(n) .cap{font-size:17px;color:#f8e9de}
+.gallery.mem .shots .polaroid:nth-child(n).feat .cap{font-size:17px}
+.gallery.mem .shots .polaroid:nth-child(n) .dt{color:#e9a9b8}
+.gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e58aa0}
+@media(min-width:900px){.gallery.mem .shots{margin:0 auto;max-width:860px;border-radius:6px}}
 </style>
 <script>
 (function(){try{
