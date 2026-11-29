@@ -1957,6 +1957,23 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 
 /* memories v5: black arch frames, soft dark shadow only */
 .gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border-color:#0b0709;box-shadow:0 22px 34px -16px rgba(40,15,25,.55)}
+
+/* memories v6: side-by-side arches over a romantic background image */
+.gallery.mem{background:var(--membg,linear-gradient(#3b1f4a,#1d0f2a));color:#fff4ee;box-shadow:0 -18px 40px -22px rgba(0,0,0,.7)}
+.gallery.mem::before{display:none}
+.gallery.mem .sec-title h2{color:#fff4ee;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.gallery.mem .sec-title p{color:#f9d7c6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gallery.mem .memh svg{fill:#ffb3c4}
+.gallery.mem .shots{flex-direction:row;align-items:flex-start;gap:0;overflow-x:auto;overflow-y:hidden;margin:0 -16px;max-width:none;padding:6px 16px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding-inline:16px}
+.gallery.mem .shots::-webkit-scrollbar{display:none}
+.gallery.mem .shots .polaroid:nth-child(n){flex:0 0 236px;width:236px;padding:0 10px;translate:none;scroll-snap-align:center}
+.gallery.mem .shots .polaroid:nth-child(n):nth-child(even),.gallery.mem .shots .polaroid:nth-child(n):nth-child(odd),.gallery.mem .shots .polaroid:nth-child(n):nth-child(1){translate:none}
+.gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{border-color:#0b0709;box-shadow:0 0 0 2px rgba(255,236,226,.75),0 22px 34px -16px rgba(0,0,0,.8)}
+.gallery.mem .shots .polaroid:nth-child(n) .meta{padding:20px 4px 0}
+.gallery.mem .shots .polaroid:nth-child(n) .cap{color:#fff4ee;font-size:19px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.gallery.mem .shots .polaroid:nth-child(n) .dt{color:#f6c9cc;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#ffb3c4}
+@media(min-width:900px){.gallery.mem .shots{margin:0 auto;max-width:900px}}
 </style>
 <script>
 (function(){try{
@@ -1990,5 +2007,6 @@ function go(){if(open)return;open=true;
 box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 }catch(e){}})();
 </script>
+<script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 </body>
   </html>
