@@ -1794,15 +1794,13 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
   background:linear-gradient(180deg,#f2dfbf,#e3c9a2);clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;opacity:0}
 .lw2.open .flap{animation:flapo 1.1s ease forwards}
 @keyframes flapo{0%{transform:rotateX(0);opacity:1}60%{transform:rotateX(110deg);opacity:1}100%{transform:rotateX(180deg);opacity:0}}
-.lw2 .sealov{position:absolute;left:42.2%;top:40%;width:15.6%;height:40%;pointer-events:none;z-index:4;opacity:0}
-.lw2 .sealov i{position:absolute;inset:0;display:block;transition:transform .9s ease,opacity .9s ease}
+.lw2 .sealov{position:absolute;left:42.2%;top:40%;width:15.6%;height:40%;pointer-events:none;z-index:4}
+.lw2 .sealov i{position:absolute;inset:0;display:block}
 .lw2 .sealov i svg{width:100%;height:100%;fill:url(#wax);overflow:visible;display:block}
-.lw2 .sealov i:first-child{clip-path:polygon(0 0,52% 0,44% 40%,56% 70%,50% 100%,0 100%)}
-.lw2 .sealov i:last-child{clip-path:polygon(52% 0,100% 0,100% 100%,50% 100%,56% 70%,44% 40%)}
-.lw2.open .envfront use{opacity:0}
-.lw2.open .sealov{opacity:1}
-.lw2.open .sealov i:first-child{transform:translate(-26px,14px) rotate(-24deg);opacity:0}
-.lw2.open .sealov i:last-child{transform:translate(26px,14px) rotate(24deg);opacity:0}
+.lw2 .sealov b{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 17px/1 var(--font-ui,inherit);color:rgba(255,235,225,.92);text-shadow:0 1px 2px rgba(80,10,25,.6)}
+.lw2 .envfront use{opacity:0}
+.lw2.open .sealov i{animation:lift 1.7s ease .15s forwards}
+@keyframes lift{0%{transform:translateY(0) scale(1);opacity:1}30%{transform:translateY(-12px) scale(1.12);opacity:1}100%{transform:translateY(-120px) scale(1.25);opacity:0}}
 .lw2 .taphint{text-align:center;color:#f9d7c6;font-size:13px;letter-spacing:.04em;margin-top:14px;animation:hintp 2s ease-in-out infinite;position:relative;z-index:2}
 .lw2.open .taphint{display:none}
 @keyframes hintp{0%,100%{opacity:.5}50%{opacity:1}}
@@ -1825,7 +1823,10 @@ w.classList.add('lw2');
 var box=document.createElement('div');box.className='envbox';box.setAttribute('role','button');box.setAttribute('tabindex','0');box.setAttribute('aria-label','افتح الرسالة');
 ef.parentNode.insertBefore(box,ef);box.appendChild(ef);ef.classList.remove('reveal');ef.style.opacity=1;ef.style.transform='none';
 var fl=document.createElement('div');fl.className='flap';box.appendChild(fl);
-var so=document.createElement('div');so.className='sealov';var hs='<svg viewBox="0 0 56 52"><use href="#heartShape"/></svg>';so.innerHTML='<i>'+hs+'</i><i>'+hs+'</i>';box.appendChild(so);
+var so=document.createElement('div');so.className='sealov';so.innerHTML='<i><svg viewBox="0 0 56 52"><use href="#heartShape"/></svg><b></b></i>';box.appendChild(so);
+var sn=document.getElementById('sigName'),ib=so.querySelector('b');
+function ini(){var t=(sn&&sn.textContent||'').trim();ib.textContent=(t&&t!=='اللي بيحبك')?Array.from(t)[0]:''}
+ini();if(sn&&window.MutationObserver)new MutationObserver(ini).observe(sn,{childList:true,characterData:true,subtree:true});
 var hint=document.createElement('div');hint.className='taphint';hint.textContent='اضغط على الظرف عشان تفتحه';box.parentNode.insertBefore(hint,box.nextSibling);
 var gl=document.createElement('div');gl.className='glow';w.insertBefore(gl,w.firstChild);
 var open=false;
