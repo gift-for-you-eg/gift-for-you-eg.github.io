@@ -338,6 +338,86 @@
   .mbox input{width:100%;direction:ltr;font-size:12px;color:var(--cream);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px}
   .mbox .btn{margin-top:10px}
 
+
+  /* ---------- SETUP: midnight starry night ---------- */
+  body:has(.setup.show){
+    background:
+      radial-gradient(60% 28% at 85% 22%, rgba(150,80,130,.38), transparent 70%),
+      radial-gradient(70% 26% at 8% 48%, rgba(170,90,120,.30), transparent 70%),
+      radial-gradient(90% 22% at 50% 92%, rgba(240,150,120,.20), transparent 70%),
+      linear-gradient(180deg,#120d2c 0%,#1d1340 28%,#2d1948 55%,#4a2450 80%,#3a1b3e 100%);
+    background-attachment:fixed;
+  }
+  body:has(.setup.show)::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(1.3px 1.3px at 20px 30px,#ffe9d6,transparent),
+      radial-gradient(1px 1px at 90px 80px,#fff,transparent),
+      radial-gradient(1.6px 1.6px at 150px 20px,#ffd2b8,transparent),
+      radial-gradient(1px 1px at 60px 140px,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 170px 120px,#ffe9d6,transparent);
+    background-size:190px 170px;opacity:.75;animation:twinkle 5s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.45}to{opacity:.9}}
+  .setup{max-width:440px;padding-top:18px}
+  .setup .moon{display:block;width:118px;height:98px;margin:0 auto -6px;filter:drop-shadow(0 0 16px rgba(240,165,143,.55))}
+  .setup h1{font-family:var(--font-ui);font-weight:700;font-size:32px;margin:0 0 4px;
+    background:linear-gradient(180deg,#fff0e4,#f4b9a4 70%,#e49a92);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:none;filter:drop-shadow(0 0 14px rgba(240,165,143,.35))}
+  .divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px}
+  .divider i{display:block;width:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(244,185,164,.8),transparent)}
+  .divider .hrt{width:13px;height:12px;fill:#f0a58f;filter:drop-shadow(0 0 6px rgba(240,165,143,.9))}
+  .fld{margin-bottom:14px}
+  .fld>label,.moreIn label{display:block;font-size:15px;font-weight:600;color:#f9d7c6;margin:0 2px 7px}
+  .fld .opt{font-size:11.5px;font-weight:400;color:var(--muted)}
+  .gl{position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));
+    border:1px solid rgba(244,185,164,.55);box-shadow:0 0 14px -4px rgba(240,165,143,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .gl:focus-within{border-color:#f7c4ae;box-shadow:0 0 0 3px rgba(240,165,143,.2),0 0 18px -2px rgba(240,165,143,.5)}
+  .gl::after{content:"";position:absolute;top:14px;right:14px;width:22px;height:22px;background-repeat:no-repeat;background-size:contain;pointer-events:none;opacity:.9}
+  .gl:not([class*=ic-])::after{display:none}
+  .gl.ic-user::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-7 8-7s8 3 8 7z'/%3E%3C/svg%3E")}
+  .gl.ic-cal::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+  .gl.ic-pen::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-5L16 4l4 4L9 19z'/%3E%3Cpath d='M14 6l4 4'/%3E%3C/svg%3E")}
+  .gl.ic-link::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1'/%3E%3C/svg%3E")}
+  .gl.ic-lock::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='3'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3Ccircle cx='12' cy='15.500' r='1' fill='%23f6c9cc'/%3E%3C/svg%3E")}
+  .gl input,.gl select,.gl textarea{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:18px!important}
+  .gl.ic-heart::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6c9cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.500S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300C21 15 12 20.500 12 20.500z'/%3E%3C/svg%3E")}
+  .gl.ic-heart input,.gl.ic-user input,.gl.ic-link input,.gl.ic-lock input{padding:15px 48px 15px 14px}
+  .gl.ic-pen textarea{padding:14px 48px 14px 14px}
+  .gl.ic-lock input.pw{letter-spacing:.45em;text-align:center;padding:15px 48px}
+  .gl.ic-link input{text-align:left}
+  .gl.ic-cal{padding:0 48px 0 8px;display:grid;grid-template-columns:1fr 1.3fr 1.15fr;gap:2px}
+  .gl.ic-cal select{padding:15px 4px;font-size:15px;min-width:0}
+  .gl.big textarea{min-height:140px;font-size:17px}
+  .setup .dpreview{margin:8px 4px 0;color:#f9d7c6}
+  .setup .note{margin:6px 4px 0}
+  .pslots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .pslot{background:none;border:none;padding:0}
+  .pslot .pick{aspect-ratio:1/1;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(244,185,164,.6)}
+  .pslot .pick .pl{position:relative;width:20px;height:20px;padding:0}
+  .pslot .pick .pl::before,.pslot .pick .pl::after{content:"";position:absolute;background:#f6c9cc;border-radius:2px;filter:drop-shadow(0 0 4px rgba(240,165,143,.8))}
+  .pslot .pick .pl::before{left:9px;top:0;width:2px;height:20px}
+  .pslot .pick .pl::after{top:9px;left:0;height:2px;width:20px}
+  .pslot.has .pick{border-style:solid}
+  .pslot.has .pick .pl{display:none}
+  .pslot input[type=text]{display:none;margin-top:5px;font-size:12px;padding:6px 7px;border-radius:10px}
+  .pslot.has input[type=text]{display:block}
+  .pslot .rm{font-size:11px;margin-top:2px}
+  .more{margin:4px 0 6px}
+  .more summary{cursor:pointer;list-style:none;text-align:center;font-size:13.5px;color:#f6c9cc;padding:10px;opacity:.9}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:" +"}
+  .more[open] summary::after{content:" \2212"}
+  .moreIn{padding:6px 0 2px}
+  .moreIn label{font-size:13px;font-weight:400;margin-top:12px}
+  .setup .btn{background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);color:#3a1622;border-radius:999px;padding:17px;font-size:19px;
+    border:1px solid rgba(255,230,215,.5);box-shadow:0 0 26px -2px rgba(240,165,143,.6),0 14px 30px -14px rgba(240,165,143,.9),inset 0 1px 0 rgba(255,255,255,.45);margin-top:6px}
+  .setup .btn.ghost{background:rgba(255,255,255,.06);color:#f6c9cc;border:1px solid rgba(244,185,164,.35);box-shadow:none;font-size:14px;padding:12px}
+  /* share modal in same style */
+  .mbox{background:linear-gradient(180deg,#2b1a4a,#2a1640);border:1px solid rgba(244,185,164,.5);box-shadow:0 0 30px -6px rgba(240,165,143,.5)}
+  .mbox .btn{background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);border-radius:999px}
+  .mbox .btn.ghost{background:rgba(255,255,255,.07);color:#f6c9cc;box-shadow:none;border:1px solid rgba(244,185,164,.35)}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001s!important;transition-duration:.001s!important}
   }
@@ -363,63 +443,81 @@
 
 <!-- ====================== الإعداد ====================== -->
 <div class="setup" id="setup">
-  <h1>اكتب حكاية حبنا <svg class="hrt"><use href="#heartShape"/></svg></h1>
-  <p class="sub">املا البيانات دي وهيطلعلك موقع رومانسي بباسورد، رسالة، عداد أيام وصور، باسمك إنت. البيانات بتتكتب على موبايلك، ولما تدوس «شير» بيتعملك لينك شايل الهدية مشفّرة تبعته لحبيبك يفتحها من موبايله.</p>
+  <svg class="moon" viewBox="0 0 120 100" aria-hidden="true">
+    <defs>
+      <mask id="moonMask"><rect width="120" height="100" fill="#fff"/><circle cx="72" cy="40" r="30" fill="#000"/></mask>
+      <radialGradient id="moonGrad" cx="35%" cy="35%" r="80%"><stop offset="0" stop-color="#ffe3cf"/><stop offset=".6" stop-color="#f0a58f"/><stop offset="1" stop-color="#c9788a"/></radialGradient>
+    </defs>
+    <circle cx="52" cy="48" r="34" fill="#f0a58f" opacity=".16"/>
+    <circle cx="52" cy="48" r="44" fill="#f0a58f" opacity=".07"/>
+    <circle cx="52" cy="50" r="31" fill="url(#moonGrad)" mask="url(#moonMask)"/>
+    <path d="M96 22l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffe3cf" opacity=".9"/>
+    <use href="#heartShape" x="86" y="58" width="9" height="8" fill="#e8a0a8" opacity=".9"/>
+  </svg>
+  <h1>اصنع هديتك</h1>
+  <div class="divider"><i></i><svg class="hrt"><use href="#heartShape"/></svg><i></i></div>
 
-  <div class="fcard">
-    <h3>الأسماء</h3>
-    <label for="fTo">اسم حبيبك / حبيبتك</label>
-    <input type="text" id="fTo" maxlength="30" placeholder="مثلا: سارة" autocomplete="off">
-    <label for="fFrom">اسمك إنت</label>
-    <input type="text" id="fFrom" maxlength="30" placeholder="مثلا: أحمد" autocomplete="off">
+  <div class="fld">
+    <label for="fTo">اسم الشخص</label>
+    <div class="gl ic-user"><input type="text" id="fTo" maxlength="30" placeholder="مثلا: سارة" autocomplete="off"></div>
   </div>
 
-  <div class="fcard">
-    <h3>الباسورد</h3>
-    <label for="fPw">أرقام بس (من 4 لـ 6)</label>
-    <input type="tel" class="pw" id="fPw" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
-    <label for="fHint">تلميح يظهر على الشاشة (اختياري)</label>
-    <input type="text" id="fHint" maxlength="60" placeholder="مثلا: تاريخ أول لقاء">
-  </div>
-
-  <div class="fcard">
-    <h3>العداد</h3>
-    <label for="fDay">العداد يبدأ من أنهي يوم؟</label>
-    <div class="daterow">
+  <div class="fld">
+    <label for="fDay">تاريخ ووقت العداد</label>
+    <div class="daterow gl ic-cal">
       <select id="fDay" aria-label="اليوم"><option value="">يوم</option></select>
       <select id="fMonth" aria-label="الشهر"><option value="">شهر</option></select>
       <select id="fYear" aria-label="السنة"><option value="">سنة</option></select>
     </div>
     <div class="dpreview" id="dPreview"></div>
-    <label for="fSince">الكلمة قبل التاريخ</label>
-    <input type="text" id="fSince" maxlength="20" value="من يوم">
   </div>
 
-  <div class="fcard">
-    <h3>الرسالة</h3>
-    <label for="fLetter">اكتب رسالتك (كل سطر بيطلع فقرة)</label>
-    <textarea id="fLetter" placeholder="حبيبتي،&#10;من أول يوم عرفتك فيه والدنيا بقت أحلى..."></textarea>
-    <label for="fOutro">آخر جملة في الصفحة (اختياري)</label>
-    <input type="text" id="fOutro" maxlength="90" placeholder="وكل ده نقطة صغيرة في بحر حبي ليكي">
-    <label for="fSurprise">جملة المفاجأة (بتظهر لما تدوس على القلب الكبير في الآخر)</label>
-    <input type="text" id="fSurprise" maxlength="90" placeholder="بحبك يا أغلى من عمري" autocomplete="off">
+  <div class="fld">
+    <label for="fLetter">رسالتك</label>
+    <div class="gl ic-pen big"><textarea id="fLetter" placeholder="حبيبتي،&#10;من أول يوم عرفتك فيه والدنيا بقت أحلى..."></textarea></div>
+    <p class="note">كل سطر بيطلع فقرة.</p>
   </div>
 
-  <div class="fcard">
-    <h3>الأغنية (اختياري)</h3>
-    <label for="fSong">لينك أغنية من يوتيوب</label>
-    <input type="text" id="fSong" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
-    <p class="note">الأغنية بتشتغل جوه الموقع نفسه (من غير ما تفتح يوتيوب) لما الشخص يدوس على زرار الموسيقى، ومحتاجة نت. لو سيبتها فاضية أو الفيديو مش بيسمح بالتشغيل هنا، بيشتغل لحن هادي مدمج.</p>
+  <div class="fld">
+    <label for="fSurprise">رسالة المفاجأة <span class="opt">(بتظهر لما تدوس على القلب)</span></label>
+    <div class="gl ic-heart"><input type="text" id="fSurprise" maxlength="90" placeholder="بحبك يا أغلى من عمري" autocomplete="off"></div>
+    <p class="note">القلب الكبير في آخر الصفحة، لما حبيبك يدوس عليه بتظهر الجملة دي.</p>
   </div>
 
-  <div class="fcard">
-    <h3>الصور (اختياري، لحد 6)</h3>
+  <div class="fld">
+    <label>صور الذكريات <span class="opt">(اختياري، لحد 6)</span></label>
     <div class="pslots" id="pslots"></div>
-    <p class="note">الصور بتصغر تلقائي وبتتحفظ على موبايلك بس. من غير صور بيظهر قلب مكانها.</p>
+    <p class="note">الصور بتصغر تلقائي. من غير صور بيظهر قلب مكانها.</p>
   </div>
+
+  <div class="fld">
+    <label for="fSong">رابط الأغنية <span class="opt">(اختياري)</span></label>
+    <div class="gl ic-link"><input type="text" id="fSong" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></div>
+    <p class="note">بتشتغل جوه الموقع لما الشخص يدوس على زرار الموسيقى. لو سيبتها فاضية بيشتغل لحن هادي.</p>
+  </div>
+
+  <div class="fld">
+    <label for="fPw">الباسورد</label>
+    <div class="gl ic-lock"><input type="tel" class="pw" id="fPw" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off"></div>
+    <p class="note">أرقام بس، من 4 لـ 6.</p>
+  </div>
+
+  <details class="more">
+    <summary>خيارات إضافية (اختياري)</summary>
+    <div class="moreIn">
+      <label for="fFrom">اسمك إنت</label>
+      <div class="gl"><input type="text" id="fFrom" maxlength="30" placeholder="مثلا: أحمد" autocomplete="off"></div>
+      <label for="fHint">تلميح يظهر على الشاشة</label>
+      <div class="gl"><input type="text" id="fHint" maxlength="60" placeholder="مثلا: تاريخ أول لقاء"></div>
+      <label for="fSince">الكلمة قبل التاريخ</label>
+      <div class="gl"><input type="text" id="fSince" maxlength="20" value="من يوم"></div>
+      <label for="fOutro">آخر جملة في الصفحة</label>
+      <div class="gl"><input type="text" id="fOutro" maxlength="90" placeholder="وكل ده نقطة صغيرة في بحر حبي ليكي"></div>
+    </div>
+  </details>
 
   <div class="err" id="setupErr"></div>
-  <button class="btn" id="saveBtn" type="button">اعمل الموقع ♥</button>
+  <button class="btn" id="saveBtn" type="button">حفظ وإنشاء اللينك</button>
   <button class="btn ghost" id="demoBtn" type="button">شوف مثال جاهز الأول (الباسورد 2001)</button>
   <button class="btn ghost" id="cancelEdit" type="button" style="display:none">رجوع من غير حفظ</button>
 </div>
@@ -980,7 +1078,7 @@ function buildSlots(){
   const box=$('pslots'); box.innerHTML='';
   for(let i=0;i<6;i++){
     const w=document.createElement('div'); w.className='pslot';
-    w.innerHTML='<label class="pick"><span>＋<br>صورة '+(i+1)+'</span><input type="file" accept="image/*"></label><input type="text" maxlength="28" placeholder="كابشن (اختياري)"><button type="button" class="rm">شيل الصورة</button>';
+    w.innerHTML='<label class="pick"><span class="pl" aria-label="صورة '+(i+1)+'"></span><input type="file" accept="image/*"></label><input type="text" maxlength="28" placeholder="كابشن (اختياري)"><button type="button" class="rm">شيل الصورة</button>';
     const file=w.querySelector('input[type=file]'), pick=w.querySelector('.pick'), cap=w.querySelector('input[type=text]'), rm=w.querySelector('.rm');
     cap.value=capData[i]||'';
     cap.addEventListener('input',()=>{capData[i]=cap.value;});
