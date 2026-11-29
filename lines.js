@@ -1,0 +1,8 @@
+(function(){try{
+var L=['إنتي أحلى حاجة حصلت لي','وجودك جنبي بيخلي كل يوم أحلى','قلبي بيدق لما بشوفك','إنتي بيتي وأماني','كل يوم معاكي هدية','بحبك أكتر من إمبارح وأقل من بكرة','ضحكتك بتنسيني تعب الدنيا كلها','ربنا يخليكي ليا','إنتي نص قلبي التاني','مفيش أحلى من إني أكون جنبك','حبك بيكبر معايا كل يوم','إنتي أجمل صدفة في حياتي','هفضل أختارك كل يوم','معاكي كل حاجة أحلى'];
+var h=document.getElementById('bigHeart'),t=document.getElementById('surpriseText');if(!h||!t)return;
+var taps=0,q=[],first=null;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function next(){if(!q.length){q=shuffle(L.filter(function(x){return x!==first&&x!==t.textContent}))}return q.pop()}
+h.addEventListener('click',function(){taps++;if(taps===1){first=t.textContent;return}t.textContent=next()});
+}catch(e){}})();
