@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#150c14">
-<meta name="description" content="في حاجة مستنياكي">
-<meta property="og:title" content="في حاجة مستنياكي">
-<meta property="og:description" content="افتحيها من الموبايل">
-<title>هدية ليكي</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+<meta name="description" content="حكاية حبنا: اعمل هدية لحد بتحبه، رسالة وصور وعداد ولحن في لينك واحد. مجاني وبدون حساب.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حكاية حبنا">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حكاية حبنا">
+<meta property="og:description" content="في حاجة مستنياكي. افتحيها من الموبايل.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حكاية حبنا">
+<meta name="twitter:description" content="في حاجة مستنياكي. افتحيها من الموبايل.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حكاية حبنا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>حكاية حبنا</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
@@ -1616,7 +1627,7 @@ $('shareBtn').addEventListener('click',()=>{
   $('shareModal').classList.add('show'); refreshShare();
   if(navigator.share) $('nativeShare').style.display='block';
 });
-$('nativeShare').addEventListener('click',()=>{ navigator.share({title:'هدية ليكي',url:$('shareUrl').value}).catch(()=>{}); });
+$('nativeShare').addEventListener('click',()=>{ navigator.share({title:'حكاية حبنا',url:$('shareUrl').value}).catch(()=>{}); });
 $('copyBtn').addEventListener('click',async()=>{
   const inp=$('shareUrl');
   try{ await navigator.clipboard.writeText(inp.value); }catch(e){ inp.select(); inp.setSelectionRange(0,99999); document.execCommand('copy'); }
@@ -1817,5 +1828,6 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 <script src="lines.js?v=1"></script>
+<script src="landing.js?v=1"></script>
 </body>
-  </html>
+</html>
