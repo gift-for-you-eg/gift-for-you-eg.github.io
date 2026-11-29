@@ -1928,6 +1928,16 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .gallery.mem .shots .polaroid:nth-child(n) .dt{color:#e9a9b8}
 .gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e58aa0}
 @media(min-width:900px){.gallery.mem .shots{margin:0 auto;max-width:860px;border-radius:6px}}
+
+/* breathing zoom inside each arch */
+.gallery.mem .ph img{animation:brz 8s ease-in-out infinite!important;transform-origin:50% 55%}
+.gallery.mem .polaroid:nth-child(2) .ph img{animation-duration:9.5s!important;animation-delay:-3s!important}
+.gallery.mem .polaroid:nth-child(3) .ph img{animation-duration:7s!important;animation-delay:-5s!important}
+.gallery.mem .polaroid:nth-child(4) .ph img{animation-duration:10.5s!important;animation-delay:-2s!important}
+.gallery.mem .polaroid:nth-child(5) .ph img{animation-duration:8.5s!important;animation-delay:-6s!important}
+.gallery.mem .polaroid:nth-child(6) .ph img{animation-duration:9s!important;animation-delay:-4s!important}
+@keyframes brz{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.gallery.mem .ph img{animation:none!important}}
 </style>
 <script>
 (function(){try{
