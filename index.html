@@ -458,7 +458,7 @@
   .modal{background:linear-gradient(180deg,rgba(18,13,44,.96),rgba(45,25,72,.96) 60%,rgba(58,27,62,.97));overflow-y:auto;align-items:flex-start}
   .modal .sky{position:fixed}
   .mbox{background:none;border:none;box-shadow:none;text-align:center;margin:auto;padding:14px 4px;max-width:380px}
-  .mbox .env.seal{width:200px;margin:0 auto 0}
+  .mbox .env.seal{width:210px;margin:0 auto 0;filter:none}
   .mbox h2{margin:0 0 14px;font-size:28px;font-weight:700;background:linear-gradient(180deg,#fff0e4,#f4b9a4 75%,#e49a92);-webkit-background-clip:text;background-clip:text;color:transparent}
   .linkbox{display:flex;align-items:center;gap:8px;padding:8px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(244,185,164,.55);box-shadow:0 0 18px -4px rgba(240,165,143,.45)}
   .linkbox .btn{width:auto;flex:0 0 auto;margin:0;padding:12px 16px;font-size:14.5px;border-radius:999px;background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);color:#3a1622}
@@ -494,7 +494,7 @@
     <mask id="moonMask2"><rect width="120" height="100" fill="#fff"/><circle cx="72" cy="40" r="30" fill="#000"/></mask>
     <radialGradient id="moonGrad" cx="35%" cy="35%" r="80%"><stop offset="0" stop-color="#ffe3cf"/><stop offset=".6" stop-color="#f0a58f"/><stop offset="1" stop-color="#c9788a"/></radialGradient>
     <symbol id="lant" viewBox="0 0 20 30"><path d="M10 0v4" stroke="#ffd7a8" stroke-width="1"/><path d="M5 5h10l3 6v12l-3 4H5l-3-4V11z" fill="url(#lg)"/><path d="M5 5h10M3 11h14M3 22h14" stroke="#b5503f" stroke-width=".6" opacity=".6" fill="none"/></symbol>
-    <symbol id="moonSym" viewBox="0 0 120 100"><circle cx="52" cy="48" r="36" fill="#f0a58f" opacity=".16"/><circle cx="52" cy="50" r="31" fill="url(#moonGrad)" mask="url(#moonMask2)"/></symbol>
+    <symbol id="moonSym" viewBox="0 0 120 100"><circle cx="52" cy="50" r="31" fill="url(#moonGrad)" mask="url(#moonMask2)"/></symbol>
     <symbol id="heartShape" viewBox="0 0 32 29">
       <path d="M16 28.5C16 28.5 0 19.2 0 9.6 0 4.3 4.1 0 9.2 0c3 0 5.6 1.5 6.8 3.7C17.2 1.5 19.8 0 22.8 0 27.9 0 32 4.3 32 9.6c0 9.6-16 18.9-16 18.9z"/>
     </symbol>
@@ -509,8 +509,6 @@
       <mask id="moonMask"><rect width="120" height="100" fill="#fff"/><circle cx="72" cy="40" r="30" fill="#000"/></mask>
       
     </defs>
-    <circle cx="52" cy="48" r="34" fill="#f0a58f" opacity=".16"/>
-    <circle cx="52" cy="48" r="44" fill="#f0a58f" opacity=".07"/>
     <circle cx="52" cy="50" r="31" fill="url(#moonGrad)" mask="url(#moonMask)"/>
     <path d="M96 22l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffe3cf" opacity=".9"/>
     <use href="#heartShape" x="86" y="58" width="9" height="8" fill="#e8a0a8" opacity=".9"/>
@@ -553,7 +551,7 @@
 
   <div class="fld">
     <label for="fSong">رابط الأغنية <span class="opt">(اختياري)</span></label>
-    <div class="gl ic-link"><input type="text" id="fSong" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></div>
+    <div class="gl ic-link"><input type="text" id="fSong" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off"></div>
     <p class="note">بتشتغل جوه الموقع لما الشخص يدوس على زرار الموسيقى. لو سيبتها فاضية بيشتغل لحن هادي.</p>
   </div>
 
