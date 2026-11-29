@@ -681,6 +681,12 @@
     <p class="note">أرقام بس، من 4 لـ 6.</p>
   </div>
 
+  <div class="fld">
+    <label for="fLife">مدة الهدية</label>
+    <div class="gl ic-cal"><select id="fLife" aria-label="مدة الهدية"><option value="1" selected>يوم واحد</option><option value="3">3 أيام</option><option value="7">7 أيام</option></select></div>
+    <p class="note" id="lifeNoteS">الهدية بتتقفل لوحدها بعد المدة دي من وقت ما تحفظها.</p>
+  </div>
+
   <details class="more">
     <summary>خيارات إضافية (اختياري)</summary>
     <div class="moreIn">
@@ -720,6 +726,7 @@
       <use href="#heartShape" x="198" y="104" width="11" height="10" fill="#ffe9c8" opacity=".9"/>
     </svg>
     <h2>تم حفظ هديتك</h2>
+    <p class="note" id="lifeNote" style="text-align:center;margin:-4px 0 10px"></p>
     <div class="linkbox">
       <button class="btn" id="copyBtn" type="button">انسخ اللينك</button>
       <input type="text" id="shareUrl" readonly>
@@ -941,7 +948,7 @@ function hashPw(p){ // تشفير بسيط (مش حماية قوية، مجرد 
 }
 function normalize(d){
   return {
-    pwh:d.pwh, pwlen:d.pwlen, hint:d.hint||'', lockTitle:d.lockTitle||'في حاجة مستنياكي',
+    pwh:d.pwh, pwlen:d.pwlen, exp:d.exp||0, days:d.days||0, hint:d.hint||'', lockTitle:d.lockTitle||'في حاجة مستنياكي',
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
     startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
@@ -1468,6 +1475,7 @@ $('saveBtn').addEventListener('click',()=>{
     startDate:date+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
     letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value)
   };
+  { const dd=parseInt(($('fLife')||{}).value,10)||1; d.days=dd; d.exp=Date.now()+dd*86400000; }
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
   history.replaceState(null,'',location.pathname); location.reload();
@@ -1868,5 +1876,6 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 <script src="lines.js?v=1"></script>
+<script src="expire.js?v=1"></script>
 </body>
-  </html>
+    </html>
