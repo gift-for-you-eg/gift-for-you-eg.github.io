@@ -703,7 +703,6 @@
 
   <div class="err" id="setupErr"></div>
   <button class="btn" id="saveBtn" type="button">حفظ وإنشاء اللينك</button>
-  <button class="btn ghost" id="demoBtn" type="button">شوف مثال جاهز الأول (الباسورد 2001)</button>
   <button class="btn ghost" id="cancelEdit" type="button" style="display:none">رجوع من غير حفظ</button>
 </div>
 
@@ -889,53 +888,6 @@
    ★★★  من هنا بتغيّر كل حاجة  ★★★
    عدّل القيم اللي تحت بس، ومتلمسش أي حاجة تانية.
    ============================================================ */
-const DEMO = {
-  // ★ 1) الباسورد اللي هي كتبه عشان يفتح (أرقام بس)
-  password: "2001",
-
-  // ★ 2) التلميح اللي بيظهر تحت العنوان (سيبه فاضي "" لو مش عايز تلميح)
-  hint: "الباسورد تاريخ مش هتنسيه",
-
-  // ★ 3) عنوان شاشة القفل
-  lockTitle: "في حاجة مستنياكي",
-
-  // ★ 4) اسمها
-  herName: "حبيبتي",
-  fromLine: "من إسماعيل",
-  sigName: "إسماعيل",
-
-  // ★ 5) التاريخ اللي العداد بيحسب منه (سنة-شهر-يوم ساعة:دقيقة)
-  startDate: "2024-02-14T00:00:00",
-  sinceLabel: "من يوم",   // الكلمة اللي قبل التاريخ
-
-  // ★ 6) الرسالة: كل سطر في نص لوحده
-  letter: [
-    "حبيبتي،",
-    "من أول يوم عرفتك فيه والدنيا بقت أحلى. ضحكتك بقت أحلى حاجة في يومي، وكل حاجة بعملها بقى ليها معنى أكبر عشانك.",
-    "عملتلك المكان ده عشان يفضل معاكي في أي وقت: فيه أيامنا، وصورنا، وكل حاجة حلوة لسه جاية.",
-    "كل يوم بيعدي بيزيدني حب ليكي، وكل سنة وأنتِ حبيبتي."
-  ],
-
-  // ★ 7) الصور: حط صورك في فولدر اسمه photos جنب الملف، وسمّيها 1.jpg و 2.jpg ...
-  //     وغيّر الكابشن اللي تحت كل صورة زي ما تحب. لو مفيش صورة، بيظهر مكانها قلب بشكل حلو.
-  photos: [
-    { src: "photos/1.jpg", caption: "أول مرة شفتك" },
-    { src: "photos/2.jpg", caption: "أحلى يوم" },
-    { src: "photos/3.jpg", caption: "ضحكتك" },
-    { src: "photos/4.jpg", caption: "أول خروجة" },
-    { src: "photos/5.jpg", caption: "خطوبتنا" },
-    { src: "photos/6.jpg", caption: "وكل اللي جاي" }
-  ],
-  gallerySub: "كل صورة فيها حكاية",
-
-  // ★ 8) آخر جملة في الصفحة
-  outroText: "وكل ده نقطة صغيرة في بحر حبي ليكي",
-
-  // ★ 9) الأغنية: حط اسم ملف الأغنية جنب الـ index.html (مثال "song.mp3")
-  //     لو سيبتها فاضية "" هتشغل لحن هادي معمول في الموقع نفسه.
-  song: ""
-};
-
 let CFG = null, MODE = 'setup', SHARED = false;
 const LS_KEY = 'giftsite_v1';
 function hashPw(p){ // تشفير بسيط (مش حماية قوية، مجرد قفل شكلي)
@@ -955,9 +907,6 @@ function normalize(d){
     outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||''
   };
 }
-const DEMO_CFG = normalize(Object.assign({},DEMO,{pwh:hashPw('2001'),pwlen:4,
-  fromLine:'من اللي بيحبك', sigName:'اللي بيحبك', herName:'حبيبي',
-  photos:DEMO.photos.map((p,i)=>({src:'',caption:p.caption,date:['2024-02-14','2024-05-03','2024-08-21','2024-11-09','2025-03-18','2025-07-02'][i]||''}))}));
 /* ================= نهاية الحاجات اللي بتتغير ================= */
 
 /* ---------- إعدادات تقنية ---------- */
@@ -1480,7 +1429,6 @@ $('saveBtn').addEventListener('click',()=>{
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
   history.replaceState(null,'',location.pathname); location.reload();
 });
-$('demoBtn').addEventListener('click',()=>{ setupEl.classList.remove('show'); CFG=DEMO_CFG; MODE='demo'; initLock(); $('mkown').style.display='block'; });
 $('cancelEdit').addEventListener('click',()=>{ history.replaceState(null,'',location.pathname); location.reload(); });
 
 function b64enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
