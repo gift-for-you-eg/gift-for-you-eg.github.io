@@ -1030,6 +1030,7 @@ function unlock(){
   site.classList.add('show');
   setTimeout(()=>{ lockEl.style.display='none'; },800);
   startSite();
+  try{ if((CFG.yt||CFG.song) && !playing) toggleMusic(); }catch(e){}  /* autoplay on unlock (user gesture) */
 }
 
 /* ================= بناء المحتوى ================= */
@@ -1151,7 +1152,7 @@ function prepareYT(id){
         height:'200', width:'240', videoId:id,
         playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,loop:1,playlist:id,rel:0,modestbranding:1,iv_load_policy:3,fs:0},
         events:{
-          onReady:function(){ ytReady=true; },
+          onReady:function(){ ytReady=true; if(playing){ try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){} } },
           onError:function(){ ytFailed=true; },
           onStateChange:function(e){
             if(e.data===1){ playing=true; musicBtn.classList.add('playing'); }
@@ -1782,4 +1783,4 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 })();
 </script>
 </body>
-                             </html>
+  </html>
