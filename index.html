@@ -1940,6 +1940,20 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 @media(prefers-reduced-motion:reduce){.gallery.mem .ph img{animation:none!important}}
 
 .gallery.mem .shots .polaroid:nth-child(n)::before,.gallery.mem .shots .polaroid:nth-child(n)::after{transform:none;margin:0;opacity:1;box-shadow:none}
+
+/* memories v4: stacked arches, white frames, no strip */
+.gallery.mem .shots{flex-direction:column;align-items:center;gap:44px;overflow:visible;margin:0 auto;max-width:520px;background:none;box-shadow:none;scroll-snap-type:none;padding:6px 0 0}
+.gallery.mem .shots .polaroid:nth-child(n){flex:none;width:min(74vw,280px);padding:0;background:none;border:0;translate:none;scroll-snap-align:none}
+.gallery.mem .shots .polaroid:nth-child(n):nth-child(even){translate:-9% 0}
+.gallery.mem .shots .polaroid:nth-child(n):nth-child(odd){translate:9% 0}
+.gallery.mem .shots .polaroid:nth-child(n):nth-child(1){translate:0 0}
+.gallery.mem .shots .polaroid:nth-child(n)::before,.gallery.mem .shots .polaroid:nth-child(n)::after{content:none;display:none}
+.gallery.mem .shots .polaroid:nth-child(n) .ph,.gallery.mem .shots .polaroid:nth-child(n):nth-child(even) .ph{width:100%;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;border:8px solid #fff;
+ box-shadow:0 0 0 1.5px rgba(229,138,160,.5),0 0 0 12px rgba(255,255,255,.5),0 26px 44px -20px rgba(150,70,90,.55);border-color:#fff}
+.gallery.mem .shots .polaroid:nth-child(n) .meta{padding:22px 4px 0}
+.gallery.mem .shots .polaroid:nth-child(n) .cap{color:#6b3f4f;font-size:20px}
+.gallery.mem .shots .polaroid:nth-child(n) .dt{color:#b07485}
+.gallery.mem .shots .polaroid:nth-child(n) .dt svg{fill:#e58aa0}
 </style>
 <script>
 (function(){try{
