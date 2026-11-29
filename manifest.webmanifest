@@ -1,0 +1,15 @@
+{
+  "name": "حكاية حبنا",
+  "short_name": "حكاية حبنا",
+  "description": "اعمل هدية لحد بتحبه: رسالة وصور وعداد ولحن في لينك واحد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#150c14",
+  "theme_color": "#150c14",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
