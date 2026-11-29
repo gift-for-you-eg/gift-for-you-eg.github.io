@@ -589,6 +589,8 @@
   .hero>.sky.sky{z-index:0}
   .site.theme2 .bgimg.bg_hero{background-position:80% center}
   .site.theme2 .bgimg.bg_letter::after{background:rgba(18,8,14,.2)}
+  /* hero4: user-picked couple artwork (own file hero.js; rollback = revert) */
+  .site.hero4 .bgimg.bg_hero{background-position:50% 70%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 </style>
 </head>
 <body>
@@ -1774,7 +1776,7 @@ function init(B){Object.keys(map).forEach(function(k){var sec=document.querySele
  var el=document.createElement('div');el.className="bgimg bg_"+k;sec.insertBefore(el,sec.firstChild);
  function load(){var i=new Image();i.onload=function(){el.style.backgroundImage='url('+B[k]+')';el.classList.add('on');if(k==='hero'){var s=document.querySelector('.site');s&&s.classList.add('hasbg')}};i.src=B[k]}
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'400px'});io.observe(sec)}else load()})}
-if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');sm&&sm.classList.add('theme2');var t=document.createElement('script');t.src='theme2.js?v=1';t.onload=function(){init(window.B2)};t.onerror=function(){sm&&sm.classList.remove('theme2');init(B0)};document.head.appendChild(t)}else init(B0);
+if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');sm&&sm.classList.add('theme2');var t=document.createElement('script');t.src='theme2.js?v=1';t.onload=function(){init(window.B2)};t.onerror=function(){sm&&sm.classList.remove('theme2');init(B0)};document.head.appendChild(t)}else{var th=document.createElement('script');th.src='hero.js?v=1';th.onload=function(){if(window.BH){B0.hero=window.BH;var sm2=document.querySelector('.site');sm2&&sm2.classList.add('hero4')}init(B0)};th.onerror=function(){init(B0)};document.head.appendChild(th)}
 })();
 </script>
 </body>
