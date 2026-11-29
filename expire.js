@@ -30,9 +30,9 @@
   setInterval(function(){ if(expired()) end(); },20000);
   document.addEventListener('visibilitychange',function(){ if(expired()) end(); });
   /* setup: show end time */
-  var sel=document.getElementById('fLife'), nS=document.getElementById('lifeNoteS');
-  function upS(){ if(sel&&nS) nS.textContent='هتتقفل '+fmt(Date.now()+(parseInt(sel.value,10)||1)*86400000)+' (من وقت ما تحفظها).'; }
-  if(sel){ sel.addEventListener('change',upS); upS(); }
+  var nS=document.getElementById('lifeNoteS');
+  function upS(){ if(nS) nS.textContent='هتتقفل '+fmt(Date.now()+86400000)+' (يوم كامل من وقت ما تحفظها).'; }
+  upS();
   /* share modal: show end time */
   var mod=document.getElementById('shareModal'), nM=document.getElementById('lifeNote');
   function upM(){ try{ if(nM&&CFG&&CFG.exp) nM.textContent='الهدية هتتقفل '+fmt(CFG.exp)+'.'; }catch(e){} }
