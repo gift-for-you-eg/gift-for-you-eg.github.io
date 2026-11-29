@@ -1810,12 +1810,13 @@ if(/[?&]theme=2/.test(location.search)){var sm=document.querySelector('.site');s
 .lw2.open #letterBody p.wr{opacity:0;clip-path:inset(0 0 0 100%);animation:wrt 1.3s ease forwards;animation-delay:var(--d)}
 @keyframes wrt{0%{opacity:.2;clip-path:inset(-4px 0 -4px 100%);filter:blur(1.5px)}100%{opacity:1;clip-path:inset(-4px 0 -4px 0);filter:none}}
 .lw2 .sig{opacity:0;transition:opacity 1s ease var(--sd,6s)}
-.lw2.open .sig{opacity:1}
+.lw2 .sig{transition:opacity 1.2s ease}.lw2.open .sig{opacity:0}.lw2.open .sig.go,.lw2.open.rmo .sig{opacity:1}
+.lw2 .tw{opacity:0;transition:opacity .35s ease}.lw2 .tw.on{opacity:1}
 .lw2{overflow-x:clip}
 .lw2 .petal{position:absolute;top:-20px;width:12px;height:12px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffb6c1,#e0607e);opacity:0;pointer-events:none;z-index:5}
 .lw2.open .petal{animation:fall var(--t) linear var(--pd) infinite}
 @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}100%{transform:translate(var(--x),520px) rotate(300deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.lw2 *{animation:none!important;transition:none!important}.lw2.open #letterBody p.wr{opacity:1;clip-path:none}.lw2 .petal{display:none}}
+@media (prefers-reduced-motion:reduce){.lw2 *{animation:none!important;transition:none!important}.lw2.open #letterBody p.wr{opacity:1;clip-path:none}.lw2 .petal{display:none}.lw2 .tw{opacity:1}}
 </style>
 <script>
 (function(){try{
@@ -1832,8 +1833,16 @@ var hint=document.createElement('div');hint.className='taphint';hint.textContent
 var gl=document.createElement('div');gl.className='glow';w.insertBefore(gl,w.firstChild);
 var open=false;
 function go(){if(open)return;open=true;
- var P=ps.querySelectorAll('#letterBody p');P.forEach(function(p,i){p.classList.add('wr');p.style.setProperty('--d',(1.5+i*1.25)+'s')});
- ps.querySelector('.sig').style.setProperty('--sd',(1.5+P.length*1.25+.3)+'s');
+ var P=ps.querySelectorAll('#letterBody p'),sg=ps.querySelector('.sig'),W=[];
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ P.forEach(function(p){var tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),ns=[],n;while(n=tw.nextNode())ns.push(n);
+  ns.forEach(function(t){var parts=t.nodeValue.split(/(\s+)/),f=document.createDocumentFragment();
+   parts.forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x))}else{var e=document.createElement('span');e.className='tw';e.textContent=x;W.push(e);f.appendChild(e)}});
+   t.parentNode.replaceChild(f,t)})});
+ sg.style.setProperty('--sd','0s');
+ if(rm){W.forEach(function(e){e.classList.add('on')});sg.classList.add('go')}
+ else{var k=0;function nx(){if(k>=W.length){sg.classList.add('go');return}var e=W[k++];e.classList.add('on');var t=e.textContent;setTimeout(nx,/[.!?؟،,]$/.test(t)?520:240)}
+  sg.style.setProperty('--sd','0s');setTimeout(nx,1500)}
  for(var i=0;i<9;i++){var s=document.createElement('span');s.className='petal';s.style.left=(8+i*10.5)+'%';s.style.setProperty('--x',((i%2?1:-1)*(20+i*6))+'px');s.style.setProperty('--t',(7+i%4*1.5)+'s');s.style.setProperty('--pd',(1+i*.7)+'s');w.appendChild(s)}
  w.classList.add('open');
  if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}
