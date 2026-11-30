@@ -1483,21 +1483,27 @@ const SHORT_MAX=46000;   // أكبر حجم يقبله المخزنين مع ب�
 function u8b64(b){ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64u8(t){ t=String(t||'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const bin=atob(t); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
 
+async function pipeBytes(u8,ts){ const w=ts.writable.getWriter(); w.write(u8); w.close(); return new Uint8Array(await new Response(ts.readable).arrayBuffer()); }
 async function sealPayload(obj){
   if(!(window.crypto&&crypto.subtle)) throw new Error('nocrypto');
   const key=await crypto.subtle.generateKey({name:'AES-GCM',length:128},true,['encrypt','decrypt']);
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  let data=new TextEncoder().encode(JSON.stringify(obj)), tag='e1:';
+  if(window.CompressionStream){ try{ const z=await pipeBytes(data,new CompressionStream('deflate-raw')); if(z.length<data.length){ data=z; tag='e2:'; } }catch(e){} }
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data));
   const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
   const all=new Uint8Array(iv.length+ct.length); all.set(iv,0); all.set(ct,iv.length);
-  return {key:u8b64(raw), body:'e1:'+u8b64(all)};
+  return {key:u8b64(raw), body:tag+u8b64(all)};
 }
 async function openPayload(keyStr, text){
   if(!(window.crypto&&crypto.subtle)) throw new Error('nocrypto');
   const key=await crypto.subtle.importKey('raw',b64u8(keyStr),{name:'AES-GCM'},false,['decrypt']);
-  const all=b64u8(String(text).replace(/^e1:/,'').replace(/\s+/g,''));
+  const zipped=/^e2:/.test(String(text).trim());
+  const all=b64u8(String(text).trim().replace(/^e[12]:/,'').replace(/\s+/g,''));
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},key,all.slice(12));
-  return JSON.parse(new TextDecoder().decode(pt));
+  let bytes=new Uint8Array(pt);
+  if(zipped){ if(!window.DecompressionStream) throw new Error('nocrypto'); bytes=await pipeBytes(bytes,new DecompressionStream('deflate-raw')); }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 /* ---------- قراءة من المخازن: بالتوازي، وبأول نسخة سليمة ---------- */
@@ -1515,7 +1521,7 @@ async function fetchText(url,opts,ms){
 function looksPayloadText(t){
   t=String(t||'').trim();
   if(!t) return false;
-  if(/^(e1:|g1:)/.test(t)) return true;
+  if(/^(e1:|e2:|g1:)/.test(t)) return true;
   return /^[A-Za-z0-9+/=_-]{40,}$/.test(t);
 }
 function readStores(pairs){
@@ -1659,7 +1665,7 @@ async function loadLegacyShort(s){
 async function loadToken(t){
   if(!t.p||!t.p.length) throw new Error('nopairs');
   const text=await readStores(t.p);
-  if(t.m==='g'||text.indexOf('g1:')===0) return b64dec(text.replace(/^g1:/,'').replace(/\s+/g,''));
+  if(t.m==='g'||text.indexOf('g1:')===0) throw new Error('oldlink');
   return await openPayload(t.k,text);
 }
 
@@ -1693,24 +1699,23 @@ async function resolveCandidate(cand){
   c=c.replace(/^#+/,'').split('&')[0].split('?')[0];
   c=c.replace(/[)\].,;:'"»]+$/,'');
   if(/^h1_/.test(c)) return await loadToken(tokenDecode(c));
-  if(/^(e|g)\./.test(c)) return await loadLegacyShort(c);
+  if(/^(e|g)\./.test(c)) throw new Error('oldlink');
   if(/^[A-Za-z0-9+/=_-]{40,}$/.test(c)){
-    const d=b64dec(c);
-    if(d&&typeof d==='object'&&(d.herName||d.pwh)) return d;
-    throw new Error('badinline');
+    throw new Error('oldlink');
   }
   throw new Error('unknown');
 }
 
 function loadFail(kind){
   const msg={
+    oldlink:['اللينك ده قديم ومبقاش شغال','اطلب لينك جديد من اللي بعتلك الهدية.'],
     nocrypto:['المتصفح ده قديم ومش قادر يفتح تشفير الهدية','جرّب تفتح اللينك من كروم، ولو المشكلة فضلت اطلب اللينك تاني من اللي بعتلك.'],
     notfound:['مش لاقيين الهدية على النت','يمكن اللينك مش كامل أو النت عندك مقفول. جرّب تاني، ولو المشكلة فضلت اطلب اللينك تاني.'],
     default:['مش قادرين نفتح الهدية دلوقتي','يمكن اللينك ناقص من الشات. جرّب تاني، ولو المشكلة فضلت اطلب اللينك تاني من اللي بعتلك.']
   }[kind]||['مش قادرين نفتح الهدية دلوقتي','جرّب تاني، ولو المشكلة فضلت اطلب اللينك تاني من اللي بعتلك.'];
   setupEl.classList.remove('show');
   lockEl.classList.add('hidden');
-  showLoad(msg[0],msg[1],true);
+  showLoad(msg[0],msg[1],kind!=='oldlink');
 }
 
 (async function boot(){
@@ -1727,7 +1732,7 @@ function loadFail(kind){
       }catch(e){ err=e; }
     }
     const em=String((err&&err.message)||'');
-    loadFail(/nocrypto/.test(em)?'nocrypto':(/^h[45]|notfound|badtext|badinline|badtoken|nopairs|Failed to fetch|NetworkError|abort/i.test(em)?'notfound':'default'));
+    loadFail(/oldlink/.test(em)?'oldlink':/nocrypto/.test(em)?'nocrypto':(/^h[45]|notfound|badtext|badinline|badtoken|nopairs|Failed to fetch|NetworkError|abort/i.test(em)?'notfound':'default'));
     return;
   }
   let saved=null; try{ saved=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
@@ -1823,4 +1828,4 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script src="lines.js?v=1"></script>
 <script src="landing.js?v=2"></script>
 </body>
-      </html>
+  </html>
