@@ -1420,7 +1420,7 @@ $('saveBtn').addEventListener('click',()=>{
   const err=$('setupErr'); err.textContent='';
   const to=$('fTo').value.trim(), from=$('fFrom').value.trim(), pw=$('fPw').value.replace(/\D/g,''),
         date=getDateValue(), letter=$('fLetter').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  const editing=!!localStorage.getItem(LS_KEY);
+  const editing=MODE==='own' && !!localStorage.getItem(LS_KEY);
   const old=editing?JSON.parse(localStorage.getItem(LS_KEY)):null;
   if(!to) return showErr('اكتب اسم حبيبك أو حبيبتك.');
   if(!from) return showErr('اكتب اسمك.');
@@ -1436,9 +1436,11 @@ $('saveBtn').addEventListener('click',()=>{
   };
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
-  history.replaceState(null,'',location.pathname); location.reload();
+  history.replaceState(null,'',location.pathname);
+  CFG=normalize(d); MODE='own'; SHARED=false; setupEl.classList.remove('show');
+  if(unlocked) startSite(); else initLock(); window.scrollTo(0,0);
 });
-$('cancelEdit').addEventListener('click',()=>{ history.replaceState(null,'',location.pathname); location.reload(); });
+$('cancelEdit').addEventListener('click',()=>{ setupEl.classList.remove('show'); window.scrollTo(0,0); });
 
 function b64enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64dec(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
@@ -1718,10 +1720,6 @@ function loadFail(kind){
     loadFail(/oldlink/.test(em)?'oldlink':/nocrypto/.test(em)?'nocrypto':(/^h[45]|notfound|badtext|badinline|badtoken|nopairs|Failed to fetch|NetworkError|abort/i.test(em)?'notfound':'default'));
     return;
   }
-  let saved=null; try{ saved=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
-  if(saved && !/[?&]new=1/.test(location.search)){
-    CFG=normalize(saved); MODE='own'; initLock(); return;
-  }
   showSetup(false);
 })();
 const _unlock=unlock;
@@ -1809,6 +1807,6 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 <script src="lines.js?v=1"></script>
-<script src="landing.js?v=3"></script>
+<script src="landing.js?v=4"></script>
 </body>
-  </html>
+      </html>
