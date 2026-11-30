@@ -1561,7 +1561,7 @@ function tokenDecode(t){
   while(t.length%4) t+='=';
   const o=JSON.parse(decodeURIComponent(escape(atob(t))));
   if(!o||typeof o!=='object'||!o.p) throw new Error('badtoken');
-  return {m:o.m||'e', k:o.k||'', p:(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; })};
+  return {v:o.v||0, m:o.m||'e', k:o.k||'', p:(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; })};
 }
 
 function tiny(src,M,q){
@@ -1595,7 +1595,7 @@ async function shortLink(withPh){
     try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
   }
   if(!pairs.length) throw (lastErr||new Error('nostore'));
-  const tok=tokenEncode({v:2,m:'e',k:sealed.key,p:pairs});
+  const tok=tokenEncode({v:3,m:'e',k:sealed.key,p:pairs});
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
 
@@ -1664,6 +1664,7 @@ async function loadLegacyShort(s){
   return await openPayload(key,text);
 }
 async function loadToken(t){
+  if(t.v!==3||t.m==='g') throw new Error('oldlink');
   if(!t.p||!t.p.length) throw new Error('nopairs');
   const text=await readStores(t.p);
   if(t.m==='g'||String(text).trim().indexOf('e2:')!==0) throw new Error('oldlink');
@@ -1829,4 +1830,4 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script src="lines.js?v=1"></script>
 <script src="landing.js?v=2"></script>
 </body>
-    </html>
+  </html>
