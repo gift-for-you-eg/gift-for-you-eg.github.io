@@ -1488,8 +1488,9 @@ async function sealPayload(obj){
   if(!(window.crypto&&crypto.subtle)) throw new Error('nocrypto');
   const key=await crypto.subtle.generateKey({name:'AES-GCM',length:128},true,['encrypt','decrypt']);
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  let data=new TextEncoder().encode(JSON.stringify(obj)), tag='e1:';
-  if(window.CompressionStream){ try{ const z=await pipeBytes(data,new CompressionStream('deflate-raw')); if(z.length<data.length){ data=z; tag='e2:'; } }catch(e){} }
+  let data=new TextEncoder().encode(JSON.stringify(obj)), tag='e2:';
+  if(!window.CompressionStream) throw new Error('nocompress');
+  data=await pipeBytes(data,new CompressionStream('deflate-raw'));
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,data));
   const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
   const all=new Uint8Array(iv.length+ct.length); all.set(iv,0); all.set(ct,iv.length);
@@ -1665,7 +1666,7 @@ async function loadLegacyShort(s){
 async function loadToken(t){
   if(!t.p||!t.p.length) throw new Error('nopairs');
   const text=await readStores(t.p);
-  if(t.m==='g'||text.indexOf('g1:')===0) throw new Error('oldlink');
+  if(t.m==='g'||String(text).trim().indexOf('e2:')!==0) throw new Error('oldlink');
   return await openPayload(t.k,text);
 }
 
@@ -1828,4 +1829,4 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script src="lines.js?v=1"></script>
 <script src="landing.js?v=2"></script>
 </body>
-  </html>
+    </html>
