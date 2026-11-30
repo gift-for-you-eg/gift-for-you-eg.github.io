@@ -41,7 +41,7 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
   var setup=document.getElementById('setup'), edit=document.getElementById('cancelEdit');
   var h1=setup&&setup.querySelector('h1');
   if(h1){ var bt=document.createElement('p'); bt.className='brandtag'; bt.textContent='حكاية حبنا'; h1.parentNode.insertBefore(bt,h1); }
-  var done=false; try{ done=sessionStorage.getItem('hh_in')==='1'; }catch(e){}
+  var done=false;
   function check(){
     if(done||!setup) return;
     var showing=setup.classList.contains('show');
@@ -49,7 +49,7 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
     if(showing&&!editing){ land.classList.add('on'); document.body.style.overflow='hidden'; }
   }
   document.getElementById('hhGo').addEventListener('click',function(){
-    done=true; try{sessionStorage.setItem('hh_in','1');}catch(e){}
+    done=true;
     land.classList.remove('on'); document.body.style.overflow=''; window.scrollTo(0,0);
   });
   if(setup&&window.MutationObserver) new MutationObserver(check).observe(setup,{attributes:true,attributeFilter:['class']});
