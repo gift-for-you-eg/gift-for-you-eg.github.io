@@ -1444,41 +1444,22 @@ function b64enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o))))
 function b64dec(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
 
 /* ================= لينك قصير: الهدية بتتحفظ مشفرة في مخزن مجاني، واللينك بيبقى id صغير ================= */
+const FS_BASE='https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents/g';
+function fsId(){ const a=new Uint8Array(24); crypto.getRandomValues(a); const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<a.length;i++) s+=c[a[i]%c.length]; return s; }
 const STORES=[
-  { tag:'d', max:46000,
+  { tag:'f', max:190000,
     put:async t=>{
-      const r=await fetch('https://dpaste.com/api/v2/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:'content='+encodeURIComponent(t)+'&format=url&expires=365'});
-      if(!r.ok) throw new Error('dp'+r.status);
-      const u=(await r.text()).trim(), m=u.match(/dpaste\.com\/([A-Za-z0-9]+)/);
-      if(!m) throw new Error('dpparse'); return m[1];
+      const id=fsId();
+      const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t}}})});
+      if(!r.ok) throw new Error('fs'+r.status);
+      return id;
     },
     get:async id=>{
-      return await fetchText('https://dpaste.com/'+encodeURIComponent(id)+'.txt');
-    } },
-  { tag:'p', max:200000,
-    put:async t=>{
-      const r=await fetch('https://api.pastes.dev/post',{method:'POST',headers:{'Content-Type':'text/plain'},body:t});
-      if(!r.ok) throw new Error('ps'+r.status);
-      const j=await r.json(); if(!j||!j.key) throw new Error('psparse'); return j.key;
-    },
-    get:async id=>{
-      return await fetchText('https://api.pastes.dev/'+encodeURIComponent(id));
-    } },
-  { tag:'j', max:200000,
-    put:async t=>{
-      const r=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:t})});
-      if(!r.ok) throw new Error('jb'+r.status);
-      const loc=String(r.headers.get('Location')||r.headers.get('X-jsonblob-id')||'');
-      const m=loc.match(/([A-Za-z0-9_-]{8,})\s*$/);
-      if(!m) throw new Error('jbparse'); return m[1];
-    },
-    get:async id=>{
-      const t=await fetchText('https://jsonblob.com/api/jsonBlob/'+encodeURIComponent(id),{headers:{'Accept':'application/json'}});
-      try{ const j=JSON.parse(t); return typeof j==='string'?j:((j&&j.p)||''); }catch(e){ return ''; }
+      const t=await fetchText(FS_BASE+'/'+encodeURIComponent(id));
+      try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
     } }
 ];
-const SHORT_MAX=46000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين)
+const SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين)
 
 function u8b64(b){ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64u8(t){ t=String(t||'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const bin=atob(t); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
@@ -1595,7 +1576,7 @@ async function shortLink(withPh){
     try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
   }
   if(!pairs.length) throw (lastErr||new Error('nostore'));
-  const tok=tokenEncode({v:3,m:'e',k:sealed.key,p:pairs});
+  const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs});
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
 
@@ -1664,7 +1645,7 @@ async function loadLegacyShort(s){
   return await openPayload(key,text);
 }
 async function loadToken(t){
-  if(t.v!==3||t.m==='g') throw new Error('oldlink');
+  if(t.v!==4||t.m==='g') throw new Error('oldlink');
   if(!t.p||!t.p.length) throw new Error('nopairs');
   const text=await readStores(t.p);
   if(t.m==='g'||String(text).trim().indexOf('e2:')!==0) throw new Error('oldlink');
@@ -1828,6 +1809,6 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 <script src="lines.js?v=1"></script>
-<script src="landing.js?v=2"></script>
+<script src="landing.js?v=3"></script>
 </body>
   </html>
