@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?
+Disallow: /404.html
+Sitemap: https://gift-for-you-eg.github.io/sitemap.xml
