@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
-Disallow: /*?
+Disallow: /?s=
+Disallow: /?t=
+Disallow: /?gift=
+Disallow: /?g=
+Disallow: /?d=
+Disallow: /?h=
+Disallow: /?share=
+Disallow: /?p=
+Disallow: /?id=
 Disallow: /404.html
 Sitemap: https://gift-for-you-eg.github.io/sitemap.xml
