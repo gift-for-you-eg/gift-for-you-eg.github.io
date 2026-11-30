@@ -19,6 +19,11 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 #hhLand details ul{margin:0 0 10px;padding:0 18px 0 0;font-size:14px;line-height:1.95;color:rgba(251,241,234,.88)}\
 #hhLand details li{margin-bottom:6px}\
 #hhLand .fine{font-size:12px;color:rgba(246,201,204,.5);margin-top:22px}\
+#seoInfo{max-width:460px;margin:0 auto;padding:8px 22px 30px;text-align:right;color:rgba(251,241,234,.88);font-family:"Cairo","Segoe UI",Tahoma,sans-serif}\
+#seoInfo h2{font-family:"Aref Ruqaa","Amiri",serif;font-size:24px;line-height:1.5;color:#fbdcc6;margin:22px 0 8px}\
+#seoInfo h3{font-size:15px;color:#f9d7c6;margin:14px 0 2px}\
+#seoInfo p,#seoInfo li{font-size:14px;line-height:1.95;margin:0 0 6px}\
+#seoInfo ol{margin:0;padding:0 20px 0 0}\
 .brandtag{font-family:"Aref Ruqaa","Amiri",serif;font-size:20px;color:#e8b9a6;text-align:center;margin:0 0 -6px;letter-spacing:.02em}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var land=document.createElement('div'); land.id='hhLand';
@@ -38,6 +43,8 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 </ul></details>\
 <p class="fine">حكاية حبنا</p></div>';
   document.body.appendChild(land);
+  var seo=document.getElementById('seoInfo');
+  if(seo){ if(location.search||location.hash){ seo.parentNode.removeChild(seo); } else { land.appendChild(seo); } }
   var setup=document.getElementById('setup'), edit=document.getElementById('cancelEdit');
   var h1=setup&&setup.querySelector('h1');
   if(h1){ var bt=document.createElement('p'); bt.className='brandtag'; bt.textContent='حكاية حبنا'; h1.parentNode.insertBefore(bt,h1); }
