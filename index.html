@@ -742,9 +742,10 @@
     <p class="sendline">ابعت اللينك لمن تحب</p>
     <label class="wp"><input type="checkbox" id="withPhotos" checked> ضيف الصور جوه الهدية</label>
     <p id="shareInfo" class="sinfo"></p>
+    <button class="btn" id="shareRetry" type="button" style="display:none">جرّب تاني</button>
     <button class="btn ghost out" id="closeShare" type="button">معاينة</button>
     <button class="btn ghost" id="nativeShare" type="button" style="display:none">شارك من التطبيقات</button>
-    <p class="snote">ابعت الباسورد لحبيبك مع اللينك. اللينك بيشتغل على الواتساب وعلى أي موبايل، ولو حصلت مشكلة افتح موقعك واعمل لينك جديد.</p>
+    <p class="snote">أي حد معاه اللينك يقدر يفتح الهدية. الباسورد قفل خفيف بس، مش حماية حقيقية. ابعت الباسورد لحبيبك مع اللينك.</p>
   </div>
 </div>
 
@@ -1591,41 +1592,29 @@ async function shortLink(withPh){
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
 
-async function inlineLink(withPh){
-  const CAP=1800;
-  const steps=withPh?[[130,.4],[110,.35],[96,.3],[80,.25]]:[[130,.4]];
-  let last='';
-  for(let i=0;i<steps.length;i++){
-    const d=await payloadFor(withPh,steps[i][0],steps[i][1]);
-    last=shareBase()+'?g='+b64enc(d);
-    if(last.length<=CAP) return {url:last, dropped:false};
-  }
-  const d=await payloadFor(false,0,0);
-  return {url:shareBase()+'?g='+b64enc(d), dropped:withPh};
-}
-
 let shareSeq=0;
 async function refreshShare(){
   const seq=++shareSeq, withPh=$('withPhotos').checked;
   const inp=$('shareUrl'), info=$('shareInfo'), pw=localStorage.getItem(LS_KEY+'_pw');
-  inp.value=''; info.textContent='بنجهز اللينك…';
+  inp.value=''; setShareOk(false); $('shareRetry').style.display='none'; info.textContent='بنجهز اللينك…';
   try{
     const r=await shortLink(withPh);
     if(seq!==shareSeq) return;
-    inp.value=r.url;
-    info.textContent='لينك قصير وآمن للواتساب ✓ • طوله '+r.url.length+' حرف'+(pw?' • الباسورد: '+pw:'');
+    inp.value=r.url; setShareOk(true);
+    info.textContent='لينك قصير للواتساب • طوله '+r.url.length+' حرف'+(pw?' • الباسورد: '+pw:'');
   }catch(e){
-    try{
-      const r=await inlineLink(withPh);
-      if(seq!==shareSeq) return;
-      inp.value=r.url;
-      info.textContent='طول اللينك '+r.url.length+' حرف'+(r.dropped?' (شيلنا الصور عشان اللينك يبقى قصير)':'')+(r.url.length>1500?' — ممكن واتساب يقطعه، جرّب من غير صور':'');
-    }catch(e2){
-      if(seq!==shareSeq) return;
-      info.textContent='مش قادرين نجهز اللينك دلوقتي. اتأكد من النت وجرّب تاني.';
-    }
+    if(seq!==shareSeq) return;
+    inp.value=''; setShareOk(false);
+    info.textContent='مش قادرين نجهز اللينك دلوقتي. اتأكد من النت وجرّب تاني.';
+    $('shareRetry').style.display='block';
   }
 }
+function setShareOk(ok){
+  $('copyBtn').style.display=ok?'':'none';
+  $('nativeShare').style.visibility=ok?'':'hidden';
+  if(ok) $('shareRetry').style.display='none';
+}
+$('shareRetry').addEventListener('click',refreshShare);
 $('withPhotos').addEventListener('change',refreshShare);
 $('shareBtn').addEventListener('click',()=>{
   $('shareModal').classList.add('show'); refreshShare();
@@ -1834,4 +1823,4 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script src="lines.js?v=1"></script>
 <script src="landing.js?v=2"></script>
 </body>
-</html>
+      </html>
