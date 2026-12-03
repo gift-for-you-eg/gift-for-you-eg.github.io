@@ -1609,6 +1609,7 @@ async function shortLink(withPh){
     try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
   }
   if(!pairs.length) throw (lastErr||new Error('nostore'));
+  if(!window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
   const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs});
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
