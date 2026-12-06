@@ -675,7 +675,7 @@
   font:600 12.5px var(--font-ui);color:rgba(246,201,204,.82);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rbox{margin:0 0 12px;padding:10px 12px;border-radius:16px;border:1px solid rgba(244,185,164,.4);background:rgba(255,255,255,.05)}
 .rbox[hidden]{display:none}
-.rtxt{margin:0 0 10px;font-size:13px;line-height:1.95;color:#f9d7c6;white-space:pre-line;word-break:break-word;text-align:right}
+.rtxt{margin:0 0 10px;font-size:13px;line-height:1.95;color:#f9d7c6;white-space:pre-line;word-break:break-all;text-align:right;unicode-bidi:plaintext}
 #copyRemind{display:block;width:100%;margin:0;padding:10px;font-size:12.5px;border-radius:999px;
   border:1px solid rgba(244,185,164,.6);background:rgba(255,255,255,.08);color:#ffe9dc;font-family:var(--font-ui);font-weight:600;cursor:pointer}
 /* ===== gallery: one by one ===== */
@@ -956,14 +956,24 @@
         <div class="seal"><svg><use href="#heartShape"/></svg></div>
       </div>
     </div>
-    <svg class="envfront reveal" viewBox="0 0 360 130" aria-hidden="true">
-      <defs><linearGradient id="envg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e8cf"/><stop offset="1" stop-color="#e3c9a2"/></linearGradient></defs>
-      <path d="M0 22L180 82 360 22V122a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="url(#envg)" stroke="#caa97c" stroke-width="1"/>
-      <path d="M0 128L130 62M360 128L230 62" stroke="#caa97c" stroke-width="1" opacity=".7" fill="none"/>
-      <path d="M0 22L180 82 360 22" fill="none" stroke="#d9bc90" stroke-width="1.5"/>
-      <ellipse cx="180" cy="84" rx="26" ry="7" fill="#000" opacity=".18"/>
-      <use href="#heartShape" x="152" y="52" width="56" height="52" fill="url(#wax)"/>
-      <path d="M180 76c-5-6-13-2-11 5 1 4 6 7 11 11 5-4 10-7 11-11 2-7-6-11-11-5z" fill="none" stroke="#f08a93" stroke-width="1.2" opacity=".6"/>
+    <svg class="envfront reveal" viewBox="0 0 360 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="envg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e3"/><stop offset=".45" stop-color="#f6e6c9"/><stop offset="1" stop-color="#dfc198"/></linearGradient>
+        <linearGradient id="envflap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0da"/><stop offset="1" stop-color="#ecd8b4"/></linearGradient>
+        <linearGradient id="envsheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="envinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f4f2b" stop-opacity=".42"/><stop offset="1" stop-color="#6f4f2b" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect x="98" y="4" width="164" height="42" rx="5" fill="#fffcf6" stroke="#e7d5b7" stroke-width="1"/>
+      <path d="M106 30h148" stroke="#eee0c9" stroke-width="1"/>
+      <path d="M16 32h328a10 10 0 0 1 10 10v138a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10z" fill="url(#envg)" stroke="#c8a676" stroke-width="1.2"/>
+      <path d="M6 40h348v24H6z" fill="url(#envinner)"/>
+      <path d="M6 46 180 132 6 192Z" fill="#e8d2ac" opacity=".5"/>
+      <path d="M354 46 180 132 354 192Z" fill="#e8d2ac" opacity=".5"/>
+      <path d="M10 36 180 128 350 36Z" fill="url(#envflap)" opacity=".95"/>
+      <path d="M10 36 180 128 350 36" fill="none" stroke="#c9a677" stroke-width="1.2" opacity=".9"/>
+      <path d="M10 190 180 128 350 190" fill="none" stroke="#c9a677" stroke-width="1.1" opacity=".5"/>
+      <path d="M6 44 180 132 6 192M354 44 180 132 354 192" fill="none" stroke="#d3b389" stroke-width=".9" opacity=".45"/>
+      <path d="M16 32h328a10 10 0 0 1 10 10v138a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10z" fill="url(#envsheen)" opacity=".5"/>
     </svg>
   </section>
 
@@ -1065,7 +1075,7 @@
 <p>لأ، الهدية بتفضل مفتوحة على طول من غير تاريخ انتهاء، واللينك بيفضل شغال.</p>
 </section>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="hero0.js?v=1"></script>
 <style>
 /* letter2: tap-to-open envelope (rollback = revert this commit) */
@@ -1101,6 +1111,20 @@
 .lw2 .petal{position:absolute;top:-20px;width:12px;height:12px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffb6c1,#e0607e);opacity:0;pointer-events:none;z-index:5}
 .lw2.open .petal{animation:fall var(--t) linear var(--pd) infinite}
 @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}100%{transform:translate(var(--x),520px) rotate(300deg);opacity:0}}
+/* ===== envelope: spacing, depth, engraved seal ===== */
+.letter-wrap{padding-top:96px;padding-bottom:56px}
+.lw2 .envbox{max-width:296px;margin:0 auto;perspective:900px}
+.lw2 .envfront{filter:drop-shadow(0 20px 24px rgba(0,0,0,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.lw2 .envbox::after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 72%);filter:blur(7px);z-index:0;pointer-events:none}
+.lw2 .flap{top:16%;height:48%;background:linear-gradient(180deg,#fbf0da,#ecd8b4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.lw2 .sealov{left:41.65%;top:49%;width:16.7%;height:30%;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45));transform:rotate(-6deg)}
+.lw2 .sealov i::after{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.55),rgba(255,255,255,.12) 40%,rgba(255,255,255,0) 66%)}
+.lw2 .sealov b{top:30%;font-size:23px;font-weight:700;color:rgba(74,10,26,.86);
+  text-shadow:0 1px 0 rgba(255,214,196,.55),0 -1px 1px rgba(0,0,0,.5)}
+.lw2 .sealov.hasL i svg{display:none}
+.lw2 .taphint{margin-top:26px;font-size:13.5px;color:#fbe4d2}
 @media (prefers-reduced-motion:reduce){.lw2 *{animation:none!important;transition:none!important}.lw2.open #letterBody p.wr{opacity:1;clip-path:none}.lw2 .petal{display:none}.lw2 .tw{opacity:1}}
 
 </style>
@@ -1114,7 +1138,7 @@ ef.parentNode.insertBefore(box,ef);box.appendChild(ef);ef.classList.remove('reve
 var fl=document.createElement('div');fl.className='flap';box.appendChild(fl);
 var so=document.createElement('div');so.className='sealov';so.innerHTML='<i><svg viewBox="0 0 56 52"><use href="#heartShape"/></svg><b></b></i>';box.appendChild(so);
 var sn=document.getElementById('sigName'),ib=so.querySelector('b');
-function ini(){var t=(sn&&sn.textContent||'').trim();ib.textContent=(t&&t!=='اللي بيحبك')?Array.from(t)[0]:''}
+function ini(){var t=(sn&&sn.textContent||'').trim();var has=!!(t&&t!=='اللي بيحبك'&&t!=='اسمك');ib.textContent=has?Array.from(t)[0]:'';if(so.classList)so.classList.toggle('hasL',has)}
 ini();if(sn&&window.MutationObserver)new MutationObserver(ini).observe(sn,{childList:true,characterData:true,subtree:true});
 var hint=document.createElement('div');hint.className='taphint';hint.textContent='اضغط على الظرف عشان تفتحه';box.parentNode.insertBefore(hint,box.nextSibling);
 var gl=document.createElement('div');gl.className='glow';w.insertBefore(gl,w.firstChild);
