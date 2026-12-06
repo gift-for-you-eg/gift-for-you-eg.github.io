@@ -33,7 +33,7 @@ var CFG={
       art:'<defs><linearGradient id="ssg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0da"/><stop offset="1" stop-color="#ff7b93"/></linearGradient></defs><path d="M12 25C4 19 1 14 1 10 1 6.800 3.500 4.500 6.500 4.500c2.300 0 4.300 1.200 5.500 3.300 1.200-2.100 3.200-3.300 5.500-3.300 3 0 5.500 2.300 5.500 5.500 0 4-3 9-11 15z" fill="url(#ssg)" opacity=".95"/><path d="M23 19C18.500 15.500 17 12.500 17 10.300c0-1.700 1.300-3 3-3 1.200 0 2.300.7 3 1.800.7-1.100 1.800-1.800 3-1.800 1.700 0 3 1.300 3 3 0 2.200-1.500 5.200-6 8.700z" fill="#ffe6ec" opacity=".9" transform="translate(2.500 -3.500)"/>'
     },
     mother:{
-      tag:'هدية لأغلى حبيبة: ماما',
+      tag:'هدية لأغلى ماما',
       lead:'عيد الأم: اعمل لماما هدية من القلب، رسالة بكلامك وصور الذكريات وعداد بيحسب من يوم ما اتولدتوا، في لينك واحد بباسورد.',
       btn:'اعمل هدية لماما دلوقتي',
       w:{lbl:'اسم ماما',ph:'مثلا: ماما الحبيبة',prev:'اسم ماما هنا',err:'اكتب اسم ماما.'},
@@ -134,6 +134,7 @@ function giftTags(T){
     }
   }catch(e){}
 }
+var GBG={valentine:'bg-valentine.webp',mother:'bg-mother.webp',newyear:'bg-newyear.webp',birthday:'bg-birthday.webp'};
 function applyGift(th){
   try{
     if(!th||th==='default'||!CFG.themes[th]) return false;
@@ -161,6 +162,7 @@ function applyGift(th){
       S+'.pad button:active{background:'+c.a+'55!important;border-color:'+c.a+'!important}'+
       S+'.halo{background:radial-gradient(circle,'+c.glow+' 0%,transparent 68%)!important}'+
       S+'.skymoon{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
+      S+'.hero .bgimg.bg_hero{background-image:url(https://gift-for-you-eg.github.io/'+GBG[th]+')!important;background-position:50% 42%!important}'+
       S+'.hero .bgimg.bg_hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,'+c.a+'40,transparent 55%,'+c.d+'33);pointer-events:none}';
     giftTags(T);
     return true;
