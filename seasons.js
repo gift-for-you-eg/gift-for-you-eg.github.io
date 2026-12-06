@@ -135,6 +135,7 @@ function giftTags(T){
   }catch(e){}
 }
 var GBG={valentine:'bg-valentine.webp',mother:'bg-mother.webp',newyear:'bg-newyear.webp',birthday:'bg-birthday.webp'};
+var GDIM={valentine:.22,mother:.55,newyear:.2,birthday:.15};
 function applyGift(th){
   try{
     if(!th||th==='default'||!CFG.themes[th]) return false;
@@ -163,7 +164,7 @@ function applyGift(th){
       S+'.halo{background:radial-gradient(circle,'+c.glow+' 0%,transparent 68%)!important}'+
       S+'.skymoon{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
       S+'.hero .bgimg.bg_hero{background-image:url(https://gift-for-you-eg.github.io/'+GBG[th]+')!important;background-position:50% 42%!important}'+
-      S+'.hero .bgimg.bg_hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,'+c.a+'40,transparent 55%,'+c.d+'33);pointer-events:none}';
+      S+'.hero .bgimg.bg_hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,'+c.a+'40,transparent 55%,'+c.d+'33),rgba(16,9,13,'+(GDIM[th]||.2)+');pointer-events:none}';
     giftTags(T);
     return true;
   }catch(e){ return false; }
