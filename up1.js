@@ -76,7 +76,7 @@
  var to=$('fTo').value.trim(), letter=$('fLetter').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
  var d=$('fDay').value, m=$('fMonth').value, y=$('fYear').value;
  var msg='';
- if(!to) msg='اكتب اسم حبيبك أو حبيبتك.'; else if(!d||!m||!y) msg='اختار يوم وشهر وسنة العداد.'; else if(!letter.length) msg='اكتب الرسالة.';
+ if(!to) msg=((window.SeasonTheme&&SeasonTheme.w&&SeasonTheme.w.err)||'اكتب اسم حبيبك أو حبيبتك.'); else if(!d||!m||!y) msg='اختار يوم وشهر وسنة العداد.'; else if(!letter.length) msg='اكتب الرسالة.';
  if(msg){ var e1=document.createElement('div'); e1.className='err'; e1.id='upErr1'; var old=$('upErr1'); if(old) old.remove(); e1.textContent=msg; groups[1][groups[1].length-1].appendChild(e1); try{ e1.scrollIntoView({block:'center'}); }catch(e){} return; }
  var o1=$('upErr1'); if(o1) o1.remove();
  }
@@ -102,7 +102,7 @@
  var src=''; try{ src=(items&&items[0]&&items[0].src)||''; }catch(e){}
  var sig=[to,from,since,letter.join('|'),sur,iso,src.length].join('~');
  if(sig===lastSig) return; lastSig=sig;
- lv.querySelector('.to').textContent=to?('إلى '+to):'اسم حبيبك هنا';
+ lv.querySelector('.to').textContent=to?('إلى '+to):((window.SeasonTheme&&SeasonTheme.w&&SeasonTheme.w.prev)||'اسم حبيبك هنا');
  var cnt='';
  if(iso){ try{ var t=breakdown(iso+'T00:00:00'); cnt=since+' '+iso.split('-').reverse().join('/')+': '+t.y+' سنة · '+t.mo+' شهر · '+t.d+' يوم'; }catch(e){ cnt=''; } }
  lv.querySelector('.cnt').textContent=cnt||'العداد هيظهر هنا بعد ما تختار التاريخ';

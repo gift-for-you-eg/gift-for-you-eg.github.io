@@ -36,6 +36,7 @@ var CFG={
       tag:'هدية لأغلى حبيبة: ماما',
       lead:'عيد الأم: اعمل لماما هدية من القلب، رسالة بكلامك وصور الذكريات وعداد بيحسب من يوم ما اتولدتوا، في لينك واحد بباسورد.',
       btn:'اعمل هدية لماما دلوقتي',
+      w:{lbl:'اسم ماما',ph:'مثلا: ماما الحبيبة',prev:'اسم ماما هنا',err:'اكتب اسم ماما.'},
       demo:BASE+'ImsiOiJnUGN0S1RacktkUHV1cEk5YTBOVWFnIiwicCI6W1siZiIsIjlkcGFMNGhVSFdkeXRTelY1dGZ3SkhCeSJdXSwibyI6IiJ9',
       c:{a:'#f2b5c8',b:'#fde1ea',d:'#c98aa5',g:'#d9e3b0',
          land:'radial-gradient(120% 80% at 50% 0%,#4a2a3d 0%,#2c1a2b 42%,#1a1019 72%,#0e080e 100%)',
@@ -58,6 +59,7 @@ var CFG={
       tag:'هدية عيد ميلاد',
       lead:'عيد ميلاد حد بتحبه: اعمل له هدية مش هتتنسي، رسالة بكلامك وصور ذكرياتكم وعداد أيامكم ولحن، كله في لينك واحد بباسورد.',
       btn:'اعمل هدية عيد الميلاد دلوقتي',
+      w:{lbl:'اسم صاحب عيد الميلاد',ph:'مثلا: سارة',prev:'اسم صاحب العيد هنا',err:'اكتب اسم صاحب عيد الميلاد.'},
       demo:BASE+'ImsiOiJyWGg4Ul9ENkJiMUZPMDRRNFhaTEFBIiwicCI6W1siZiIsIkVMSmZqNkNGQ3ZkWGFGOU5NbmVxcUhCQyJdXSwibyI6IiJ9',
       c:{a:'#ffb86b',b:'#ffdcb8',d:'#d9738f',g:'#ff9ab8',
          land:'radial-gradient(120% 80% at 50% 0%,#46246a 0%,#2a1546 42%,#170b2b 72%,#0b0516 100%)',
@@ -96,7 +98,22 @@ var q=(location.search.match(/(?:^|[?&])theme=([a-z]+)/)||[])[1];
 if(q==='default'||(q&&CFG.themes[q])) id=q;
 window.SeasonTheme.active=id;
 var T=CFG.themes[id];
-if(!T) return;                                  /* default: ولا تغيير */
+window.SeasonTheme.w=(T&&T.w)||null;
+/* لينك اختيار عيد الميلاد: بيظهر في كل الثيمات تحت في شاشة البداية */
+function addBdLink(){
+  try{
+    var land=document.getElementById('hhLand'); if(!land||land.querySelector('.bdlink')) return;
+    var fine=land.querySelector('.fine'); if(!fine) return;
+    var st0=document.getElementById('bdCss');
+    if(!st0){ st0=document.createElement('style'); st0.id='bdCss'; st0.textContent='#hhLand .bdlink{margin:18px 0 0;font-size:13px;line-height:1.8;color:rgba(246,201,204,.72)}#hhLand .bdlink a{color:inherit;text-decoration:underline;text-underline-offset:3px}'; document.head.appendChild(st0); }
+    var p=document.createElement('p'); p.className='bdlink';
+    var a=document.createElement('a');
+    if(id==='birthday'){ a.href=location.pathname; a.textContent='رجّع الشكل العادي'; }
+    else { a.href=location.pathname+'?theme=birthday'; a.textContent='بتعمل هدية عيد ميلاد؟ دوس هنا'; }
+    p.appendChild(a); fine.parentNode.insertBefore(p,fine);
+  }catch(e){}
+}
+if(!T){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addBdLink); else addBdLink(); return; }
 
 document.documentElement.setAttribute('data-theme',id);
 var c=T.c, S='html[data-theme="'+id+'"] ';
@@ -126,6 +143,8 @@ function apply(){
       var dm=land.querySelector('#hhDemo'); if(dm&&T.demo) dm.href=T.demo;
     }
     var sb=document.querySelector('#setup .brandtag'); if(sb) sb.textContent=T.tag;
+    if(T.w){ var lb=document.querySelector('label[for="fTo"]'); if(lb) lb.textContent=T.w.lbl; var fi=document.getElementById('fTo'); if(fi) fi.placeholder=T.w.ph; }
+    addBdLink();
     /* رسمة شاشة الإعداد: بدل القمر، من غير ما نلمس القمر بتاع صفحة الهدية */
     var sm=document.querySelector('#setup > svg.moon');
     if(sm){ sm.setAttribute('viewBox','0 0 32 29'); sm.innerHTML=T.art.replace(/id="ssg"/g,'id="ssg2"').replace(/url\(#ssg\)/g,'url(#ssg2)'); }

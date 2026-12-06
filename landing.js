@@ -65,4 +65,4 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
   if(setup&&window.MutationObserver) new MutationObserver(check).observe(setup,{attributes:true,attributeFilter:['class']});
   check();
 })();
-;(function(){try{var s=document.createElement('script');s.src='up1.js?v=1';document.body.appendChild(s);}catch(e){}})();
+;(function(){try{var s=document.createElement('script');s.src='up1.js?v=2';document.body.appendChild(s);}catch(e){}})();
