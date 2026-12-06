@@ -110,8 +110,8 @@ var css=
  S+'#hhLand .go,'+S+'#setup .btn:not(.ghost),'+S+'#shareModal .btn:not(.ghost){background:'+c.btn+'!important;color:'+c.txt+'!important;box-shadow:0 0 26px -2px '+c.glow+'!important}'+
  S+'#hhLand .demo{color:'+c.b+'!important}'+
  S+'#hhLand .ico{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
- S+'#setup .skymoon{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
- (id==='newyear'?'':S+'#setup .ln{display:none!important}');
+ S+'#setup > svg.moon{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
+ '';
 var st=document.createElement('style'); st.id='seasonCss'; st.textContent=css; document.head.appendChild(st);
 
 function apply(){
@@ -127,7 +127,7 @@ function apply(){
     }
     var sb=document.querySelector('#setup .brandtag'); if(sb) sb.textContent=T.tag;
     /* رسمة شاشة الإعداد: بدل القمر، من غير ما نلمس القمر بتاع صفحة الهدية */
-    var sm=document.querySelector('#setup .skymoon');
+    var sm=document.querySelector('#setup > svg.moon');
     if(sm){ sm.setAttribute('viewBox','0 0 32 29'); sm.innerHTML=T.art.replace(/id="ssg"/g,'id="ssg2"').replace(/url\(#ssg\)/g,'url(#ssg2)'); }
   }catch(e){}
 }
