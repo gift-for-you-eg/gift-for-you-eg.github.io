@@ -12,6 +12,7 @@ background:radial-gradient(120% 80% at 50% 0%,#3d1a2b 0%,#24101c 42%,#150c14 72%
 #hhLand .steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f7c6ad,#e29a8e);color:#3a1622;font-size:15px}\
 #hhLand .go{display:block;width:100%;min-height:54px;border:1px solid rgba(255,230,215,.5);border-radius:999px;font:700 18px "Cairo",sans-serif;cursor:pointer;color:#3a1622;\
 background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26px -2px rgba(240,165,143,.6),inset 0 1px 0 rgba(255,255,255,.45)}\
+#hhLand .demo{display:block;width:100%;box-sizing:border-box;min-height:48px;line-height:46px;margin-top:10px;border:1px solid rgba(244,185,164,.5);border-radius:999px;text-align:center;text-decoration:none;font:700 16px 'Cairo',sans-serif;color:#f9d7c6;background:rgba(255,255,255,.06)}\
 #hhLand .free{font-size:13px;color:rgba(246,201,204,.7);margin:10px 0 26px}\
 #hhLand details{text-align:right;border:1px solid rgba(244,185,164,.22);border-radius:16px;background:rgba(255,255,255,.04);padding:4px 14px}\
 #hhLand summary{cursor:pointer;padding:12px 0;font-size:15px;color:#f9d7c6;list-style:none}\
@@ -33,6 +34,7 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 <p class="lead">اعمل هدية رومانسية لحد بتحبه من الموبايل في دقيقتين: رسالة بكلامك، صور ذكرياتكم، عداد بيحسب من يوم ما حكايتكم بدأت، ولحن من يوتيوب لو حابب. وكل ده في لينك واحد بباسورد.</p>\
 <ol class="steps"><li><b>1</b><span>اكتب رسالتك وضيف صورك والتاريخ اللي يخصكم</span></li><li><b>2</b><span>اختار باسورد من 4 لـ 6 أرقام</span></li><li><b>3</b><span>انسخ اللينك وابعته للشخص اللي بتحبه</span></li></ol>\
 <button class="go" id="hhGo" type="button">اعمل هديتك دلوقتي</button>\
+<a class="demo" id="hhDemo" href="https://gift-for-you-eg.github.io/?s=h1_eyJ2Ijo0LCJtIjoiZSIsImsiOiJIMmk3NGFvdUVtaW9KclFqM0hwY3l3IiwicCI6W1siZiIsInVnVXJMdDVHcmR6WEpUR0E3S2J5WjJ0ViJdXSwibyI6IiJ9" target="_blank" rel="noopener">شوف مثال هدية</a>\
 <p class="free">مجاني وبدون حساب</p>\
 <details><summary>الخصوصية والأمان (اقراها قبل ما تبعت)</summary><ul>\
 <li>مفيش حساب ولا تسجيل ومفيش إعلانات.</li>\
