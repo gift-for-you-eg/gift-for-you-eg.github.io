@@ -594,13 +594,18 @@ const STORES=[
   { tag:'f', max:190000,
     put:async t=>{
       const id=fsId();
-      const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t}}})});
+      const th=(window.SeasonTheme&&window.SeasonTheme.active)||'default';
+      const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t},th:{stringValue:th}}})});
       if(!r.ok) throw new Error('fs'+r.status);
       return id;
     },
     get:async id=>{
       const t=await fetchText(FS_BASE+'/'+encodeURIComponent(id));
-      try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
+      try{
+        const j=JSON.parse(t);
+        try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift((j&&j.fields&&j.fields.th&&j.fields.th.stringValue)||''); }catch(_){}
+        return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||'';
+      }catch(e){ return ''; }
     } }
 ];
 const SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين)
