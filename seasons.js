@@ -109,7 +109,7 @@ function addBdBtn(){
     var st0=document.getElementById('bdCss');
     if(!st0){
       st0=document.createElement('style'); st0.id='bdCss';
-      st0.textContent='#hhLand .bdbtn{display:block;width:100%;box-sizing:border-box;min-height:44px;line-height:42px;margin-top:8px;border:1px solid var(--rose,#e8a0a8);border-radius:999px;text-align:center;text-decoration:none;white-space:nowrap;font:700 15px "Cairo",sans-serif;color:var(--rose-soft,#f6c9cc);background:rgba(255,255,255,.05)}#hhLand .bdbtn:active{background:rgba(255,255,255,.11)}';
+      st0.textContent='#hhLand .bdbtn{display:block;width:100%;box-sizing:border-box;min-height:44px;line-height:42px;margin-top:8px;border:1px solid var(--rose,#e8a0a8);border-radius:999px;text-align:center;text-decoration:none;white-space:nowrap;font:700 15px "Cairo",sans-serif;color:var(--rose-soft,#f6c9cc);background:rgba(255,255,255,.05);background:color-mix(in srgb,var(--rose,#e8a0a8) 22%,transparent)}#hhLand .bdbtn:active{background:rgba(255,255,255,.12)}';
       document.head.appendChild(st0);
     }
     var a=document.createElement('a'); a.className='bdbtn'; a.href=location.pathname+'?theme=birthday';
