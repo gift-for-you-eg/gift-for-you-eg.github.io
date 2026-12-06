@@ -963,8 +963,8 @@
         <linearGradient id="envsheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
         <linearGradient id="envinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f4f2b" stop-opacity=".42"/><stop offset="1" stop-color="#6f4f2b" stop-opacity="0"/></linearGradient>
       </defs>
-      <rect x="98" y="4" width="164" height="42" rx="5" fill="#fffcf6" stroke="#e7d5b7" stroke-width="1"/>
-      <path d="M106 30h148" stroke="#eee0c9" stroke-width="1"/>
+      <rect x="114" y="14" width="132" height="34" rx="4" fill="#fffcf6" stroke="#e7d5b7" stroke-width="1"/>
+      <path d="M122 34h116" stroke="#eee0c9" stroke-width="1"/>
       <path d="M16 32h328a10 10 0 0 1 10 10v138a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10z" fill="url(#envg)" stroke="#c8a676" stroke-width="1.2"/>
       <path d="M6 40h348v24H6z" fill="url(#envinner)"/>
       <path d="M6 46 180 132 6 192Z" fill="#e8d2ac" opacity=".5"/>
@@ -1113,18 +1113,22 @@
 @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.85}100%{transform:translate(var(--x),520px) rotate(300deg);opacity:0}}
 /* ===== envelope: spacing, depth, engraved seal ===== */
 .letter-wrap{padding-top:96px;padding-bottom:56px}
-.lw2 .envbox{max-width:296px;margin:0 auto;perspective:900px}
+.lw2 .envbox{max-width:296px;margin:96px auto 0;perspective:900px}
 .lw2 .envfront{filter:drop-shadow(0 20px 24px rgba(0,0,0,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.3))}
-.lw2 .envbox::after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:26px;border-radius:50%;
+.lw2 .envbox::after{content:"";position:absolute;left:10%;right:10%;bottom:-18px;height:24px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 72%);filter:blur(7px);z-index:0;pointer-events:none}
 .lw2 .flap{top:16%;height:48%;background:linear-gradient(180deg,#fbf0da,#ecd8b4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.lw2 .sealov{left:41.65%;top:49%;width:16.7%;height:30%;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45));transform:rotate(-6deg)}
-.lw2 .sealov i::after{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.55),rgba(255,255,255,.12) 40%,rgba(255,255,255,0) 66%)}
-.lw2 .sealov b{top:30%;font-size:23px;font-weight:700;color:rgba(74,10,26,.86);
-  text-shadow:0 1px 0 rgba(255,214,196,.55),0 -1px 1px rgba(0,0,0,.5)}
+.lw2 .sealov{left:50%;top:64%;width:58px;height:58px;margin:-29px 0 0 -29px;filter:drop-shadow(0 6px 9px rgba(0,0,0,.5));transform:rotate(-7deg)}
+.lw2 .sealov i{position:absolute;inset:0;display:block}
+.lw2 .sealov.hasL i{border-radius:48% 52% 51% 49%/50% 49% 51% 50%;
+  background:radial-gradient(circle at 34% 28%,#f27b8e,#c8324f 56%,#8a1630 100%);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.42),inset 0 -4px 8px rgba(0,0,0,.42),inset 3px 0 6px rgba(255,255,255,.1)}
 .lw2 .sealov.hasL i svg{display:none}
-.lw2 .taphint{margin-top:26px;font-size:13.5px;color:#fbe4d2}
+.lw2 .sealov i::after{content:"";position:absolute;inset:3%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.5),rgba(255,255,255,.1) 42%,rgba(255,255,255,0) 68%)}
+.lw2 .sealov b{left:0;right:0;top:50%;transform:translateY(-50%);font-size:26px;font-weight:700;line-height:1;
+  color:rgba(70,8,22,.78);text-shadow:0 1px 0 rgba(255,206,190,.6),0 -1px 1px rgba(0,0,0,.45)}
+.lw2 .taphint{margin-top:30px;font-size:13.5px;color:#ffe9db;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 @media (prefers-reduced-motion:reduce){.lw2 *{animation:none!important;transition:none!important}.lw2.open #letterBody p.wr{opacity:1;clip-path:none}.lw2 .petal{display:none}.lw2 .tw{opacity:1}}
 
 </style>
