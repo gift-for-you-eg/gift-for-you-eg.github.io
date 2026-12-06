@@ -160,7 +160,8 @@ function applyGift(th){
       S+'.btn.ghost{background:rgba(255,255,255,.07)!important;color:'+c.b+'!important;border-color:'+c.a+'!important;box-shadow:none!important}'+
       S+'.pad button:active{background:'+c.a+'55!important;border-color:'+c.a+'!important}'+
       S+'.halo{background:radial-gradient(circle,'+c.glow+' 0%,transparent 68%)!important}'+
-      S+'.skymoon{filter:drop-shadow(0 0 18px '+c.glow+')!important}';
+      S+'.skymoon{filter:drop-shadow(0 0 18px '+c.glow+')!important}'+
+      S+'.hero .bgimg.bg_hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,'+c.a+'40,transparent 55%,'+c.d+'33);pointer-events:none}';
     giftTags(T);
     return true;
   }catch(e){ return false; }
