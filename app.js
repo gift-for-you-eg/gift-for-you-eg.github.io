@@ -5,6 +5,13 @@ var __IS_TEST=(function(){try{ if(/(^|[?&])test=1(&|$)/.test(location.search)){ 
    ============================================================ */
 let CFG = null, MODE = 'setup', SHARED = false;
 const LS_KEY = 'giftsite_v1';
+/* ---------- فتح دائم على نفس الموبايل (لكل هدية ولوحدها) ---------- */
+let GIFTKEY='', GIFTLINK='', LASTTOK=null;
+const UNL_PREFIX='hb_unl_', UNL_GIFT='hb_gift';
+function giftWasUnlocked(){ try{ return !!(GIFTKEY && localStorage.getItem(UNL_PREFIX+GIFTKEY)==='1'); }catch(e){ return false; } }
+function rememberUnlocked(){
+  try{ if(!GIFTKEY) return; localStorage.setItem(UNL_PREFIX+GIFTKEY,'1'); if(GIFTLINK) localStorage.setItem(UNL_GIFT,GIFTLINK); }catch(e){}
+}
 function hashPw(p){ // تشفير بسيط (مش حماية قوية، مجرد قفل شكلي)
   let h1=0xdeadbeef^7, h2=0x41c6ce57^7, ch;
   const t='gift:'+p;
@@ -68,7 +75,7 @@ function press(k){
   if(entered.length===L) setTimeout(check,180);
 }
 function check(){
-  if(hashPw(entered)===CFG.pwh){ unlock(); }
+  if(hashPw(entered)===CFG.pwh){ if(SHARED) rememberUnlocked(); unlock(); }
   else{
     lockCard.classList.add('shake');
     hintEl.style.color='#f3a3a9';
@@ -784,7 +791,7 @@ async function refreshShare(){
   try{
     const r=await shortLink(withPh);
     if(seq!==shareSeq) return;
-    inp.value=r.url; setShareOk(true);
+    inp.value=r.url; setShareOk(true); try{ var rb=$('remindBox'); if(rb&&!rb.hasAttribute('hidden')) paintRemind(); }catch(_){}
     info.textContent='لينك قصير للواتساب • طوله '+r.url.length+' حرف';
   }catch(e){
     if(seq!==shareSeq) return;
@@ -839,6 +846,21 @@ $('copyPwMsg').addEventListener('click',function(){
   var p=pwNow(); if(!p){ flash(this,'مفيش باسورد'); return; }
   var m='الباسورد بتاع الهدية: '+p+' 🤫';
   copyText(m).then(function(){ flash($('copyPwMsg'),'اتنسخت ✓'); }).catch(function(){ flash($('copyPwMsg'),'جرّب تاني'); });
+});
+/* ---------- رسالة تذكير بعد يومين (من المرسل، من غير حرّاقة) ---------- */
+function remindText(){
+  var u=giftUrl();
+  var m='فاكر اللينك اللي بعتلك؟ فيه هدية لسه مقفولة ومستنياك.\nافتحها لما تفضى، وقولي رأيك بصراحة.';
+  if(u) m+='\n'+u;
+  return m;
+}
+function paintRemind(){ var t=$('remindTxt'); if(t) t.textContent=remindText(); }
+$('remindLink').addEventListener('click',function(){
+  var b=$('remindBox'); if(!b) return;
+  if(b.hasAttribute('hidden')){ paintRemind(); b.removeAttribute('hidden'); } else { b.setAttribute('hidden',''); }
+});
+$('copyRemind').addEventListener('click',function(){
+  copyText(remindText()).then(function(){ flash($('copyRemind'),'اتنسخت ✓'); }).catch(function(){ flash($('copyRemind'),'جرّب تاني'); });
 });
 $('closeShare').addEventListener('click',()=>$('shareModal').classList.remove('show'));
 $('editBtn').addEventListener('click',()=>{
@@ -907,7 +929,7 @@ async function resolveCandidate(cand){
   try{ c=decodeURIComponent(c); }catch(e){}
   c=c.replace(/^#+/,'').split('&')[0].split('?')[0];
   c=c.replace(/[)\].,;:'"»]+$/,'');
-  if(/^h1_/.test(c)) return await loadToken(tokenDecode(c));
+  if(/^h1_/.test(c)){ LASTTOK=tokenDecode(c); return await loadToken(LASTTOK); }
   if(/^(e|g)\./.test(c)) throw new Error('oldlink');
   if(/^[A-Za-z0-9+/=_-]{40,}$/.test(c)){
     throw new Error('oldlink');
@@ -937,8 +959,11 @@ function loadFail(kind){
         const d=await resolveCandidate(cands[i]);
         if(d&&typeof d==='object'&&(d.pwh||d.herName)){
           CFG=normalize(d); SHARED=true; MODE='shared';
+          try{ GIFTKEY=(LASTTOK&&LASTTOK.k)||''; GIFTLINK=String(location.href||'').split('#')[0]; }catch(_){}
           try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(d.th||''); }catch(_){}
-          hideLoad(); initLock(); return;
+          hideLoad();
+          if(giftWasUnlocked()){ unlock(); return; }
+          initLock(); return;
         }
       }catch(e){ err=e; }
     }
