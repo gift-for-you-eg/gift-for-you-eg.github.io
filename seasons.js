@@ -99,18 +99,25 @@ if(q==='default'||(q&&CFG.themes[q])) id=q;
 window.SeasonTheme.active=id;
 var T=CFG.themes[id];
 window.SeasonTheme.w=(T&&T.w)||null;
-/* لينك اختيار عيد الميلاد: بيظهر في كل الثيمات تحت في شاشة البداية */
+/* سطر اختيار المناسبة: بيظهر في كل الثيمات تحت في شاشة البداية */
+var OCC=[['valentine','عيد حب'],['mother','عيد أم'],['birthday','عيد ميلاد'],['newyear','رأس السنة']];
 function addBdLink(){
   try{
     var land=document.getElementById('hhLand'); if(!land||land.querySelector('.bdlink')) return;
     var fine=land.querySelector('.fine'); if(!fine) return;
     var st0=document.getElementById('bdCss');
-    if(!st0){ st0=document.createElement('style'); st0.id='bdCss'; st0.textContent='#hhLand .bdlink{margin:18px 0 0;font-size:13px;line-height:1.8;color:rgba(246,201,204,.72)}#hhLand .bdlink a{color:inherit;text-decoration:underline;text-underline-offset:3px}'; document.head.appendChild(st0); }
+    if(!st0){ st0=document.createElement('style'); st0.id='bdCss'; st0.textContent='#hhLand .bdlink{margin:18px 0 0;font-size:13px;line-height:1.8;color:rgba(246,201,204,.72)}#hhLand .bdlink a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#hhLand .bdlink .sep{opacity:.55}'; document.head.appendChild(st0); }
     var p=document.createElement('p'); p.className='bdlink';
-    var a=document.createElement('a');
-    if(id==='birthday'){ a.href=location.pathname; a.textContent='رجّع الشكل العادي'; }
-    else { a.href=location.pathname+'?theme=birthday'; a.textContent='بتعمل هدية عيد ميلاد؟ دوس هنا'; }
-    p.appendChild(a); fine.parentNode.insertBefore(p,fine);
+    p.appendChild(document.createTextNode('بتعمل هدية لمناسبة؟ '));
+    for(var i=0;i<OCC.length;i++){
+      if(i){ var sp=document.createElement('span'); sp.className='sep'; sp.textContent=' \u00b7 '; p.appendChild(sp); }
+      var a=document.createElement('a'); a.href=location.pathname+'?theme='+OCC[i][0]; a.textContent=OCC[i][1]; p.appendChild(a);
+    }
+    if(id!=='default'){
+      var sp2=document.createElement('span'); sp2.className='sep'; sp2.textContent=' \u00b7 '; p.appendChild(sp2);
+      var b=document.createElement('a'); b.href=location.pathname; b.textContent='رجّع الشكل العادي'; p.appendChild(b);
+    }
+    fine.parentNode.insertBefore(p,fine);
   }catch(e){}
 }
 if(!T){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addBdLink); else addBdLink(); return; }
