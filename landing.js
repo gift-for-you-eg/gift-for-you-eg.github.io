@@ -29,8 +29,8 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
   var land=document.createElement('div'); land.id='hhLand';
   land.innerHTML='<div class="in">\
 <svg class="ico" viewBox="0 0 32 29" aria-hidden="true"><defs><linearGradient id="hhg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3cc"/><stop offset="1" stop-color="#e8a0a8"/></linearGradient></defs><path d="M16 28C5 20 1 14 1 8.5 1 4.3 4.200 1 8.300 1c3 0 5.700 1.700 7.700 4.700C18 2.700 20.700 1 23.700 1 27.800 1 31 4.300 31 8.500 31 14 27 20 16 28z" fill="url(#hhg)"/></svg>\
-<h1>حكاية حبنا</h1>\
-<p class="lead">اعمل هدية لحد بتحبه في دقيقتين: رسالة بكلامك، صور ذكرياتكم، عداد بيحسب من يوم ما حكايتكم بدأت، ولحن من يوتيوب لو حابب. وكل ده في لينك واحد.</p>\
+<h1>باسورد الحب</h1>\
+<p class="lead">اعمل هدية رومانسية لحد بتحبه من الموبايل في دقيقتين: رسالة بكلامك، صور ذكرياتكم، عداد بيحسب من يوم ما حكايتكم بدأت، ولحن من يوتيوب لو حابب. وكل ده في لينك واحد بباسورد.</p>\
 <ol class="steps"><li><b>1</b><span>اكتب رسالتك وضيف صورك والتاريخ اللي يخصكم</span></li><li><b>2</b><span>اختار باسورد من 4 لـ 6 أرقام</span></li><li><b>3</b><span>انسخ اللينك وابعته للشخص اللي بتحبه</span></li></ol>\
 <button class="go" id="hhGo" type="button">اعمل هديتك دلوقتي</button>\
 <p class="free">مجاني وبدون حساب</p>\
@@ -41,13 +41,13 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 <li>النسخة المشفرة بتتحفظ على قاعدة بيانات <bdi dir="ltr">Google Firebase</bdi> المجانية، ومفيش وقت محدد بتتمسح فيه. ومع كده خدمة مجانية مفيش ضمان إنها تفضل للأبد، فاحتفظ باللينك.</li>\
 <li>الخطوط بتتحمل من <bdi dir="ltr">Google Fonts</bdi>، والموسيقى من يوتيوب لو ضفت لينك.</li>\
 </ul></details>\
-<p class="fine">حكاية حبنا</p></div>';
+<p class="fine">باسورد الحب</p></div>';
   document.body.appendChild(land);
   var seo=document.getElementById('seoInfo');
   if(seo){ if(location.search||location.hash){ seo.parentNode.removeChild(seo); } else { land.appendChild(seo); } }
   var setup=document.getElementById('setup'), edit=document.getElementById('cancelEdit');
   var h1=setup&&setup.querySelector('h1');
-  if(h1){ var bt=document.createElement('p'); bt.className='brandtag'; bt.textContent='حكاية حبنا'; h1.parentNode.insertBefore(bt,h1); }
+  if(h1){ var bt=document.createElement('p'); bt.className='brandtag'; bt.textContent='هدية رومانسية بباسورد'; h1.parentNode.insertBefore(bt,h1); }
   var done=false;
   function check(){
     if(done||!setup) return;
