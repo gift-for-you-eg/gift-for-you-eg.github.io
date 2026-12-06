@@ -1,3 +1,4 @@
+var __IS_TEST=(function(){try{ if(/(^|[?&])test=1(&|$)/.test(location.search)){ sessionStorage.setItem('gs_test','1'); } return sessionStorage.getItem('gs_test')==='1'; }catch(e){ return /(^|[?&])test=1(&|$)/.test(location.search); }})(); /* وضع الاختبار: ?test=1 يمنع العدّاد وعلامة «اتفتحت» */
 /* ============================================================
    ★★★  من هنا بتغيّر كل حاجة  ★★★
    عدّل القيم اللي تحت بس، ومتلمسش أي حاجة تانية.
@@ -719,9 +720,9 @@ async function shortLink(withPh){
     try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
   }
   if(!pairs.length) throw (lastErr||new Error('nostore'));
-  if(!window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
+  if(!__IS_TEST && !window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
   const gid=String((pairs[0]&&pairs[0][1])||'');
-  const oid=gid?openIdFor(gid):'';
+  const oid=(gid&&!__IS_TEST)?openIdFor(gid):'';
   try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
   const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid});
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
