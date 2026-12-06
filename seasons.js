@@ -135,7 +135,7 @@ function giftTags(T){
   }catch(e){}
 }
 var GBG={valentine:'bg-valentine.webp',mother:'bg-mother.webp',newyear:'bg-newyear.webp',birthday:'bg-birthday.webp'};
-var GDIM={valentine:.22,mother:.55,newyear:.2,birthday:.15};
+var GDIM={valentine:.22,mother:.28,newyear:.2,birthday:.15};
 function applyGift(th){
   try{
     if(!th||th==='default'||!CFG.themes[th]) return false;
