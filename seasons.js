@@ -114,7 +114,7 @@ function addBdBtn(){
     }
     var a=document.createElement('a'); a.className='bdbtn'; a.href=location.pathname+'?theme=birthday';
     a.textContent='\ud83c\udf82 بتعمل هدية عيد ميلاد؟';
-    demo.parentNode.insertBefore(a, free||demo.nextSibling);
+    demo.parentNode.insertBefore(a, demo.nextSibling);
   }catch(e){}
 }
 /* لبس صفحة الهدية نفسها: بيقرا الثيم المتخزن مع الهدية ويلبس القفل والهدية بنفس ألوان المناسبة.
