@@ -43,7 +43,7 @@
   }
 
   function check(oid,cb){
-    fetch(FS+'/'+encodeURIComponent(oid)+'?cb='+Date.now(),{cache:'no-store'})
+    fetch(FS+'/'+encodeURIComponent(oid),{cache:'no-store'})
       .then(function(r){
         if(r.status===200) return r.json();
         if(r.status===404) return null;
@@ -107,7 +107,7 @@
   function refreshCreator(){
     if(!note) return;
     var oid=ls(OID);
-    if(!oid){ setNote('wait','هنعرفك أول ما اللينك يجهز.'); return; }
+    if(!oid){ setNote('wait','هنعرفك أول ما اللينك يجهز.'); setTimeout(refreshCreator,1500); return; }
     if(oid!==lastOid){ lastOid=oid; tries=0; }
     check(oid,function(err,created){
       if(err){ setNote('wait','مش قادرين نتأكد دلوقتي. ارجع للصفحة دي بعد شوية وهنقولك.'); return; }
