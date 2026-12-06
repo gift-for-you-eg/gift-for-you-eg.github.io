@@ -12,7 +12,7 @@ background:radial-gradient(120% 80% at 50% 0%,#3d1a2b 0%,#24101c 42%,#150c14 72%
 #hhLand .steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f7c6ad,#e29a8e);color:#3a1622;font-size:15px}\
 #hhLand .go{display:block;width:100%;min-height:54px;border:1px solid rgba(255,230,215,.5);border-radius:999px;font:700 18px "Cairo",sans-serif;cursor:pointer;color:#3a1622;\
 background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26px -2px rgba(240,165,143,.6),inset 0 1px 0 rgba(255,255,255,.45)}\
-#hhLand .demo{display:block;width:100%;box-sizing:border-box;min-height:48px;line-height:46px;margin-top:10px;border:1px solid rgba(244,185,164,.5);border-radius:999px;text-align:center;text-decoration:none;font:700 16px 'Cairo',sans-serif;color:#f9d7c6;background:rgba(255,255,255,.06)}\
+#hhLand .demo{display:block;width:100%;box-sizing:border-box;min-height:48px;line-height:46px;margin-top:10px;border:1px solid rgba(244,185,164,.5);border-radius:999px;text-align:center;text-decoration:none;font:700 16px "Cairo",sans-serif;color:#f9d7c6;background:rgba(255,255,255,.06)}\
 #hhLand .free{font-size:13px;color:rgba(246,201,204,.7);margin:10px 0 26px}\
 #hhLand details{text-align:right;border:1px solid rgba(244,185,164,.22);border-radius:16px;background:rgba(255,255,255,.04);padding:4px 14px}\
 #hhLand summary{cursor:pointer;padding:12px 0;font-size:15px;color:#f9d7c6;list-style:none}\
