@@ -49,7 +49,7 @@ body{
 
 /* ---------- sound button ---------- */
 .snd{
-  position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:30;
+  position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:55;
   display:inline-flex;align-items:center;gap:7px;font-family:var(--f-ui);font-size:12px;
   color:var(--cream);background:rgba(21,12,20,.72);border:1px solid var(--line);
   border-radius:999px;padding:8px 13px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
@@ -196,9 +196,74 @@ body{
 .swatches button[data-c="midnight"]{background:linear-gradient(160deg,#243049,#0d1421)}
 .swatches button[data-c="rose"]{background:linear-gradient(160deg,#8a3f55,#4a1f2c)}
 
+
+/* ---------- password gate ---------- */
+.gate{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  padding:24px calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 10%,#3a1a29 0%,#200e19 45%,#0c060a 100%);
+  transition:opacity .65s ease,visibility .65s
+}
+.gate.away{opacity:0;visibility:hidden;pointer-events:none}
+.lock{
+  width:100%;max-width:330px;text-align:center;padding:26px 20px 20px;
+  background:var(--glass);border:1px solid var(--line);border-radius:30px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+.lock-seal{
+  width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f6c9cc,#c9808c 62%,#8c4d5c);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 30px -8px rgba(232,160,168,.55);
+  animation:pulse 3.2s ease-in-out infinite
+}
+.lock-seal svg{width:28px;height:28px;fill:#3a1622}
+.lock h2{font-family:var(--f-serif);font-size:22px;margin:0 0 6px;font-weight:700;color:var(--cream)}
+.lock p.sub{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.8}
+.dots{display:flex;gap:14px;justify-content:center;direction:ltr;margin:0 0 18px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(246,201,204,.5);transition:all .18s ease}
+.dots i.on{background:var(--rose-soft);border-color:var(--rose-soft);box-shadow:0 0 14px rgba(246,201,204,.85);transform:scale(1.12)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.pad button{
+  font-family:var(--f-ui);font-size:21px;color:var(--cream);height:56px;border-radius:18px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  transition:transform .12s ease,background .2s,border-color .2s
+}
+.pad button:active{transform:scale(.94);background:rgba(232,160,168,.28);border-color:rgba(232,160,168,.5)}
+.pad button.fn{font-size:17px;color:var(--rose-soft);background:rgba(255,255,255,.03)}
+.pad button.blank{visibility:hidden}
+.lock .err{font-size:11.5px;color:#f0a6a6;min-height:16px;margin:10px 0 0}
+.lock .hint{font-size:11px;color:rgba(246,201,204,.42);margin:8px 0 0;letter-spacing:.3px}
+.lock .hint b{color:var(--gold2);font-weight:600}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}
+}
+
+/* ---------- steps + next ---------- */
+.step-off{display:none!important}
+.next{
+  width:100%;margin:0 0 16px;padding:13px;border-radius:16px;cursor:pointer;
+  border:1px solid rgba(224,176,136,.45);
+  background:linear-gradient(180deg,rgba(224,176,136,.2),rgba(224,176,136,.07));
+  color:var(--gold2);font-family:var(--f-ui);font-size:13px;letter-spacing:.2px
+}
+.next:active{transform:scale(.99)}
+.next .opt{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-inline-start:8px}
+
 /* ---------- keepsakes ---------- */
 .keepsakes{display:none;padding-top:4px}
-.keepsakes.on{display:block;animation:fadeUp .8s ease both}
+.keepsakes.on{display:flex;flex-direction:column;animation:fadeUp .8s ease both}
+.open-line{order:0}
+.letter{order:1}
+#nextAlbum{order:2}
+#albumCard{order:3}
+#atmoCard{order:4}
+#nextScratch{order:5}
+#scratchCard{order:6}
+.cust{order:7}
+footer{order:8}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .open-line{
   text-align:center;font-family:var(--f-serif);font-size:15px;color:var(--gold2);
@@ -397,6 +462,31 @@ footer{
 </head>
 <body>
 <canvas id="dust" aria-hidden="true"></canvas>
+<div class="gate" id="gate">
+  <div class="lock" id="lock">
+    <div class="lock-seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.4-4.5-9.2-8.9A5.4 5.4 0 0 1 12 6.6a5.4 5.4 0 0 1 9.2 5.5C19.4 16.5 12 21 12 21z"/></svg></div>
+    <h2>هدية ليك</h2>
+    <p class="sub">ادخل الباسورد اللي معاك</p>
+    <div class="dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad">
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" class="blank" tabindex="-1"></button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" class="fn" data-k="del" aria-label="مسح">⌫</button>
+    </div>
+    <p class="err" id="lockErr"></p>
+    <p class="hint">الباسورد في التجربة: <b>1234</b></p>
+  </div>
+</div>
+
 
 <button class="snd" id="sndBtn" type="button" aria-pressed="false">
   <span class="dot"></span><span id="sndTxt">الصوت مقفول</span>
@@ -472,9 +562,11 @@ footer{
       <p class="letter-hint" id="letterHint">المس الختم</p>
     </article>
 
-    <article class="card">
+    <button class="next" id="nextAlbum" type="button" style="display:none">كمّل → الصور</button>
+
+    <article class="card step-off" id="scratchCard">
       <div class="card-head">
-        <span class="num">٢</span>
+        <span class="num">٣</span>
         <div><h2>كارت الخدش</h2><p>طبقة دهبي بتتشال بصوابعك، تحتها سر</p></div>
         <button class="ghost" id="scratchReset" type="button">كارت جديد</button>
       </div>
@@ -488,9 +580,9 @@ footer{
       </div>
     </article>
 
-    <article class="card">
+    <article class="card step-off" id="albumCard">
       <div class="card-head">
-        <span class="num">٣</span>
+        <span class="num">٢</span>
         <div><h2>ألبوم بولارويد</h2><p>الصورة قدام، والكلام على ضهرها</p></div>
         <button class="ghost" id="polFlip" type="button">اقلبها</button>
       </div>
@@ -516,10 +608,9 @@ footer{
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" id="atmoCard">
       <div class="card-head">
-        <span class="num">٤</span>
-        <div><h2>الجو</h2><p>غبار دهبي وبتلات ورد، ولحن صندوق موسيقى</p></div>
+        <div><h2>اللمسة الأخيرة</h2><p>بتلات ورد وغبار دهبي، وصوت لو حبيت</p></div>
       </div>
       <div class="atmo-row">
         <button class="chip on" id="chipPetals" type="button">
@@ -530,6 +621,8 @@ footer{
         </button>
       </div>
     </article>
+
+    <button class="next" id="nextScratch" type="button" style="display:none">كمّل → الكارت الدهبي <span class="opt">اختياري</span></button>
 
     <div class="cust">
       <button class="cust-toggle" id="custBtn" type="button">✎ جرّب أسماء وكلام من عندك</button>
@@ -814,6 +907,7 @@ function openLetter(instant){
     typeLetter(instant);
   }
   $('#letterHint').textContent='لو عايز تغيّر الكلام، فيه خانة تحت';
+  var nb=$('#nextAlbum'); if(nb) nb.style.display='block';
 }
 function closeLetter(){
   $('#letterCard').classList.remove('open');
@@ -1005,6 +1099,56 @@ $('#chipPetals').addEventListener('click',function(){
   }
 });
 
+/* ---------------- password gate ---------------- */
+var CODE='1234', entered='', locked=true;
+function paintDots(){
+  var ds=document.querySelectorAll('#lockDots i');
+  for(var i=0;i<ds.length;i++) ds[i].classList.toggle('on', i<entered.length);
+}
+function press(k){
+  if(!locked) return;
+  if(k==='del'){ entered=entered.slice(0,-1); paintDots(); return; }
+  if(entered.length>=4) return;
+  entered+=k; paintDots(); sparkle();
+  if(entered.length===4) setTimeout(checkCode,160);
+}
+function checkCode(){
+  if(entered===CODE){ unlock(); return; }
+  var l=$('#lock');
+  $('#lockErr').textContent='الباسورد مش صح، جرّب 1234';
+  l.classList.add('shake');
+  setTimeout(function(){ l.classList.remove('shake'); entered=''; paintDots(); },480);
+}
+function unlock(){
+  locked=false;
+  $('#lockErr').textContent='';
+  $('#gate').classList.add('away');
+  setTimeout(function(){ var g=$('#gate'); if(g) g.style.display='none'; },720);
+  sparkle();
+}
+$('#pad').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-k]');
+  if(b) press(b.dataset.k);
+});
+document.addEventListener('keydown',function(e){
+  if(!locked) return;
+  if(/^[0-9]$/.test(e.key)) press(e.key);
+  else if(e.key==='Backspace'){ e.preventDefault(); press('del'); }
+});
+
+/* ---------------- step by step ---------------- */
+function revealStep(id, btn){
+  var el=$(id); if(!el) return;
+  el.classList.remove('step-off');
+  if(btn) btn.style.display='none';
+  setTimeout(function(){
+    el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+    if(id==='#scratchCard') paintFoil();
+  },60);
+}
+$('#nextAlbum').addEventListener('click',function(){ revealStep('#albumCard',this); var ns=$('#nextScratch'); if(ns) ns.style.display='block'; });
+$('#nextScratch').addEventListener('click',function(){ revealStep('#scratchCard',this); });
+
 /* ---------------- boot ---------------- */
 renderPol();
 startAtmo();
@@ -1023,7 +1167,14 @@ window.addEventListener('resize',function(){ if(new URLSearchParams(location.sea
   var st=document.createElement('style');
   st.textContent='*{transition:none!important;animation:none!important}';
   document.head.appendChild(st);
-  if(shot!=='1'){
+  var g0=document.getElementById('gate'); if(g0 && shot!=='0') g0.style.display='none';
+  locked=false;
+  var sA=document.getElementById('albumCard'); if(sA) sA.classList.remove('step-off');
+  var sB=document.getElementById('scratchCard'); if(sB) sB.classList.remove('step-off');
+  var bA=document.getElementById('nextAlbum'); if(bA) bA.style.display='none';
+  var bB=document.getElementById('nextScratch'); if(bB) bB.style.display='none';
+
+  if(shot!=='1' && shot!=='0'){
     opened=true;
     box.classList.add('untying','open');
     pull.classList.add('done');
