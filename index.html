@@ -353,6 +353,20 @@
   .tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
   .tools .btn{width:auto;flex:1 1 130px;font-size:14.5px;padding:12px 10px}
   .mkown{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:var(--rose-soft);text-decoration:underline;text-underline-offset:4px}
+  /* ظرف المستقبل */
+  .fenv{max-width:520px;margin:24px auto 0;padding:0 18px;box-sizing:border-box}
+  .fenv .fcard2{position:relative;border:1px solid rgba(246,201,204,.26);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    padding:22px 18px 20px;text-align:center;box-shadow:0 22px 55px -34px rgba(0,0,0,.95)}
+  .fenv .eyebrow{font-size:11.5px;letter-spacing:.14em;color:var(--rose-soft);opacity:.72;margin:0 0 12px}
+  .fenv svg.env{width:122px;height:86px;display:block;margin:0 auto 14px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+  .fenv .wax{fill:var(--rose)}
+  .fenv .waxh{fill:#3a0b18;opacity:.75}
+  .fenv .until{font-size:14.5px;line-height:1.8;color:var(--rose-soft);margin:0}
+  .fenv .left{font-size:12.5px;color:rgba(246,201,204,.68);margin:7px 0 0}
+  .fenv .promise{font-family:var(--font-serif);font-size:19px;line-height:1.95;color:#fbdcc6;margin:2px 0 0}
+  .fenv .on{font-size:12px;color:rgba(246,201,204,.6);margin:12px 0 0}
+  .fenv .hrt2{width:16px;height:14px;fill:var(--rose);vertical-align:-1px;margin:0 4px}
   .modal{position:fixed;inset:0;z-index:20;background:rgba(10,5,8,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
   .modal.show{display:flex}
   .mbox{width:100%;max-width:400px;background:#2a1420;border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px 18px}
@@ -752,6 +766,17 @@
     <p class="note">القلب الكبير في آخر الصفحة، لما حبيبك يدوس عليه بتظهر الجملة دي.</p>
   </div>
 
+  <details class="more" id="futureBox">
+    <summary>ظرف المستقبل (اختياري)</summary>
+    <div class="moreIn">
+      <label for="fFuture">وعد صغير أو أمنية</label>
+      <div class="gl"><input type="text" id="fFuture" maxlength="90" placeholder="مثلا: هفضل جنبك مهما حصل" autocomplete="off"></div>
+      <label for="fFutureD">يوم ما يتفتح الظرف</label>
+      <div class="gl"><input type="date" id="fFutureD" dir="ltr"></div>
+      <p class="note">الظرف بيفضل مقفول جوه الهدية لحد اليوم ده وبعدين بيفتح لوحده. من غير إيميل ولا تنبيه، ولو سيبته فاضي مفيش حاجة بتظهر.</p>
+    </div>
+  </details>
+
   <div class="fld">
     <label>صور الذكريات <span class="opt">(اختياري، لحد 6. الأولى هتظهر كبيرة)</span></label>
     <div class="pslots" id="pslots"></div>
@@ -929,6 +954,8 @@
     </svg>
   </section>
 
+  <section class="fenv" id="fenv" hidden></section>
+
   <section class="gallery mem">
     <div class="sec-title reveal">
       <span class="memh"><svg viewBox="0 0 24 22"><path d="M12 21C5 15.5 1.5 12 1.5 7.6 1.5 4.5 3.9 2.2 6.9 2.2c2 0 3.8 1.1 5.1 3 1.3-1.9 3.1-3 5.1-3 3 0 5.4 2.3 5.4 5.4 0 4.4-3.5 7.9-10.5 13.4z"/></svg></span>
@@ -1025,7 +1052,7 @@
 <p>لأ، الهدية بتفضل مفتوحة على طول من غير تاريخ انتهاء، واللينك بيفضل شغال.</p>
 </section>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="hero0.js?v=1"></script>
 <style>
 /* letter2: tap-to-open envelope (rollback = revert this commit) */
