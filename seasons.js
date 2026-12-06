@@ -146,7 +146,7 @@ function applyGift(th){
       '.gtag{font-size:12.5px;letter-spacing:.05em;color:var(--rose-soft,#f6c9cc);opacity:.92;margin:0 0 10px;text-align:center;line-height:1.7}'+
       S+'{--rose:'+c.a+';--rose-soft:'+c.b+';--rose-deep:'+c.d+';--gold:'+c.g+'}'+
       S+'body{background:'+c.land+'!important;background-attachment:fixed!important}'+
-      S+'.hero h1{background:linear-gradient(180deg,#fffaf3 5%,'+c.b+' 45%,'+c.a+' 100%)!important;filter:drop-shadow(0 0 14px '+c.glow+') drop-shadow(0 0 34px '+c.glow+')!important}'+
+      S+'.hero h1{background:linear-gradient(180deg,#fffaf3 5%,'+c.b+' 45%,'+c.a+' 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 14px '+c.glow+') drop-shadow(0 0 34px '+c.glow+')!important}'+
       S+'.lock h1{background:linear-gradient(180deg,#fff0e4,'+c.a+' 75%,'+c.d+')!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}'+
       S+'.lock .arrive,'+S+'.hero .to,'+S+'.hero .from{color:'+c.b+'!important}'+
       S+'.orn svg{fill:'+c.a+'!important;filter:drop-shadow(0 0 6px '+c.glow+')!important}'+
