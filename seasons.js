@@ -99,22 +99,25 @@ if(q==='default'||(q&&CFG.themes[q])) id=q;
 window.SeasonTheme.active=id;
 var T=CFG.themes[id];
 window.SeasonTheme.w=(T&&T.w)||null;
-/* لينك هدية عيد الميلاد: سطر صغير في شاشة البداية، بيظهر في كل الثيمات ما عدا ثيم عيد الميلاد نفسه */
-function addBdLink(){
+/* زر هدية عيد الميلاد: زر تانوي صغير تحت «شوف مثال هدية»، بيظهر في كل الثيمات ما عدا ثيم عيد الميلاد نفسه */
+function addBdBtn(){
   try{
     if(id==='birthday') return;
-    var land=document.getElementById('hhLand'); if(!land||land.querySelector('.bdlink')) return;
-    var fine=land.querySelector('.fine'); if(!fine) return;
+    var land=document.getElementById('hhLand'); if(!land||land.querySelector('.bdbtn')) return;
+    var demo=land.querySelector('#hhDemo'); if(!demo) return;
+    var free=land.querySelector('.free');
     var st0=document.getElementById('bdCss');
-    if(!st0){ st0=document.createElement('style'); st0.id='bdCss'; st0.textContent='#hhLand .bdlink{margin:18px 0 0;font-size:13px;line-height:1.8;color:rgba(246,201,204,.72)}#hhLand .bdlink a{color:inherit;text-decoration:underline;text-underline-offset:3px}'; document.head.appendChild(st0); }
-    var p=document.createElement('p'); p.className='bdlink';
-    var a=document.createElement('a');
-    a.href=location.pathname+'?theme=birthday';
-    a.textContent='بتعمل هدية عيد ميلاد؟ دوس هنا';
-    p.appendChild(a); fine.parentNode.insertBefore(p,fine);
+    if(!st0){
+      st0=document.createElement('style'); st0.id='bdCss';
+      st0.textContent='#hhLand .bdbtn{display:block;width:100%;box-sizing:border-box;min-height:44px;line-height:42px;margin-top:8px;border:1px solid var(--rose,#e8a0a8);border-radius:999px;text-align:center;text-decoration:none;white-space:nowrap;font:700 15px "Cairo",sans-serif;color:var(--rose-soft,#f6c9cc);background:rgba(255,255,255,.05)}#hhLand .bdbtn:active{background:rgba(255,255,255,.11)}';
+      document.head.appendChild(st0);
+    }
+    var a=document.createElement('a'); a.className='bdbtn'; a.href=location.pathname+'?theme=birthday';
+    a.textContent='\ud83c\udf82 بتعمل هدية عيد ميلاد؟';
+    demo.parentNode.insertBefore(a, free||demo.nextSibling);
   }catch(e){}
 }
-if(!T){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addBdLink); else addBdLink(); return; }
+if(!T){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addBdBtn); else addBdBtn(); return; }
 
 document.documentElement.setAttribute('data-theme',id);
 var c=T.c, S='html[data-theme="'+id+'"] ';
@@ -145,7 +148,7 @@ function apply(){
     }
     var sb=document.querySelector('#setup .brandtag'); if(sb) sb.textContent=T.tag;
     if(T.w){ var lb=document.querySelector('label[for="fTo"]'); if(lb) lb.textContent=T.w.lbl; var fi=document.getElementById('fTo'); if(fi) fi.placeholder=T.w.ph; }
-    addBdLink();
+    addBdBtn();
     /* رسمة شاشة الإعداد: بدل القمر، من غير ما نلمس القمر بتاع صفحة الهدية */
     var sm=document.querySelector('#setup > svg.moon');
     if(sm){ sm.setAttribute('viewBox','0 0 32 29'); sm.innerHTML=T.art.replace(/id="ssg"/g,'id="ssg2"').replace(/url\(#ssg\)/g,'url(#ssg2)'); }
