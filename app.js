@@ -19,7 +19,7 @@ function normalize(d){
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
     startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
-    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||''
+    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||'', th:d.th||''
   };
 }
 /* ================= نهاية الحاجات اللي بتتغير ================= */
@@ -556,7 +556,8 @@ $('saveBtn').addEventListener('click',()=>{
     pwh: pw? hashPw(pw) : old.pwh, pwlen: pw? pw.length : old.pwlen,
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
     startDate:date+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
-    letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value)
+    letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value),
+    th:(window.SeasonTheme&&window.SeasonTheme.active)||'default'
   };
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
@@ -594,18 +595,13 @@ const STORES=[
   { tag:'f', max:190000,
     put:async t=>{
       const id=fsId();
-      const th=(window.SeasonTheme&&window.SeasonTheme.active)||'default';
-      const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t},th:{stringValue:th}}})});
+      const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t}}})});
       if(!r.ok) throw new Error('fs'+r.status);
       return id;
     },
     get:async id=>{
       const t=await fetchText(FS_BASE+'/'+encodeURIComponent(id));
-      try{
-        const j=JSON.parse(t);
-        try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift((j&&j.fields&&j.fields.th&&j.fields.th.stringValue)||''); }catch(_){}
-        return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||'';
-      }catch(e){ return ''; }
+      try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
     } }
 ];
 const SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين)
@@ -896,7 +892,9 @@ function loadFail(kind){
       try{
         const d=await resolveCandidate(cands[i]);
         if(d&&typeof d==='object'&&(d.pwh||d.herName)){
-          CFG=normalize(d); SHARED=true; MODE='shared'; hideLoad(); initLock(); return;
+          CFG=normalize(d); SHARED=true; MODE='shared';
+          try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(d.th||''); }catch(_){}
+          hideLoad(); initLock(); return;
         }
       }catch(e){ err=e; }
     }
