@@ -57,7 +57,7 @@
  var firstFld=flds[0];
 
  var lv=document.createElement('div'); lv.className='up-lv'; lv.setAttribute('aria-live','polite');
- lv.innerHTML=' معاينة حية: كده هتظهر هديتك ';
+ lv.innerHTML='<div class="t">معاينة حية: كده هتظهر هديتك</div><div class="to"></div><div class="cnt"></div><div class="ph"><img alt=""></div><div class="ltr"></div><div class="sur"></div><div class="fr"></div>';
 
  var step=1;
  function showStep(n){
@@ -186,7 +186,7 @@
  function curUrl(){ var u=$('shareUrl'); return (u&&u.value)||''; }
  wa.addEventListener('click',function(){
  var u=curUrl(); if(!u){ var inf=$('shareInfo'); if(inf) inf.textContent='استنى ثانية لحد ما اللينك يجهز.'; return; }
- var msg='عملتلك هدية صغيرة من القلب\nافتحها من هنا:\n'+u;
+ var msg='عملتلك هدية صغيرة على النت ❤️\nافتحها من هنا:\n'+u+'\n\n(الباسورد هبعتهولك في رسالة لوحدها)';
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
  });
  tr.addEventListener('click',function(){ var u=curUrl(); if(u) window.open(u,'_blank'); });
@@ -204,7 +204,7 @@
  var outro=document.querySelector('.outro');
  if(outro){
  var inv=document.createElement('div'); inv.className='up-inv'; inv.id='upInv';
- inv.innerHTML=' عجبتك الهدية؟ اعمل واحدة زيها لحد بتحبه. في دقيقتين، ومجانًا وبدون حساب. اعمل هدية زي دي هدية جديدة بكلامك إنت، مش نسخة من دي. ';
+ inv.innerHTML='<h4>عجبتك الهدية؟</h4><p>اعمل واحدة للي بتحبه في دقيقتين: بكلامك إنت، وبصوركم، وباسورد من عندك.</p><a href="?new=1">اعمل هديتك دلوقتي</a><small>مجاني، من غير حساب، ومن الموبايل</small>';
  var tools=$('tools'); outro.insertBefore(inv,tools||null);
  var shownInv=false;
  function showInv(){ if(shownInv) return; if(typeof MODE==='undefined'||MODE!=='shared') return; shownInv=true; inv.classList.add('show'); }
@@ -212,7 +212,7 @@
  if('IntersectionObserver' in window){
  var t=null;
  new IntersectionObserver(function(es){
- es.forEach(function(e){ if(e.isIntersecting&&!t&&!shownInv){ t=setTimeout(showInv,12000); } else if(!e.isIntersecting&&t){ clearTimeout(t); t=null; } });
+ es.forEach(function(e){ if(e.isIntersecting&&!t&&!shownInv){ t=setTimeout(showInv,8000); } else if(!e.isIntersecting&&t){ clearTimeout(t); t=null; } });
  },{threshold:.6}).observe($('bigHeart')||outro);
  }
  }
