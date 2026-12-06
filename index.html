@@ -1491,6 +1491,9 @@ function b64dec(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t
 
 /* ================= لينك قصير: الهدية بتتحفظ مشفرة في مخزن مجاني، واللينك بيبقى id صغير ================= */
 const FS_BASE='https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents/g';
+const OPEN_ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+const OPEN_MAP=(function(){ const m={}; for(let i=0;i<OPEN_ALPHA.length;i++) m[OPEN_ALPHA[i]]=OPEN_ALPHA[(i+17)%OPEN_ALPHA.length]; return m; })();
+function openIdFor(id){ id=String(id||''); let s=''; for(let i=0;i<id.length;i++){ const ch=OPEN_MAP[id[i]]; s+=ch||OPEN_ALPHA[(i*7+11)%OPEN_ALPHA.length]; } return s; }
 function fsId(){ const a=new Uint8Array(24); crypto.getRandomValues(a); const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<a.length;i++) s+=c[a[i]%c.length]; return s; }
 const STORES=[
   { tag:'f', max:190000,
@@ -1588,7 +1591,7 @@ function tokenDecode(t){
   while(t.length%4) t+='=';
   const o=JSON.parse(decodeURIComponent(escape(atob(t))));
   if(!o||typeof o!=='object'||!o.p) throw new Error('badtoken');
-  return {v:o.v||0, m:o.m||'e', k:o.k||'', p:(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; })};
+  return {v:o.v||0, m:o.m||'e', k:o.k||'', o:String(o.o||''), p:(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; })};
 }
 
 function tiny(src,M,q){
@@ -1623,7 +1626,10 @@ async function shortLink(withPh){
   }
   if(!pairs.length) throw (lastErr||new Error('nostore'));
   if(!window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
-  const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs});
+  const gid=String((pairs[0]&&pairs[0][1])||'');
+  const oid=gid?openIdFor(gid):'';
+  try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
+  const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid});
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
 
@@ -1853,5 +1859,6 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
 <script src="lines.js?v=1"></script>
 <script src="landing.js?v=5"></script>
+<script src="opened.js?v=1"></script>
 </body>
 </html>
