@@ -868,7 +868,7 @@
       <p class="rtxt" id="remindTxt"></p>
       <button type="button" id="copyRemind">انسخ رسالة التذكير</button>
     </div>
-    <label class="wp"><input type="checkbox" id="withPhotos" checked> ضيف الصور جوه الهدية</label>
+    <label class="wp"><input type="checkbox" id="withPhotos" checked> ضيف الصور مع الهدية</label>
     <p id="shareInfo" class="sinfo"></p>
     <button class="btn" id="shareRetry" type="button" style="display:none">جرّب تاني</button>
     <button class="btn ghost out" id="closeShare" type="button">معاينة</button>
@@ -963,8 +963,6 @@
         <linearGradient id="envsheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
         <linearGradient id="envinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f4f2b" stop-opacity=".42"/><stop offset="1" stop-color="#6f4f2b" stop-opacity="0"/></linearGradient>
       </defs>
-      <rect x="114" y="14" width="132" height="34" rx="4" fill="#fffcf6" stroke="#e7d5b7" stroke-width="1"/>
-      <path d="M122 34h116" stroke="#eee0c9" stroke-width="1"/>
       <path d="M16 32h328a10 10 0 0 1 10 10v138a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10z" fill="url(#envg)" stroke="#c8a676" stroke-width="1.2"/>
       <path d="M6 40h348v24H6z" fill="url(#envinner)"/>
       <path d="M6 46 180 132 6 192Z" fill="#e8d2ac" opacity=".5"/>
@@ -1128,7 +1126,10 @@
   background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.5),rgba(255,255,255,.1) 42%,rgba(255,255,255,0) 68%)}
 .lw2 .sealov b{left:0;right:0;top:50%;transform:translateY(-50%);font-size:26px;font-weight:700;line-height:1;
   color:rgba(70,8,22,.78);text-shadow:0 1px 0 rgba(255,206,190,.6),0 -1px 1px rgba(0,0,0,.45)}
-.lw2 .taphint{margin-top:30px;font-size:13.5px;color:#ffe9db;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.letter-wrap .paper{max-width:256px;margin-left:auto;margin-right:auto}
+.lw2 .paper p{text-align:right}
+.lw2 .taphint{margin-top:30px;font-size:13.5px;color:#ffe9db;text-shadow:0 1px 8px rgba(0,0,0,.85);
+  padding:7px 10px;border-radius:999px;background:radial-gradient(ellipse at center,rgba(24,8,14,.5),rgba(24,8,14,0) 76%)}
 @media (prefers-reduced-motion:reduce){.lw2 *{animation:none!important;transition:none!important}.lw2.open #letterBody p.wr{opacity:1;clip-path:none}.lw2 .petal{display:none}.lw2 .tw{opacity:1}}
 
 </style>
