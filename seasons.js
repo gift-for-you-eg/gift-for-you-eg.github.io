@@ -109,7 +109,7 @@ function addBdBtn(){
     var st0=document.getElementById('bdCss');
     if(!st0){
       st0=document.createElement('style'); st0.id='bdCss';
-      st0.textContent='#hhLand .bdbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;min-height:46px;padding:0 16px;margin-top:8px;border:1px solid var(--rose,#e8a0a8);border-radius:999px;text-align:center;text-decoration:none;white-space:normal;line-height:1.5;font:700 15px "Cairo",sans-serif;color:var(--rose-soft,#f6c9cc);background:rgba(255,255,255,.05);background:color-mix(in srgb,var(--rose,#e8a0a8) 22%,transparent)}#hhLand .bdbtn:active{background:rgba(255,255,255,.12)}';
+      st0.textContent='#hhLand .bdbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;margin-top:8px;border:1px solid var(--rose,#e8a0a8);border-radius:999px;text-align:center;text-decoration:none;white-space:normal;line-height:1.5;font:700 15px "Cairo",sans-serif;color:var(--rose-soft,#f6c9cc);background:rgba(255,255,255,.05);background:color-mix(in srgb,var(--rose,#e8a0a8) 22%,transparent)}#hhLand .bdbtn:active{background:rgba(255,255,255,.12)}';
       document.head.appendChild(st0);
     }
     var a=document.createElement('a'); a.className='bdbtn'; a.href=location.pathname+'?theme=birthday';
