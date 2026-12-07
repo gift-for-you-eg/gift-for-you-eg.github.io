@@ -5,7 +5,7 @@ background:radial-gradient(120% 80% at 50% 0%,#3d1a2b 0%,#24101c 42%,#150c14 72%
 #hhLand.on{display:block}\
 #hhLand .in{max-width:460px;margin:0 auto;padding:44px 22px calc(40px + env(safe-area-inset-bottom));text-align:center}\
 #hhLand .ico{width:74px;height:68px;margin:0 auto 6px;filter:drop-shadow(0 0 18px rgba(240,160,170,.55))}\
-#hhLand h1{font-family:"Aref Ruqaa","Amiri",serif;font-size:46px;line-height:1.3;margin:6px 0 4px;color:#fbdcc6;font-weight:700}\
+#hhLand h1{font-family:"Amiri",serif;font-size:46px;line-height:1.3;margin:6px 0 4px;color:#fbdcc6;font-weight:700}\
 #hhLand .lead{font-size:16px;line-height:1.9;color:#f6c9cc;margin:2px 0 20px}\
 #hhLand .steps{list-style:none;margin:0 0 24px;padding:0;text-align:right}\
 #hhLand .steps li{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(244,185,164,.2);font-size:15px;line-height:1.7}\
@@ -27,11 +27,11 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 #hhLand .hgift[hidden]{display:none}\
 #hhLand .fine{font-size:12px;color:rgba(246,201,204,.5);margin-top:22px}\
 #seoInfo{max-width:460px;margin:0 auto;padding:8px 22px 30px;text-align:right;color:rgba(251,241,234,.88);font-family:"Cairo","Segoe UI",Tahoma,sans-serif}\
-#seoInfo h2{font-family:"Aref Ruqaa","Amiri",serif;font-size:24px;line-height:1.5;color:#fbdcc6;margin:22px 0 8px}\
+#seoInfo h2{font-family:"Amiri",serif;font-size:24px;line-height:1.5;color:#fbdcc6;margin:22px 0 8px}\
 #seoInfo h3{font-size:15px;color:#f9d7c6;margin:14px 0 2px}\
 #seoInfo p,#seoInfo li{font-size:14px;line-height:1.95;margin:0 0 6px}\
 #seoInfo ol{margin:0;padding:0 20px 0 0}\
-.brandtag{font-family:"Aref Ruqaa","Amiri",serif;font-size:20px;color:#e8b9a6;text-align:center;margin:0 0 -6px;letter-spacing:.02em}';
+.brandtag{font-family:"Amiri",serif;font-size:20px;color:#e8b9a6;text-align:center;margin:0 0 -6px;letter-spacing:.02em}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var land=document.createElement('div'); land.id='hhLand';
   land.innerHTML='<div class="in">\
