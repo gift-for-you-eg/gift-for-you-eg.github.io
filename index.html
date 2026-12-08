@@ -694,6 +694,20 @@
 .owncard a{display:block;text-decoration:none;padding:13px;border-radius:999px;font:700 15.5px "Cairo",sans-serif;color:#3a1622;
   background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86)}
 .owncard small{display:block;margin-top:8px;font-size:11px;color:rgba(246,201,204,.6)}
+/* ===== mid-page invite (after the letter) ===== */
+.midcard{display:none;max-width:346px;margin:34px auto 6px;padding:18px 16px;border-radius:22px;text-align:center;
+  border:1px solid rgba(244,185,164,.38);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
+  box-shadow:0 0 22px -8px rgba(240,165,143,.45);opacity:0;transform:translateY(10px);
+  transition:opacity .9s ease,transform .9s ease}
+.midcard.show{display:block}
+.midcard.in{opacity:1;transform:none}
+.midcard h3{font-family:"Amiri",serif;font-size:19.5px;color:#fbdcc6;margin:0 0 6px}
+.midcard p{font-size:13px;line-height:1.9;color:#f6c9cc;margin:0 0 12px}
+.midcard a{display:block;text-decoration:none;padding:13px;border-radius:999px;font:700 15.5px "Cairo",sans-serif;color:#3a1622;
+  background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86)}
+.midcard small{display:block;margin-top:8px;font-size:11px;color:rgba(246,201,204,.6)}
+@media (prefers-reduced-motion:reduce){.midcard{transition:none;transform:none}}
+.snote.savelink{color:#fbdcc6}
 </style>
 </head>
 <body>
@@ -874,6 +888,7 @@
     <button class="btn ghost out" id="closeShare" type="button">معاينة</button>
     <button class="btn ghost" id="nativeShare" type="button" style="display:none">شارك من التطبيقات</button>
     <p class="snote">أي حد معاه اللينك يقدر يفتح الهدية، والباسورد قفل خفيف للمفاجأة بس. إحنا مش بنقرا الاسم ولا الرسالة ولا الصور: كلها مشفرة ومفتاحها في اللينك، واللي بيوصلنا إن هدية اتعملت (عدد بس).</p>
+    <p class="snote savelink"><b>احفظ اللينك عندك:</b> الهدية مفتاحها في اللينك ومفيش حساب نرجّع بيه الهدية، فلو اللينك ضاع مش هينفع نرجّعه ولا نلاقيه.</p>
   </div>
 </div>
 
@@ -974,6 +989,13 @@
       <path d="M16 32h328a10 10 0 0 1 10 10v138a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10z" fill="url(#envsheen)" opacity=".5"/>
     </svg>
   </section>
+
+  <div class="midcard" id="midInvite">
+    <h3>عجبتك الهدية؟</h3>
+    <p>اعمل واحدة للي بتحبه في دقيقتين: بكلامك إنت، بصوركم، وباسورد من عندك.</p>
+    <a href="?new=1">اعمل هديتك دلوقتي</a>
+    <small>مجاني، من غير حساب، ومن الموبايل</small>
+  </div>
 
   <section class="fenv" id="fenv" hidden></section>
 
@@ -1176,8 +1198,20 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 }catch(e){}})();
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
+<script>
+(function(){try{
+var w=document.querySelector('.letter-wrap'),c=document.getElementById('midInvite'),oc=document.getElementById('ownCard');
+if(!w||!c)return;
+function shared(){ return !oc || oc.classList.contains('show'); }
+function show(){ if(!shared())return; if(c.classList.contains('show'))return;
+  c.classList.add('show'); requestAnimationFrame(function(){ c.classList.add('in'); }); }
+function armed(){ if(!w.classList.contains('open'))return; setTimeout(show,2400); }
+if(w.classList.contains('open')) armed();
+else if(window.MutationObserver){ var mo=new MutationObserver(function(){ if(w.classList.contains('open')){ mo.disconnect(); armed(); } }); mo.observe(w,{attributes:true,attributeFilter:['class']}); }
+}catch(e){}})();
+</script>
 <script src="lines.js?v=1"></script>
-<script src="landing.js?v=12"></script>
+<script src="landing.js?v=13"></script>
 <script src="opened.js?v=1"></script>
 </body>
 </html>
