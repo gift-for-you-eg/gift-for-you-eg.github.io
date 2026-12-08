@@ -42,12 +42,13 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 <p class="lead">اعمل هدية رومانسية لحد بتحبه من الموبايل في دقيقتين: رسالة بكلامك، صور ذكرياتكم، عداد بيحسب من يوم ما حكايتكم بدأت، ولحن من يوتيوب لو حابب. وكل ده في لينك واحد بباسورد.</p>\
 <ol class="steps"><li><b>1</b><span>اكتب رسالتك وضيف صورك والتاريخ اللي يخصكم</span></li><li><b>2</b><span>اختار باسورد من 4 لـ 6 أرقام</span></li><li><b>3</b><span>انسخ اللينك وابعته للشخص اللي بتحبه</span></li></ol>\
 <button class="go" id="hhGo" type="button">اعمل هديتك دلوقتي</button>\
-<a class="demo" id="hhDemo" href="https://gift-for-you-eg.github.io/?s=h1_eyJ2Ijo0LCJtIjoiZSIsImsiOiJIMmk3NGFvdUVtaW9KclFqM0hwY3l3IiwicCI6W1siZiIsInVnVXJMdDVHcmR6WEpUR0E3S2J5WjJ0ViJdXSwibyI6IiJ9" target="_blank" rel="noopener">شوف مثال هدية</a>\
+<a class="demo" id="hhDemo" href="https://gift-for-you-eg.github.io/?s=h1_eyJ2Ijo0LCJtIjoiZSIsImsiOiJ1RnNLd0duR3dmZE1IOFdIRm53ZTdBIiwicCI6W1siZiIsIlRTRWs2VGNZUUpiWE5EVno4ZGJ4UXQ2ZyJdXSwibyI6IiJ9" target="_blank" rel="noopener">شوف مثال هدية</a>\
 <details><summary>الخصوصية والأمان (اقراها قبل ما تبعت)</summary><ul>\
 <li>مفيش حساب ولا تسجيل ومفيش إعلانات.</li>\
 <li>الهدية بتتشفر على جهازك قبل ما تتحفظ، ومفتاح الفك جوه اللينك نفسه. أي حد معاه اللينك كامل يقدر يفتحها، فابعته للشخص ده بس.</li>\
 <li>إحنا مش بنقرا الاسم ولا الرسالة ولا الصور. اللي بيوصلنا إن هدية اتعملت (عدد بس)، ومش بنعرف مين عملها ولا لمين.</li>\
 <li>الباسورد قفل خفيف علشان المفاجأة، مش حماية حقيقية.</li>\
+<li><b>مفيش حساب ولا استرجاع:</b> مفتاح الهدية في اللينك نفسه، فلو اللينك ضاع مش هينفع نرجّعه ولا نلاقيه. احتفظ باللينك في مكان آمن.</li>\
 <li>النسخة المشفرة بتتحفظ على قاعدة بيانات <bdi dir="ltr">Google Firebase</bdi> المجانية، ومفيش وقت محدد بتتمسح فيه. ومع كده خدمة مجانية مفيش ضمان إنها تفضل للأبد، فاحتفظ باللينك.</li>\
 <li>الخطوط بتتحمل من <bdi dir="ltr">Google Fonts</bdi>، والموسيقى من يوتيوب لو ضفت لينك.</li>\
 </ul></details>\
