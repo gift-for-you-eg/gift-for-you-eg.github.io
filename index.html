@@ -1264,7 +1264,7 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 <script>
 (function(){try{
   var herName=function(){var h=document.getElementById('herName');var t=(h&&h.textContent)||'';t=t.trim();return (t&&t!=='اسم حبيبك')?t:''};
-  var stage=null,opened=false,skipBox=(function(){try{return (typeof window.giftWasUnlocked==='function')&&window.giftWasUnlocked();}catch(e){return false;}})();
+  var stage=null,opened=false,skipBox=null;
   function openIt(){
     if(opened||!stage)return; opened=true;
     var box=stage.querySelector('#gbox'); if(box) box.classList.add('open');
@@ -1294,11 +1294,11 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
   }
   if(typeof window.rememberUnlocked==='function'){
     var pr=window.rememberUnlocked;
-    window.rememberUnlocked=function(){ try{ if((typeof window.giftWasUnlocked==='function')&&window.giftWasUnlocked()) skipBox=true; }catch(e){} return pr.apply(this,arguments); };
+    window.rememberUnlocked=function(){ try{ skipBox=(typeof window.giftWasUnlocked==='function')&&window.giftWasUnlocked(); }catch(e){} return pr.apply(this,arguments); };
   }
   if(typeof window.unlock==='function'){
     var pu=window.unlock;
-    window.unlock=function(){ var r; try{ r=pu.apply(this,arguments); }catch(e){} if(!skipBox) show(); return r; };
+    window.unlock=function(){ var r; try{ r=pu.apply(this,arguments); }catch(e){} try{ if(skipBox===null) skipBox=(typeof window.giftWasUnlocked==='function')&&window.giftWasUnlocked(); }catch(e){} if(!skipBox) show(); return r; };
   }
 }catch(e){}})();
 </script>
