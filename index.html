@@ -1255,10 +1255,10 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
 .typecur{display:inline-block;width:2px;height:1.05em;background:#8a1630;vertical-align:-.16em;margin:0 1px;
  animation:tyblink .9s steps(1) infinite}
 @keyframes tyblink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.skipbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;
- border:1px solid rgba(255,235,225,.42);background:rgba(28,13,19,.78);color:#ffe9db;font:600 13px/1 inherit;
- padding:11px 20px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
- -webkit-tap-highlight-color:transparent;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.skipbtn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;
+ border:1px solid rgba(255,235,225,.38);background:rgba(28,13,19,.72);color:#ffe9db;font:600 12.5px/1 inherit;
+ padding:9px 15px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ -webkit-tap-highlight-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:.95}
 @media (prefers-reduced-motion:reduce){#gbStage.on{animation:none}#gbox .glid{transition:none}.typecur{animation:none}}
 </style>
 <script>
