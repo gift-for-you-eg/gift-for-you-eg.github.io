@@ -1182,17 +1182,122 @@ function go(){if(open)return;open=true;
  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
  P.forEach(function(p){var tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),ns=[],n;while(n=tw.nextNode())ns.push(n);
   ns.forEach(function(t){var parts=t.nodeValue.split(/(\s+)/),f=document.createDocumentFragment();
-   parts.forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x))}else{var e=document.createElement('span');e.className='tw';e.textContent=x;W.push(e);f.appendChild(e)}});
+   parts.forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x))}else{var e=document.createElement('span');e.className='tw';e.setAttribute('data-w',x);W.push(e);f.appendChild(e)}});
    t.parentNode.replaceChild(f,t)})});
  sg.style.setProperty('--sd','0s');
- if(rm){W.forEach(function(e){e.classList.add('on')});sg.classList.add('go')}
- else{var k=0;function nx(){if(k>=W.length){sg.classList.add('go');return}var e=W[k++];e.classList.add('on');var t=e.textContent;setTimeout(nx,/[.!?؟،,]$/.test(t)?520:240)}
-  sg.style.setProperty('--sd','0s');setTimeout(nx,1500)}
+ var cur=document.createElement('span'),skip=null,done=false,tm=null;
+ cur.className='typecur';
+ function allOn(){ W.forEach(function(e){var v=e.getAttribute('data-w')||'';e.classList.add('on');if(v)e.textContent=v}); }
+ function finishAll(){ if(done)return; done=true; if(tm)clearTimeout(tm);
+   allOn(); if(cur.parentNode)cur.parentNode.removeChild(cur);
+   if(skip&&skip.parentNode)skip.parentNode.removeChild(skip); sg.classList.add('go'); }
+ if(rm){ allOn(); sg.classList.add('go'); }
+ else{
+  skip=document.createElement('button'); skip.type='button'; skip.className='skipbtn'; skip.textContent='كمّل';
+  skip.addEventListener('click',finishAll); document.body.appendChild(skip);
+  var k=0,ci=0;
+  var step=function(){
+   if(done)return;
+   if(k>=W.length){ finishAll(); return; }
+   var e=W[k],v=e.getAttribute('data-w')||'';
+   if(!v){ k++; ci=0; tm=setTimeout(step,20); return; }
+   if(ci===0) e.classList.add('on');
+   ci++; e.textContent=v.slice(0,ci);
+   if(e.parentNode){ try{ e.parentNode.insertBefore(cur,e.nextSibling); }catch(_){} }
+   var ch=v.charAt(ci-1),d=22;
+   if(ci>=v.length){ k++; ci=0; d=/[.!?\u061F]$/.test(ch)?230:(/[\u060C,]$/.test(ch)?120:45); }
+   tm=setTimeout(step,d);
+  };
+  setTimeout(step,900);
+ }
  for(var i=0;i<9;i++){var s=document.createElement('span');s.className='petal';s.style.left=(8+i*10.5)+'%';s.style.setProperty('--x',((i%2?1:-1)*(20+i*6))+'px');s.style.setProperty('--t',(7+i%4*1.5)+'s');s.style.setProperty('--pd',(1+i*.7)+'s');w.appendChild(s)}
  w.classList.add('open');
  if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}
 }
 box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+}catch(e){}})();
+</script>
+<style>
+/* ===== صندوق الهدية بفيونكة (merge من ملف إسماعيل) ===== */
+#gbStage{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;
+ gap:14px;text-align:center;padding:24px;
+ background:radial-gradient(ellipse at 50% 26%,#43261a 0%,#24140d 52%,#150b07 100%)}
+#gbStage.on{display:flex;animation:gbfade .45s ease both}
+@keyframes gbfade{from{opacity:0}to{opacity:1}}
+#gbStage.out{opacity:0;transition:opacity .5s ease}
+#gbStage .gto{font-size:14px;color:#f0cfb6;letter-spacing:.02em}
+#gbox{position:relative;width:214px;height:186px;margin-top:26px}
+#gbox .gbase{position:absolute;left:0;right:0;bottom:0;height:118px;border-radius:5px;
+ background:linear-gradient(#cba471,#b0864f);box-shadow:0 26px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+#gbox .gbase::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 13px);width:26px;
+ background:linear-gradient(#a8243f,#8b1b31)}
+#gbox .glid{position:absolute;left:-5%;width:110%;bottom:108px;height:52px;border-radius:6px;
+ background:linear-gradient(#d9b27c,#bf9257);box-shadow:0 5px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);
+ transform-origin:50% 100%;transition:transform .85s cubic-bezier(.34,.9,.3,1),opacity .85s ease}
+#gbox .glid::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 13px);width:26px;background:linear-gradient(#b12a45,#941f37)}
+#gbox.open .glid{transform:translateY(-118px) rotate(-7deg);opacity:0}
+#gbow{position:absolute;top:-24px;left:calc(50% - 36px);width:72px;height:46px;z-index:6;
+ touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+#gbow:active{cursor:grabbing}
+#gbow::before,#gbow::after{content:"";position:absolute;top:3px;width:32px;height:28px;
+ border:8px solid #b12a45;border-radius:50%;background:transparent}
+#gbow::before{left:0;transform:rotate(-16deg)}
+#gbow::after{right:0;transform:rotate(16deg)}
+#gbow i{position:absolute;left:calc(50% - 8px);top:12px;width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#d4455f,#9a2038)}
+#gbox.drag #gbow{transition:none}
+#gbStage .ghint{margin:26px 0 0;font-size:13.5px;color:#f2d3bd;opacity:.9}
+#gbStage .gbtn{margin-top:12px;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,235,225,.45);
+ background:rgba(255,255,255,.06);color:#ffe9db;font:600 13.5px/1 inherit;-webkit-tap-highlight-color:transparent}
+/* ===== الكتابة حرف حرف: كيرسور + زرار «كمّل» ===== */
+.typecur{display:inline-block;width:2px;height:1.05em;background:#8a1630;vertical-align:-.16em;margin:0 1px;
+ animation:tyblink .9s steps(1) infinite}
+@keyframes tyblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.skipbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;
+ border:1px solid rgba(255,235,225,.42);background:rgba(28,13,19,.78);color:#ffe9db;font:600 13px/1 inherit;
+ padding:11px 20px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ -webkit-tap-highlight-color:transparent;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){#gbStage.on{animation:none}#gbox .glid{transition:none}.typecur{animation:none}}
+</style>
+<script>
+(function(){try{
+  var herName=function(){var h=document.getElementById('herName');var t=(h&&h.textContent)||'';t=t.trim();return (t&&t!=='اسم حبيبك')?t:''};
+  var stage=null,opened=false,skipBox=false;
+  function openIt(){
+    if(opened||!stage)return; opened=true;
+    var box=stage.querySelector('#gbox'); if(box) box.classList.add('open');
+    if(navigator.vibrate){ try{ navigator.vibrate(18); }catch(e){} }
+    stage.classList.add('out');
+    setTimeout(function(){ if(stage&&stage.parentNode) stage.parentNode.removeChild(stage); stage=null; document.body.style.overflow=''; },520);
+  }
+  function build(){
+    stage=document.createElement('div'); stage.id='gbStage';
+    stage.innerHTML='<p class="gto"></p>'+
+      '<div id="gbox"><div class="gbase"></div><div class="glid"></div><div id="gbow" role="button" tabindex="0" aria-label="اسحب الفيونكة لفوق"><i></i></div></div>'+
+      '<p class="ghint">اسحب الفيونكة لفوق</p>'+
+      '<button class="gbtn" type="button">أو دوس هنا لفتح الهدية</button>';
+    document.body.appendChild(stage);
+    var nm=herName(); stage.querySelector('.gto').textContent = nm ? ('هدية لـ '+nm) : 'هدية مستنياك';
+    var box=stage.querySelector('#gbox'), bow=stage.querySelector('#gbow'), y0=null, dy=0;
+    bow.addEventListener('pointerdown',function(e){ if(opened)return; y0=e.clientY; dy=0; box.classList.add('drag'); try{ bow.setPointerCapture(e.pointerId); }catch(_){} });
+    bow.addEventListener('pointermove',function(e){ if(y0===null||opened)return; dy=Math.max(0,y0-e.clientY); bow.style.transform='translateY('+(-Math.min(dy,80))+'px)'; if(dy>64){ y0=null; openIt(); } });
+    bow.addEventListener('pointerup',function(){ if(opened)return; if(y0!==null&&dy<8){ openIt(); } else { bow.style.transform=''; } y0=null; box.classList.remove('drag'); });
+    bow.addEventListener('pointercancel',function(){ y0=null; bow.style.transform=''; box.classList.remove('drag'); });
+    bow.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIt(); } });
+    stage.querySelector('.gbtn').addEventListener('click',openIt);
+  }
+  function show(){
+    try{ if(sessionStorage.getItem('gb_seen')==='1') return; sessionStorage.setItem('gb_seen','1'); }catch(e){}
+    build(); document.body.style.overflow='hidden'; stage.classList.add('on');
+  }
+  if(typeof window.rememberUnlocked==='function'){
+    var pr=window.rememberUnlocked;
+    window.rememberUnlocked=function(){ try{ skipBox=(typeof window.giftWasUnlocked==='function')&&window.giftWasUnlocked(); }catch(e){} return pr.apply(this,arguments); };
+  }
+  if(typeof window.unlock==='function'){
+    var pu=window.unlock;
+    window.unlock=function(){ var r; try{ r=pu.apply(this,arguments); }catch(e){} if(!skipBox) show(); return r; };
+  }
 }catch(e){}})();
 </script>
 <script>(function(){try{var t=document.createElement('script');t.src='memimg.js?v=1';t.onload=function(){if(window.BM){var g=document.querySelector('.gallery.mem');g&&g.style.setProperty('--membg','linear-gradient(180deg,rgba(18,8,30,.55),rgba(18,8,30,.72)),url('+window.BM+') center/cover no-repeat')}};document.head.appendChild(t)}catch(e){}})();</script>
