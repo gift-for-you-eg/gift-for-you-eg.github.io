@@ -1195,6 +1195,8 @@ function go(){if(open)return;open=true;
  else{
   skip=document.createElement('button'); skip.type='button'; skip.className='skipbtn'; skip.textContent='كمّل';
   skip.addEventListener('click',finishAll); document.body.appendChild(skip);
+  var total=0; W.forEach(function(e){total+=(e.getAttribute('data-w')||'').length});
+  var pc=total>1200?12:18, wg=total>1200?22:30;
   var k=0,ci=0;
   var step=function(){
    if(done)return;
@@ -1204,8 +1206,8 @@ function go(){if(open)return;open=true;
    if(ci===0) e.classList.add('on');
    ci++; e.textContent=v.slice(0,ci);
    if(e.parentNode){ try{ e.parentNode.insertBefore(cur,e.nextSibling); }catch(_){} }
-   var ch=v.charAt(ci-1),d=22;
-   if(ci>=v.length){ k++; ci=0; d=/[.!?\u061F]$/.test(ch)?230:(/[\u060C,]$/.test(ch)?120:45); }
+   var ch=v.charAt(ci-1),d=pc;
+   if(ci>=v.length){ k++; ci=0; d=/[.!?\u061F]$/.test(ch)?230:(/[\u060C,]$/.test(ch)?120:wg); }
    tm=setTimeout(step,d);
   };
   setTimeout(step,900);
