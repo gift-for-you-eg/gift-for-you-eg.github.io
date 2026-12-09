@@ -277,6 +277,11 @@
     text-align:center;font-size:11px;color:rgba(246,201,204,.38);
     padding:0 22px calc(28px + env(safe-area-inset-bottom));letter-spacing:.1em;
   }
+  /* احفظ الهدية كصورة */
+  .savegift{max-width:360px;margin:8px auto 30px;padding:0 20px;text-align:center}
+  .savegift h2{font-family:var(--font-serif);font-size:22px;font-weight:700;color:#fbdcc6;margin:0 0 7px}
+  .savegift p{font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 13px}
+  .savegift .btn{margin:0}
 
   /* music */
   #musicBtn{
@@ -856,6 +861,9 @@
   <div class="err" id="setupErr"></div>
   <button class="btn" id="saveBtn" type="button">حفظ وإنشاء اللينك</button>
   <button class="btn ghost" id="cancelEdit" type="button" style="display:none">رجوع من غير حفظ</button>
+  <p style="text-align:center;font-size:12px;margin:16px 0 0;color:rgba(246,201,204,.55);line-height:1.9">
+    إيه اللي بيتحفظ وإيه اللي بيتبعت؟ <a href="privacy.html" style="color:#f9d7c6">اقرا الخصوصية</a>
+  </p>
 </div>
 
 <div class="modal" id="shareModal">
@@ -1074,13 +1082,19 @@
     </div>
   </section>
 
+  <section class="savegift" id="saveGiftBox">
+    <h2>خد الهدية معاك</h2>
+    <p>صورة فيها اسميكم والعداد وأول سطر من رسالتك — تبعتها ستوري أو على واتساب.</p>
+    <button class="btn ghost" id="saveImgBtn" type="button">احفظ الهدية كصورة</button>
+  </section>
+
   <div class="owncard" id="ownCard">
     <h3>عجبتك الهدية؟</h3>
     <p>اعمل واحدة للي بتحبه في دقيقتين: بكلامك إنت، بصوركم، وباسورد من عندك.</p>
     <a href="?new=1">اعمل هديتك دلوقتي</a>
     <small>مجاني، من غير حساب، ومن الموبايل</small>
   </div>
-  <footer><span id="footName">اتعمل بحب</span><a class="mkown" id="mkown" href="#">اعمل هدية زي دي لحد بتحبه</a><a class="mkown" id="myGiftsBtn" href="#">هداياي</a></footer>
+  <footer><span id="footName">اتعمل بحب</span><a class="mkown" id="mkown" href="#">اعمل هدية زي دي لحد بتحبه</a><a class="mkown" id="myGiftsBtn" href="#">هداياي</a><a class="mkown" id="privacyLink" href="privacy.html">الخصوصية وبياناتي</a></footer>
 </main>
 
 <button id="musicBtn" aria-label="تشغيل الموسيقى">
@@ -1123,7 +1137,8 @@
 <p>لأ، الهدية بتفضل مفتوحة على طول من غير تاريخ انتهاء، واللينك بيفضل شغال.</p>
 </section>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="giftimg.js?v=1"></script>
 <script src="hero0.js?v=1"></script>
 <style>
 /* letter2: tap-to-open envelope (rollback = revert this commit) */
