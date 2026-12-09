@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150c14">
+<title>الخصوصية وبياناتي · باسورد الحب</title>
+<meta name="description" content="إيه اللي بيتحفظ على موبايلك وإيه اللي بيتبعت على النت في موقع باسورد الحب، وإزاي تمسح كل بياناتك.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gift-for-you-eg.github.io/privacy.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#150c14; --rose:#e8a0a8; --rose-soft:#f6c9cc; --gold:#e0b088; --cream:#fbf1ea;
+    --muted:rgba(246,201,204,.66);
+    --font-ui:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+    --font-serif:"Amiri","Noto Naskh Arabic",Georgia,serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh;
+    background:radial-gradient(120% 80% at 50% 0%, #3d1a2b 0%, #24101c 42%, #150c14 72%, #0c0609 100%);
+    color:var(--cream);font-family:var(--font-ui);line-height:1.9;
+    padding:26px 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  .top{text-align:center;margin-bottom:22px}
+  .top .hrt{width:44px;height:40px;fill:url(#hg);filter:drop-shadow(0 0 16px rgba(240,160,170,.5))}
+  h1{font-family:var(--font-serif);font-size:30px;margin:8px 0 6px;color:#fbdcc6;font-weight:700}
+  .sub{font-size:13.5px;color:var(--muted);margin:0}
+  h2{font-family:var(--font-serif);font-size:22px;color:#fbdcc6;margin:26px 0 8px;font-weight:700}
+  h3{font-size:15px;color:#f9d7c6;margin:16px 0 4px}
+  p,li{font-size:14.5px;line-height:1.95;color:rgba(251,241,234,.9);margin:0 0 8px}
+  ul{margin:0 0 10px;padding:0 20px 0 0}
+  li{margin-bottom:6px}
+  b{color:#ffe3cf;font-weight:700}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.028));
+    border:1px solid rgba(255,255,255,.12);border-radius:20px;
+    padding:16px 16px 14px;margin:14px 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .card.warn{border-color:rgba(232,160,168,.4)}
+  .lead{background:rgba(255,255,255,.05);border-radius:18px;padding:14px 16px;border:1px solid rgba(244,185,164,.22)}
+  .lead li{margin-bottom:5px}
+  code{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#f9d7c6}
+  .btn{
+    display:block;width:100%;min-height:52px;border:none;border-radius:999px;cursor:pointer;
+    font:700 17px var(--font-ui);color:#3a1622;
+    background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);
+    box-shadow:0 0 22px -4px rgba(240,165,143,.5);
+  }
+  .btn.ghost{background:rgba(255,255,255,.07);color:var(--rose-soft);border:1px solid rgba(255,255,255,.16);box-shadow:none;font-weight:400;font-size:15px}
+  .btn.danger{background:linear-gradient(180deg,#e8898f,#c2575f);color:#2a0d13}
+  a{color:#f9d7c6}
+  .back{display:block;text-align:center;margin-top:22px;font-size:13.5px;color:var(--rose-soft);text-decoration:underline;text-underline-offset:4px}
+  .foot{text-align:center;font-size:12px;color:rgba(246,201,204,.45);margin-top:26px}
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,4,10,.85);backdrop-filter:blur(8px)}
+  .modal.on{display:flex}
+  .mbox{width:100%;max-width:400px;background:linear-gradient(180deg,#2b1526,#1a0e18);border:1px solid rgba(244,185,164,.28);border-radius:24px;padding:20px 18px;text-align:right}
+  .mbox h3{margin:0 0 10px;font-family:var(--font-serif);font-size:21px;color:#fbdcc6}
+  .mbox p{font-size:14px}
+  .mbox .btn{margin-top:10px}
+  .done{display:none;font-size:14.5px;color:#bfe9c9;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <svg class="hrt" viewBox="0 0 32 29" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3cc"/><stop offset="1" stop-color="#e8a0a8"/></linearGradient></defs><path d="M16 28C5 20 1 14 1 8.5 1 4.3 4.2 1 8.3 1c3 0 5.7 1.7 7.7 4.7C18 2.7 20.7 1 23.7 1 27.8 1 31 4.3 31 8.5 31 14 27 20 16 28z" fill="url(#hg)"/></svg>
+    <h1>الخصوصية وبياناتك</h1>
+    <p class="sub">باسورد الحب · آخر تحديث: ٩ ديسمبر ٢٠٢٦</p>
+  </div>
+
+  <div class="lead">
+    <ul>
+      <li>الموقع <b>مجاني</b>، ومفيش حساب ولا تسجيل ولا إيميل.</li>
+      <li>مفيش <b>إعلانات</b> ومفيش <b>تتبع</b> ولا أدوات تحليل زوار.</li>
+      <li>الهدية بتتشفر على موبايلك قبل ما تتحفظ، ومفتاحها في اللينك نفسه، فإحنا مش بنقدر نقرا الأسماء ولا الرسالة ولا الصور.</li>
+      <li>كل حاجة على موبايلك (المسودة، الباسورد، «هداياي») تقدر تمسحها بزرار واحد تحت.</li>
+    </ul>
+  </div>
+
+  <h2>إيه اللي بيتحفظ على موبايلك؟</h2>
+  <p>ده كله بيتخزن في متصفح الموبايل بتاعك بس، ومش بيتبعت لحد:</p>
+  <ul>
+    <li>الهدية وإنت بتكتبها (الأسماء، التاريخ، الرسالة، الصور) لحد ما تدوس «حفظ».</li>
+    <li>الباسورد اللي اخترته، عشان الهدية تفتح عندك من غير ما تكتبه كل مرة.</li>
+    <li>قائمة «هداياي»: الاسم والتاريخ واللينك والباسورد بتاع كل هدية عملتها.</li>
+    <li>علامة إن الهدية اتفتحت على الجهاز ده، عشان مانعدّهاش مرتين.</li>
+  </ul>
+
+  <h2>إيه اللي بيتبعت على النت؟</h2>
+  <h3>١. الهدية نفسها (مشفّرة)</h3>
+  <p>لما تدوس حفظ، الهدية بتتشفر على موبايلك (AES-GCM) والمفتاح بيدخل جوه اللينك نفسه. اللي بيتبعت للسيرفر هو <b>النص المشفّر بس</b>، والصور كنسخة صغيرة مشفّرة كمان. من غير اللينك، اللي على السيرفر حروف مشفرة محدش يقدر يقراها — ولا إحنا.</p>
+  <h3>٢. رقم الهدايا</h3>
+  <p>كل ما هدية جديدة تتعمل، رقم واحد بيتزوّد في عدّاد عام. الرقم ده <b>مفيهوش أي بيانات</b>: لا اسم، لا محتوى، ولا مين عملها.</p>
+  <h3>٣. علامة «اتفتحت»</h3>
+  <p>لما حد يفتح هدية، بيتسجل مستند صغير فيه علامة ووقت أول فتحة، عشان اللي عمل الهدية يعرف إنها وصلت. مفيش اسم ولا محتوى ولا رقم موبايل.</p>
+  <h3>٤. حاجات تانية</h3>
+  <ul>
+    <li>الخطوط بتتحمل من <b>Google Fonts</b>.</li>
+    <li>لو صاحب الهدية حط لينك أغنية من يوتيوب، مشغّل يوتيوب بيتحمّل وقت ما تدوس تشغيل بس.</li>
+    <li>زي أي موقع على النت، السيرفر بيشوف بيانات الطلب العادي (زي عنوان الـ IP ونوع المتصفح). إحنا مش بنستخدمها لتتبعك ومش بنربطها بحد.</li>
+  </ul>
+  <p>الهدايا بتتحفظ على قاعدة بيانات <b>Firebase</b> من جوجل (النسخة المجانية). مفيش ميعاد محدد بتتمسح فيه.</p>
+
+  <h2>مين يقدر يشوف الهدية؟</h2>
+  <ul>
+    <li>أي حد معاه <b>اللينك الكامل</b> يقدر يفتحها. الباسورد قفل خفيف للمفاجأة، مش حماية حقيقية.</li>
+    <li>اللي بيستلم مش بيشوف غير الهدية اللي إنت بعتها. مفيش قايمة هدايا ولا حسابات.</li>
+    <li>مفتاح الهدية جوه اللينك، فلو اللينك ضاع مفيش طريقة نرجّعه. احتفظ بيه.</li>
+  </ul>
+
+  <h2>إزاي تمسح بياناتك؟</h2>
+  <div class="card">
+    <p><b>الزرار ده بيمسح كل حاجة محفوظة على المتصفح ده</b> ويرجّع الموقع زي أول مرة: المسودة، الباسورد، قائمة «هداياي» (باللينكات والباسوردات)، وعلامات الفتح. مش بيمسح حاجة على أي جهاز تاني.</p>
+    <button class="btn danger" id="wipeBtn" type="button">امسح كل بياناتي</button>
+    <p class="done" id="wipeDone">اتمسحت كل حاجة على المتصفح ده.</p>
+  </div>
+  <div class="card warn">
+    <h3>والنسخ المشفّرة اللي على السيرفر؟</h3>
+    <p>الهدايا اللي بعتها قبل كده بتفضل على السيرفر عشان اللينك يفضل شغال. مفيش زرار في المتصفح يمسحها، لأن مفيش حاجة بتربطها بيك (مفيش حساب). وطالما مفتاحها في اللينك، من غير اللينك هي مجرد حروف مشفرة.</p>
+    <p>لو عايز هدية معيّنة تتمسح خلاص من السيرفر، ابعتلنا لينكها من <a href="./#faq">صفحة الموقع</a> وهنمسحها.</p>
+  </div>
+
+  <h2>حاجات تستاهل تعرفها</h2>
+  <ul>
+    <li>مفيش كوكيز إعلانات ولا بيكسل فيسبوك ولا Google Analytics في الموقع.</li>
+    <li>مفيش بيع ولا مشاركة لأي بيانات مع حد تالت لأغراض تجارية.</li>
+    <li>الموقع مش للأطفال، وبيتعامل مع محتوى شخصي بينك وبين اللي بتحبه.</li>
+    <li>لو حصل تغيير في الصفحة دي، هنكتب التاريخ فوق.</li>
+  </ul>
+
+  <a class="back" href="./">رجوع للموقع</a>
+  <p class="foot">باسورد الحب · gift-for-you-eg.github.io</p>
+</div>
+
+<div class="modal" id="wipeModal">
+  <div class="mbox">
+    <h3>متأكد؟</h3>
+    <p>هيتمسح من المتصفح ده: المسودة، الباسورد، قائمة «هداياي» باللينكات والباسوردات، وعلامات الفتح.</p>
+    <p><b>الهدايا اللي بعتها هتفضل شغالة</b> باللينكات اللي مع الناس، والنسخ المشفرة بتفضل على السيرفر.</p>
+    <p>مسح مش بيترجع، ومفيش استرجاع للباسوردات.</p>
+    <button class="btn danger" id="wipeYes" type="button">أيوه، امسح كل حاجة</button>
+    <button class="btn ghost" id="wipeNo" type="button">إلغاء</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('wipeModal');
+  var doneEl = document.getElementById('wipeDone');
+  function open() { modal.classList.add('on'); }
+  function close() { modal.classList.remove('on'); }
+  document.getElementById('wipeBtn').addEventListener('click', open);
+  document.getElementById('wipeNo').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.getElementById('wipeYes').addEventListener('click', function () {
+    try { localStorage.clear(); } catch (e) { }
+    try { sessionStorage.clear(); } catch (e) { }
+    try {
+      if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    } catch (e) { }
+    close();
+    doneEl.style.display = 'block';
+    setTimeout(function () { location.href = './'; }, 1600);
+  });
+})();
+</script>
+</body>
+</html>
