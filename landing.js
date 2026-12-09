@@ -52,6 +52,7 @@ background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 0 26
 <li><b>مفيش حساب ولا استرجاع:</b> مفتاح الهدية في اللينك نفسه، فلو اللينك ضاع مش هينفع نرجّعه ولا نلاقيه. احتفظ باللينك في مكان آمن.</li>\
 <li>النسخة المشفرة بتتحفظ على قاعدة بيانات <bdi dir="ltr">Google Firebase</bdi> المجانية، ومفيش وقت محدد بتتمسح فيه. ومع كده خدمة مجانية مفيش ضمان إنها تفضل للأبد، فاحتفظ باللينك.</li>\
 <li>الخطوط بتتحمل من <bdi dir="ltr">Google Fonts</bdi>، والموسيقى من يوتيوب لو ضفت لينك.</li>\
+<li><a href="privacy.html" style="color:#ffe3cf">الخصوصية وبياناتي بالتفصيل</a></li>\
 </ul></details>\
 <p class="fine">باسورد الحب</p></div>';
   document.body.appendChild(land);
