@@ -15,7 +15,6 @@
 .up-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(21,12,20,0),rgba(21,12,20,.95) 38%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:rtl}\
 .up-bar .up-nav{margin:0}\
 .setup.show{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}\
-
 .up-nav .up-back{flex:0 0 32%}\
 .up-lv{margin:0 0 16px;border-radius:20px;border:1px solid rgba(244,185,164,.4);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));padding:12px 14px;text-align:center;box-shadow:0 0 18px -6px rgba(240,165,143,.45)}\
 .up-lv .t{font-size:11.5px;color:rgba(246,201,204,.7);margin:0 0 8px;letter-spacing:.04em}\
