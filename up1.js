@@ -12,6 +12,10 @@
 .up-hide{display:none!important}\
 .up-nav{display:flex;gap:10px;margin:14px 0 6px;direction:rtl}\
 .up-nav button{flex:1;margin:0!important}\
+.up-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(21,12,20,0),rgba(21,12,20,.95) 38%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:rtl}\
+.up-bar .up-nav{margin:0}\
+.setup.show{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}\
+
 .up-nav .up-back{flex:0 0 32%}\
 .up-lv{margin:0 0 16px;border-radius:20px;border:1px solid rgba(244,185,164,.4);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));padding:12px 14px;text-align:center;box-shadow:0 0 18px -6px rgba(240,165,143,.45)}\
 .up-lv .t{font-size:11.5px;color:rgba(246,201,204,.7);margin:0 0 8px;letter-spacing:.04em}\
@@ -46,14 +50,17 @@
  var groups={1:[],2:[],3:[]};
  flds.forEach(function(f,i){ groups[stepOf[i]||3].push(f); });
  if(more) groups[3].push(more);
- groups[3].push(err); groups[3].push(save);
+ groups[3].push(err);
+ groups[3]=groups[3].filter(function(el){ return el!==save; });
 
  var prog=document.createElement('div'); prog.className='up-prog';
  ['١ الرسالة','٢ الصور والأغنية','٣ الباسورد'].forEach(function(l){ var i=document.createElement('i'); i.textContent=l; prog.appendChild(i); });
  var nav=document.createElement('div'); nav.className='up-nav';
  var back=document.createElement('button'); back.type='button'; back.className='btn ghost up-back'; back.textContent='رجوع';
  var next=document.createElement('button'); next.type='button'; next.className='btn up-next'; next.textContent='التالي';
- nav.appendChild(next); nav.appendChild(back);
+ var bar=document.createElement('div'); bar.className='up-bar';
+ nav.appendChild(save); nav.appendChild(next); nav.appendChild(back);
+ bar.appendChild(nav);
  var firstFld=flds[0];
 
  var lv=document.createElement('div'); lv.className='up-lv'; lv.setAttribute('aria-live','polite');
@@ -66,6 +73,7 @@
  [].forEach.call(prog.children,function(i,idx){ i.className=(idx+1===n)?'on':(idx+1<n?'done':''); });
  back.style.display=n>1?'':'none';
  next.style.display=n<3?'':'none';
+ save.style.display=(n===3)?'':'none';
  nav.style.display='flex';
  window.scrollTo(0,0);
  }
@@ -87,7 +95,7 @@
  var anchor=setup.querySelector('.divider')||h1;
  anchor.parentNode.insertBefore(prog,anchor.nextSibling);
  prog.parentNode.insertBefore(lv,prog.nextSibling);
- err.parentNode.insertBefore(nav,err);
+ setup.appendChild(bar);
  /* خلّي الأزرار بعد آخر خطوة: nav قبل save، وsave يظهر في الخطوة الأخيرة بس */
  showStep(1);
 
