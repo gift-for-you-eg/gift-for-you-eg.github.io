@@ -1,4 +1,4 @@
-var __IS_TEST=(function(){try{ if(/(^|[?&])test=1(&|$)/.test(location.search)){ sessionStorage.setItem('gs_test','1'); } return sessionStorage.getItem('gs_test')==='1'; }catch(e){ return /(^|[?&])test=1(&|$)/.test(location.search); }})(); /* وضع الاختبار: ?test=1 يمنع العدّاد وعلامة «اتفتحت» */
+var __IS_TEST=(function(){try{ if(/(^|[?&])test=1(&|$)/.test(location.search)){ localStorage.setItem('gs_test','1'); } return localStorage.getItem('gs_test')==='1'; }catch(e){ return /(^|[?&])test=1(&|$)/.test(location.search); }})(); /* وضع الاختبار: ?test=1 يمنع العدّاد وعلامة «اتفتحت» */
 /* ============================================================
    ★★★  من هنا بتغيّر كل حاجة  ★★★
    عدّل القيم اللي تحت بس، ومتلمسش أي حاجة تانية.
