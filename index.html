@@ -778,6 +778,10 @@
     <label for="fTo">اسم الشخص</label>
     <div class="gl ic-user"><input type="text" id="fTo" maxlength="30" placeholder="مثلا: سارة" autocomplete="off"></div>
   </div>
+  <div class="fld">
+    <label for="fFrom">اسمك إنت</label>
+    <div class="gl"><input type="text" id="fFrom" maxlength="30" placeholder="مثلا: أحمد" autocomplete="off"></div>
+  </div>
 
   <div class="fld">
     <label for="fDay">تاريخ ووقت العداد</label>
@@ -843,10 +847,6 @@
   </div>
 
 
-  <div class="fld">
-    <label for="fFrom">اسمك إنت</label>
-    <div class="gl"><input type="text" id="fFrom" maxlength="30" placeholder="مثلا: أحمد" autocomplete="off"></div>
-  </div>
 
   <details class="more">
     <summary>خيارات إضافية (اختياري)</summary>
@@ -1325,6 +1325,15 @@ box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e
     if(navigator.vibrate){ try{ navigator.vibrate(18); }catch(e){} }
     stage.classList.add('out');
     setTimeout(function(){ if(stage&&stage.parentNode) stage.parentNode.removeChild(stage); stage=null; document.body.style.overflow=''; },520);
+    setTimeout(function(){
+      try{
+        var lw=document.querySelector('.letter-wrap');
+        if(lw && !lw.classList.contains('open')){
+          var eb=document.querySelector('.envbox');
+          if(eb){ var th=document.querySelector('.taphint'); if(th) th.style.display='none'; eb.click(); }
+        }
+      }catch(e){}
+    },900);
   }
   function build(){
     stage=document.createElement('div'); stage.id='gbStage';
@@ -1370,7 +1379,7 @@ else if(window.MutationObserver){ var mo=new MutationObserver(function(){ if(w.c
 }catch(e){}})();
 </script>
 <script src="lines.js?v=1"></script>
-<script src="landing.js?v=17"></script>
+<script src="landing.js?v=18"></script>
 <script src="opened.js?v=1"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
