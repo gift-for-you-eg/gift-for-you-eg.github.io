@@ -12,7 +12,8 @@
 .up-hide{display:none!important}\
 .up-nav{display:flex;gap:10px;margin:14px 0 6px;direction:rtl}\
 .up-nav button{flex:1;margin:0!important}\
-.up-bar{position:fixed;left:0;right:0;bottom:0;z-index:65;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(21,12,20,0),rgba(21,12,20,.95) 38%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:rtl}\
+.up-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:65;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(21,12,20,0),rgba(21,12,20,.95) 38%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);direction:rtl}\
+body:has(.setup.show) .up-bar{display:block}\
 .up-bar .up-nav{margin:0}\
 .setup.show{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}\
 .up-nav .up-back{flex:0 0 32%}\
@@ -94,7 +95,7 @@
  var anchor=setup.querySelector('.divider')||h1;
  anchor.parentNode.insertBefore(prog,anchor.nextSibling);
  prog.parentNode.insertBefore(lv,prog.nextSibling);
- setup.appendChild(bar);
+ document.body.appendChild(bar);
  /* خلّي الأزرار بعد آخر خطوة: nav قبل save، وsave يظهر في الخطوة الأخيرة بس */
  showStep(1);
 
