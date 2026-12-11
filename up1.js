@@ -46,7 +46,7 @@ body:has(.setup.show) .up-bar{display:block}\
  var flds=[].slice.call(setup.querySelectorAll(':scope > .fld'));
  var more=setup.querySelector(':scope > details.more');
  var err=$('setupErr'), save=$('saveBtn'), cancel=$('cancelEdit');
- var stepOf=[1,1,1,1,2,2,3,3];
+ var stepOf=[1,1,1,1,1,2,2,3];
  var groups={1:[],2:[],3:[]};
  flds.forEach(function(f,i){ groups[stepOf[i]||3].push(f); });
  if(more) groups[3].push(more);
@@ -165,11 +165,20 @@ body:has(.setup.show) .up-bar{display:block}\
  return true;
  }
 
+ function fillSender(){
+ try{
+  var el=$('fFrom'); if(!el || el.value.trim()) return;
+  var raw=null; try{ raw=localStorage.getItem('giftsite_v1'); }catch(e){}
+  if(!raw) return;
+  var d=null; try{ d=JSON.parse(raw); }catch(e){}
+  if(d&&d.sigName){ el.value=d.sigName; lastSig=''; render(); }
+ }catch(e){}
+ }
  var wasShown=false, restored=false;
  function editing(){ return cancel && cancel.style.display==='block'; }
  setInterval(function(){
  var shown=setup.classList.contains('show');
- if(shown&&!wasShown){ showStep(1); if(!restored&&!editing()){ restored=true; try{ restoreDraft(); }catch(e){} } }
+ if(shown&&!wasShown){ showStep(1); if(!restored&&!editing()){ restored=true; try{ restoreDraft(); }catch(e){} fillSender(); } }
  if(!shown&&banner){ banner.remove(); banner=null; }
  wasShown=shown;
  if(shown){ render(); if(!editing()) saveDraft(); }
