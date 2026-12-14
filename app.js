@@ -26,7 +26,8 @@ function normalize(d){
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
     startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
-    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||'', th:d.th||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
+    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||'', th:d.th||'',
+    w:d.w||'', pal:d.pal||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
   };
 }
 /* ================= نهاية الحاجات اللي بتتغير ================= */
@@ -608,6 +609,8 @@ $('saveBtn').addEventListener('click',()=>{
     startDate:date+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
     letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value),
     th:(window.SeasonTheme&&window.SeasonTheme.active)||'default',
+    w:(function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})(),
+    pal:(function(){try{return window.Worlds?Worlds.payload().pal:'';}catch(_){return '';}})(),
     fe:(function(){try{var ft=$('fFuture').value.trim(),fd=$('fFutureD').value;return (ft&&fd)?{t:ft,d:fd}:null;}catch(_){return null;}})()
   };
   try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
@@ -1084,6 +1087,7 @@ function loadFail(kind){
         const d=await resolveCandidate(cands[i]);
         if(d&&typeof d==='object'&&(d.pwh||d.herName)){
           CFG=normalize(d); SHARED=true; MODE='shared';
+          try{ if(window.Worlds&&CFG.w) Worlds.set(CFG.w, CFG.pal||''); }catch(_){}
           try{ GIFTKEY=(LASTTOK&&LASTTOK.k)||''; GIFTLINK=String(location.href||'').split('#')[0]; }catch(_){}
           try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(d.th||''); }catch(_){}
           hideLoad();
