@@ -291,3 +291,38 @@
   html body #seoInfo{max-width:640px}
   html body .setup{max-width:620px}
 }
+
+
+/* ====== الرسالة الصوتية + «أحلامنا» (شكل الهدية للمستلم) ====== */
+.xvoice{padding:2px 0 6px}
+.xvoice .xvcard{max-width:520px;margin:0 auto 22px;padding:26px 20px 24px;text-align:center;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  border:1px solid rgba(244,185,164,.3);box-shadow:0 22px 46px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.xvoice .xvico{width:42px;height:38px;margin:0 auto 10px;display:block;fill:#f0a5a0;filter:drop-shadow(0 0 14px rgba(240,160,170,.65))}
+.xvoice h2{font-family:var(--font-serif);font-size:24px;font-weight:700;line-height:1.45;margin:0 0 4px;color:#fbdcc6}
+.xvoice .xvsub{font-size:12.5px;color:rgba(246,201,204,.72);margin:0 0 16px}
+.xvoice .xvaudio audio{width:100%;max-width:420px;display:block;margin:0 auto;height:44px;border-radius:999px}
+.xdreams .xdsub{font-size:12.5px;color:rgba(246,201,204,.72);margin:-8px 0 18px}
+.xdlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:right}
+.xdlist label{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;cursor:pointer;
+  background:rgba(255,255,255,.055);border:1px solid rgba(244,185,164,.22);
+  font-family:var(--font-serif);font-size:17px;line-height:1.65;color:#fbe9dd;transition:background .25s,border-color .25s}
+.xdlist label.on{background:rgba(240,165,143,.14);border-color:rgba(244,185,164,.55)}
+.xdlist input{-webkit-appearance:none;appearance:none;flex:none;width:25px;height:25px;margin:0;border-radius:50%;
+  border:1.5px solid rgba(244,185,164,.65);background:rgba(0,0,0,.28);position:relative;cursor:pointer;transition:background .2s,border-color .2s}
+.xdlist input:checked{background:radial-gradient(circle at 35% 30%,#f7c6ad,#e29a8e 65%,#cf7e86);border-color:transparent}
+.xdlist input:checked::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700;color:#3a1622}
+.xdcount{font-size:12.5px;color:#f6c9cc;margin:16px 0 0}
+.xdnote{font-size:11px;color:rgba(246,201,204,.45);margin:6px 0 0}
+@media(max-width:344px){.xdlist label{font-size:15.5px;padding:12px 13px}.xvoice h2{font-size:21px}}
+.xvrow{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+.xvrow .xvrec{flex:1;margin:0;border:none;border-radius:999px;padding:13px 14px;font:600 14.5px var(--font-ui);
+  color:#3a1622;background:linear-gradient(180deg,#f7c6ad,#e29a8e 60%,#cf7e86);box-shadow:0 10px 22px -12px rgba(240,165,143,.8)}
+.xvrec.on{background:linear-gradient(180deg,#f3a3a9,#d97b86);color:#3a1622;animation:xvpulse 1.4s ease-in-out infinite}
+@keyframes xvpulse{0%,100%{box-shadow:0 0 0 0 rgba(240,130,140,.45)}50%{box-shadow:0 0 0 9px rgba(240,130,140,0)}}
+#xVoiceBox [hidden],#xDrBox [hidden],#xvoice [hidden]{display:none!important}
+.xvtime{font-size:12px;color:rgba(246,201,204,.72);font-variant-numeric:tabular-nums;white-space:nowrap}
+.xverr{color:#f3a3a9;font-size:12.5px;line-height:1.7;margin:8px 0 0}
+.xverr:empty{display:none}
+.xvprev{margin-top:10px}
+.xvprev audio{width:100%;height:40px}
