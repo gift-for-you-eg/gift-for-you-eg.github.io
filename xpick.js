@@ -4,8 +4,11 @@
   try {
     if (!window.Worlds || !window.WORLDS) return;
     var WORLDS = window.WORLDS;
-    var NAMES = { lantern: 'ليل وفوانيس', paper: 'ورق وحبر', floral: 'نهار وورد' };
-    var BG = { lantern: 'linear-gradient(180deg,#1b1440,#3a1b3e)', paper: 'url(w-paper-bg.webp) center/cover', floral: 'url(w-floral-bg.webp) center/cover' };
+    var NAMES = { lantern: 'ليل وفوانيس', paper: 'ورق وحبر', floral: 'نهار وورد',
+                  sea: 'بحر وسماء', garden: 'حديقة ليل', marble: 'رخام وذهب', roses: 'وورد أحمر' };
+    var BG = { lantern: 'linear-gradient(180deg,#1b1440,#3a1b3e)', paper: 'url(w-paper-bg.webp) center/cover', floral: 'url(w-floral-bg.webp) center/cover',
+               sea: 'url(w-sea-bg.webp) center/cover', garden: 'url(w-garden-bg.webp) center/cover',
+               marble: 'url(w-marble-bg.webp) center/cover', roses: 'url(w-roses-bg.webp) center/cover' };
 
     function palList(w) { return WORLDS.palettes[w] || []; }
     function cur() { return window.Worlds.get(); }
