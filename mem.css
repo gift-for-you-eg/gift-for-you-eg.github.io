@@ -236,3 +236,58 @@
   background:rgba(255,255,255,.07);color:#f6c9cc;cursor:pointer}
 .gcard .xeditbtn:active{transform:scale(.99)}
 .xpwnote{color:#ffcf9a!important;font-size:12px;line-height:1.8;margin:8px 4px 0!important}
+
+/* ===== desktop layout: wide screens (added Dec 14, 2026) ===== */
+/* ===== desktop: gift page ===== */
+@media (min-width:1000px){
+  html body .site section{max-width:none}
+  html body .site .hero{padding-inline-end:46%;padding-inline-start:5%;padding-top:40px;padding-bottom:40px;justify-content:center}
+  html body .site .bgimg.bg_hero,
+  html body .site.hero4 .bgimg.bg_hero,
+  html body .site.theme2 .bgimg.bg_hero{
+    left:0;right:auto;width:46%;margin-left:0;top:0;bottom:0;height:auto;background-position:50% 22%;
+    -webkit-mask-image:linear-gradient(90deg,#000 70%,rgba(0,0,0,0));mask-image:linear-gradient(90deg,#000 70%,rgba(0,0,0,0))}
+  html body .site .hero .bgimg.bg_clouds{display:none}
+  html body .site .hero h1{font-size:clamp(64px,6.5vw,104px)}
+  html body .site .hero .halo{left:70%}
+  html body .site .hero .scroll-cue{left:70%}
+  html body .site .gallery.mem>.bgimg{display:none}
+  html body .site .songsec>.bgimg{display:none}
+  html body .site .letter-wrap{padding-top:120px;padding-bottom:90px}
+  html body .site .letter-wrap .paper{max-width:440px;padding:48px 40px 130px}
+  html body .site .lw2 .envbox{max-width:380px}
+  html body .site .gallery.mem{padding-top:96px;padding-bottom:96px}
+  html body .site .gallery.mem .shots{max-width:1000px;padding:0 0 30px}
+  html body .site .gallery.mem .shots .polaroid:nth-child(n){flex:0 0 288px;width:288px}
+  html body .site .songsec{padding-top:96px;padding-bottom:64px}
+  html body .site .outro{padding-top:100px;padding-bottom:120px}
+  html body .site .outro h2{font-size:34px}
+  html body .site #outroText{max-width:640px;margin-inline:auto}
+  html body .site .savegift{max-width:560px}
+  html body .site .owncard,html body .site .midcard{max-width:460px}
+  html body #seoInfo{max-width:760px;padding:40px 32px 64px}
+  html body .setup{max-width:720px}
+  html body .mbox{max-width:520px}
+  html body .fenv{max-width:640px}
+}
+/* ===== desktop: landing ===== */
+@media (min-width:1000px){
+  html body #hhLand .in{
+    max-width:1080px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);
+    column-gap:56px;align-items:start;text-align:right;padding:44px 36px 64px}
+  html body #hhLand .in>*{grid-column:2;margin-left:0;margin-right:0;max-width:none;width:100%}
+  html body #hhLand .stage{grid-column:1;grid-row:1/span 40;max-width:420px;margin:0}
+  html body #hhLand .brand{font-size:24px;margin-bottom:18px}
+  html body #hhLand .lead{font-size:16px;line-height:2;margin:0 0 18px}
+  html body #hhLand .free{margin:10px 0 20px}
+  html body #hhLand .steps{margin-top:26px}
+  html body #hhLand .fine{margin-top:26px}
+}
+@media (min-width:700px) and (max-width:999px){
+  html body #hhLand .in{max-width:620px}
+  html body #hhLand .stage{max-width:380px}
+  html body .site section{max-width:640px}
+  html body .site .letter-wrap .paper{max-width:380px}
+  html body #seoInfo{max-width:640px}
+  html body .setup{max-width:620px}
+}
