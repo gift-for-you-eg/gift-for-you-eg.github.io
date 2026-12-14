@@ -154,3 +154,85 @@
 .lw2.letter-wrap .paper p{font-size:17px;line-height:26px;margin:0 0 26px;letter-spacing:0}
 .lw2.letter-wrap .paper p:first-child{font-size:19px;line-height:26px;font-weight:700}
 .lw2.letter-wrap .paper p:last-of-type{margin-bottom:0}
+
+/* ============================================================
+   أقسام جاهزة + QR + عدّاد + تعديل (xsec.js / xui.js / xedit.js)
+   ============================================================ */
+
+/* --- محرر الأقسام في شاشة الإعداد --- */
+.xmore{margin:4px 0 6px}
+.xmore summary{cursor:pointer;list-style:none;text-align:center;font-size:13.5px;color:#f6c9cc;padding:10px;opacity:.9}
+.xmore summary::-webkit-details-marker{display:none}
+.xmore summary::after{content:" +"}
+.xmore[open] summary::after{content:" \2212"}
+.xwhy{display:grid;gap:8px}
+.xmom{display:grid;gap:9px}
+.xmrow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center}
+.xwhy input,.xmom input{width:100%;box-sizing:border-box;font-family:var(--font-ui);font-size:14px;line-height:1.6;
+  color:#fff3ea;background:rgba(255,255,255,.055);border:1px solid rgba(244,185,164,.28);
+  border-radius:12px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
+.xwhy input:focus,.xmom input:focus{border-color:rgba(244,185,164,.62);background:rgba(255,255,255,.09)}
+.xwhy input::placeholder,.xmom input::placeholder{color:rgba(246,201,204,.4)}
+.xmom input.xd{direction:ltr;text-align:left;font-size:12.5px;color:#f9d7c6;padding:10px 8px;color-scheme:dark}
+.xbtn{display:block;width:100%;margin:9px 0 2px;font-family:var(--font-ui);font-size:12.5px;
+  color:#f6c9cc;background:rgba(255,255,255,.045);border:1px dashed rgba(244,185,164,.45);
+  border-radius:12px;padding:10px 12px;cursor:pointer}
+.xbtn:active{transform:scale(.99)}
+@media (max-width:360px){
+  .xmrow{grid-template-columns:1fr}
+}
+
+/* --- الأقسام جوه الهدية --- */
+.xsecs{position:relative;padding:4px 0 8px}
+.xsecs .xsec{max-width:560px;margin:0 auto 34px;padding:0 22px;text-align:center}
+.xsecs h2{font-family:var(--font-serif);font-size:26px;font-weight:700;line-height:1.4;margin:0 0 10px;
+  background:linear-gradient(180deg,#fffaf3,#ffd9c4 60%,#f4a99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xsecs .xrule{display:block;width:56px;height:1px;margin:0 auto 20px;
+  background:linear-gradient(90deg,transparent,rgba(224,176,136,.85),transparent)}
+.xwhy-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.xwhy-list li{position:relative;font-family:var(--font-serif);font-size:17px;line-height:1.95;color:#fbe9dd;
+  text-align:right;padding:12px 34px 12px 16px;border-radius:14px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(244,185,164,.16)}
+.xwhy-list li::before{content:"♥";position:absolute;top:13px;right:13px;font-size:12px;color:#f0a5a0;line-height:1}
+.xtl{list-style:none;margin:0;padding:0;display:grid;gap:16px;text-align:right}
+.xtl li{position:relative;padding-right:26px}
+.xtl li::before{content:"";position:absolute;top:6px;right:4px;width:9px;height:9px;border-radius:50%;
+  background:#e8a0a8;box-shadow:0 0 0 3px rgba(232,160,168,.16)}
+.xtl li::after{content:"";position:absolute;top:19px;right:8px;bottom:-16px;width:1px;
+  background:linear-gradient(180deg,rgba(224,176,136,.55),rgba(224,176,136,0))}
+.xtl li:last-child::after{display:none}
+.xtl .xdate{display:block;font-family:var(--font-ui);font-size:11.5px;letter-spacing:.04em;
+  color:rgba(246,201,204,.72);margin-bottom:3px}
+.xtl .xtx{display:block;font-family:var(--font-serif);font-size:17px;line-height:1.9;color:#fbe9dd}
+@media (max-width:360px){
+  .xsecs .xsec{padding:0 16px}
+  .xsecs h2{font-size:23px}
+  .xwhy-list li,.xtl .xtx{font-size:16px;line-height:1.9}
+}
+
+/* --- معاينة الأقسام جوه خانة المعاينة الحية --- */
+.up-lv .x-lvpv{margin-top:10px;padding-top:8px;border-top:1px solid rgba(244,185,164,.18);text-align:right}
+.up-lv .x-lvpv .t2{font-size:11.5px;color:#f0b9a9;margin:6px 0 3px}
+.up-lv .x-lvpv ul{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.7;color:#fbe9dd}
+.up-lv .x-lvpv li{margin-bottom:3px}
+.up-lv .x-lvpv li i{font-style:normal;font-size:11px;color:rgba(246,201,204,.6)}
+
+/* --- كود QR في شاشة الحفظ --- */
+.xqr{margin:16px auto 4px;text-align:center}
+.xqr[hidden]{display:none}
+.xqr .xqbox{display:inline-block;padding:10px;border-radius:16px;background:#fff;line-height:0;
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.85)}
+.xqr canvas{display:block;border-radius:6px}
+.xqr p{font-size:11.5px;line-height:1.8;color:var(--muted);margin:9px 0 0}
+
+/* --- عدد الهدايا في صفحة البداية --- */
+#hhLand .xcount{font-size:12px;line-height:1.8;color:rgba(246,201,204,.66);margin:-12px 0 18px;letter-spacing:.02em}
+#hhLand .xcount b{color:#ffe3cf;font-weight:700}
+#hhLand .xcount[hidden]{display:none}
+
+/* --- زرار تعديل في «هداياي» + ملاحظة الباسورد --- */
+.gcard .xeditbtn{display:block;width:100%;margin-top:9px;font-family:var(--font-ui);font-size:12.5px;
+  padding:9px 10px;border-radius:10px;border:1px solid rgba(244,185,164,.4);
+  background:rgba(255,255,255,.07);color:#f6c9cc;cursor:pointer}
+.gcard .xeditbtn:active{transform:scale(.99)}
+.xpwnote{color:#ffcf9a!important;font-size:12px;line-height:1.8;margin:8px 4px 0!important}
