@@ -15,3 +15,11 @@ h.addEventListener('click',function(){taps++;if(taps===1){first=t.textContent;re
     if(e.target===paper&&e.propertyName==='max-height'&&wrap.classList.contains('open'))paper.style.maxHeight='none';
   });
 }catch(e){}})();
+
+/* تحميل إضافات الموقع: أقسام جاهزة، QR، عدّاد، وتعديل الهدية.
+   ملفات صغيرة كل واحد لوحده، ولو واحد منهم وقع الباقي بيفضل شغال. */
+(function(){try{
+  ['xsec.js?v=1','xqr.js?v=1','xedit.js?v=1','xui.js?v=1'].forEach(function(src){
+    var t=document.createElement('script'); t.src=src; t.async=false; document.body.appendChild(t);
+  });
+}catch(e){}})();
