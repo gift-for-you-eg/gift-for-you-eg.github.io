@@ -243,7 +243,7 @@ html[data-world="paper"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="paper"] body:has(.site.show)::before{display:none}
 html[data-world="paper"] .bgimg.bg_hero{
-  background-image:url(w-paper-bg.webp)!important;
+  background-image:var(--w-bg, url(w-paper-bg.webp))!important;
   background-position:50% 62%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 58%,transparent 96%)!important;
   mask-image:linear-gradient(#000 58%,transparent 96%)!important}
@@ -342,7 +342,7 @@ html[data-world="floral"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="floral"] body:has(.site.show)::before{display:none}
 html[data-world="floral"] .bgimg.bg_hero{
-  background-image:url(w-floral-bg.webp)!important;
+  background-image:var(--w-bg, url(w-floral-bg.webp))!important;
   background-position:50% 42%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 52%,rgba(0,0,0,.35) 74%,transparent 96%)!important;
   mask-image:linear-gradient(#000 52%,rgba(0,0,0,.35) 74%,transparent 96%)!important}
@@ -466,7 +466,7 @@ html[data-world="sea"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="sea"] body:has(.site.show)::before{display:none}
 html[data-world="sea"] .bgimg.bg_hero{
-  background-image:url(w-sea-bg.webp)!important;
+  background-image:var(--w-bg, url(w-sea-bg.webp))!important;
   background-position:50% 58%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 58%,transparent 96%)!important;
   mask-image:linear-gradient(#000 58%,transparent 96%)!important}
@@ -657,7 +657,7 @@ html[data-world="garden"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="garden"] body:has(.site.show)::before{display:none}
 html[data-world="garden"] .bgimg.bg_hero{
-  background-image:url(w-garden-bg.webp)!important;
+  background-image:var(--w-bg, url(w-garden-bg.webp))!important;
   background-position:50% 50%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 58%,transparent 96%)!important;
   mask-image:linear-gradient(#000 58%,transparent 96%)!important}
@@ -847,7 +847,7 @@ html[data-world="marble"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="marble"] body:has(.site.show)::before{display:none}
 html[data-world="marble"] .bgimg.bg_hero{
-  background-image:url(w-marble-bg.webp)!important;
+  background-image:var(--w-bg, url(w-marble-bg.webp))!important;
   background-position:50% 45%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 52%,rgba(0,0,0,.35) 74%,transparent 96%)!important;
   mask-image:linear-gradient(#000 52%,rgba(0,0,0,.35) 74%,transparent 96%)!important}
@@ -1051,7 +1051,7 @@ html[data-world="roses"] body:has(.site.show){
   background-attachment:fixed}
 html[data-world="roses"] body:has(.site.show)::before{display:none}
 html[data-world="roses"] .bgimg.bg_hero{
-  background-image:url(w-roses-bg.webp)!important;
+  background-image:var(--w-bg, url(w-roses-bg.webp))!important;
   background-position:50% 52%!important;background-size:cover!important;opacity:1!important;
   -webkit-mask-image:linear-gradient(#000 58%,transparent 96%)!important;
   mask-image:linear-gradient(#000 58%,transparent 96%)!important}
@@ -1264,4 +1264,4 @@ html[data-picking] #palBar{display:flex}
 @media(min-width:700px){
   #palBar{justify-content:center;padding-top:10px}
   #palBar button{width:34px;height:34px}
-}
+                                                     }
