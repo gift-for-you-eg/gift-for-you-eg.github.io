@@ -57,9 +57,49 @@
         { id: 'forest',  name: 'غابة',         sw: ['#14201a', '#7d9a76'] },
         { id: 'noir',    name: 'نوار',         sw: ['#1a1a1c', '#a8a0a0'] },
         { id: 'plumrose',name: 'خمري',         sw: ['#2a1224', '#7a2a4a'] }
+      ],
+      stars: [
+        { id: 'default', name: 'نيلي',        sw: ['#0c1230', '#cdd8ff'] },
+        { id: 'milky',   name: 'مجرّة',       sw: ['#161130', '#b48cf0'] },
+        { id: 'aurora',  name: 'شفق',         sw: ['#071e22', '#6fe0c0'] },
+        { id: 'moon',    name: 'قمر',         sw: ['#101426', '#e8e2c8'] },
+        { id: 'amber',   name: 'عنبري',       sw: ['#1a1420', '#f0b070'] },
+        { id: 'ice',     name: 'جليدي',       sw: ['#081824', '#8fd0f0'] }
+      ],
+      rain: [
+        { id: 'default', name: 'دفا',         sw: ['#1a1210', '#f0a95c'] },
+        { id: 'cool',    name: 'ليل بارد',    sw: ['#101820', '#8fb0d0'] },
+        { id: 'wine',    name: 'نبيتي',       sw: ['#1e0e12', '#d06070'] },
+        { id: 'olive',   name: 'زيتوني',      sw: ['#14180f', '#a8b478'] },
+        { id: 'plum',    name: 'بنفسجي',      sw: ['#17101e', '#b9a6e0'] },
+        { id: 'silver',  name: 'فضي',         sw: ['#16181a', '#c0c4c8'] }
+      ],
+      piano: [
+        { id: 'default', name: 'خشب وعنبر',   sw: ['#1b120c', '#d9a86a'] },
+        { id: 'ebony',   name: 'أبنوس',       sw: ['#0e0e10', '#e8e0d0'] },
+        { id: 'copper',  name: 'نحاسي',       sw: ['#1c130f', '#c98a4a'] },
+        { id: 'burgundy',name: 'بورجندي',     sw: ['#1a0c10', '#a8455a'] },
+        { id: 'green',   name: 'أخضر قديم',   sw: ['#101a16', '#7d9a86'] },
+        { id: 'midnight',name: 'منتصف الليل', sw: ['#0d1420', '#8fa8c8'] }
+      ],
+      roof: [
+        { id: 'default', name: 'فوانيس',      sw: ['#171009', '#e8b45c'] },
+        { id: 'bluecity',name: 'مدينة زرقاء', sw: ['#0d1522', '#8fb0e0'] },
+        { id: 'nile',    name: 'نيل',         sw: ['#0a1a1e', '#6fc0c8'] },
+        { id: 'candle',  name: 'شمعة',        sw: ['#1a0e0a', '#e08a5a'] },
+        { id: 'sand',    name: 'رملي',        sw: ['#1d1810', '#d0b078'] },
+        { id: 'rose',    name: 'غروب وردي',   sw: ['#1c1018', '#e090a8'] }
+      ],
+      coffee: [
+        { id: 'default', name: 'صباح',        sw: ['#fff7e8', '#c8873c'] },
+        { id: 'milk',    name: 'لبن',         sw: ['#ffffff', '#b59a74'] },
+        { id: 'cinnamon',name: 'قرفة',        sw: ['#f8e6d0', '#b06a2e'] },
+        { id: 'mint',    name: 'نعناع',       sw: ['#f2f8ef', '#4f8f6a'] },
+        { id: 'wine',    name: 'خمري',        sw: ['#fbeeea', '#a8495a'] },
+        { id: 'espresso',name: 'إسبريسو',     sw: ['#241a12', '#e0a95e'] }
       ]
     };
-    var WORLDS = ['lantern', 'paper', 'floral', 'sea', 'garden', 'marble', 'roses'];
+    var WORLDS = ['lantern', 'paper', 'floral', 'sea', 'garden', 'marble', 'roses', 'stars', 'rain', 'piano', 'roof', 'coffee'];
     function qp(k) { var m = String(location.search || '').match(new RegExp('[?&]' + k + '=([a-z0-9_-]+)')); return m ? m[1] : ''; }
     function has(k) { return new RegExp('[?&]' + k + '(=|&|$)').test(location.search); }
 
