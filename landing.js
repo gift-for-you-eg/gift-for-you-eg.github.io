@@ -217,11 +217,13 @@ body:has(#hhLand.on) .up-bar{display:none!important}
   if(h1){ var bt=document.createElement('p'); bt.className='brandtag'; bt.textContent='هدية رومانسية بباسورد'; h1.parentNode.insertBefore(bt,h1); }
 
   var done=false;
+  /* اللي جاي من زرار «اعمل هدية» (‎?new=1) يدخل على الفورم على طول، من غير ما يشوف صفحة البداية تاني */
+  var skipLanding=/[?&]new=1(&|$)/.test(location.search);
   function check(){
     if(done||!setup) return;
     var showing=setup.classList.contains('show');
     var editing=edit&&edit.style.display==='block';
-    if(showing&&!editing){ land.classList.add('on'); document.body.style.overflow='hidden'; }
+    if(showing&&!editing&&!skipLanding){ land.classList.add('on'); document.body.style.overflow='hidden'; }
   }
   document.getElementById('hhGo').addEventListener('click',function(){
     done=true;
