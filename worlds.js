@@ -25,9 +25,41 @@
         { id: 'sun',     name: 'شمسي',       sw: ['#fdfaf0', '#c9a24a'] },
         { id: 'sage',    name: 'أوكالبتوس',  sw: ['#f7faf5', '#7d9a76'] },
         { id: 'clay',    name: 'رمادي دافئ', sw: ['#f8f7f5', '#9a938c'] }
+      ],
+      sea: [
+        { id: 'default', name: 'فجر',          sw: ['#1d2f40', '#f2a06a'] },
+        { id: 'pink',    name: 'فجر وردي',     sw: ['#2a2230', '#f08fa0'] },
+        { id: 'deep',    name: 'أزرق عميق',    sw: ['#0e1a2a', '#7fb2e0'] },
+        { id: 'teal',    name: 'فيروزي',       sw: ['#0f2a2a', '#6fd0c0'] },
+        { id: 'sand',    name: 'رملي',         sw: ['#2a2318', '#d9b98a'] },
+        { id: 'lav',     name: 'لافندر',       sw: ['#241f33', '#b9a6e0'] }
+      ],
+      garden: [
+        { id: 'default', name: 'أخضر ليلي',    sw: ['#16301f', '#e8c46a'] },
+        { id: 'lantern', name: 'عنبر الفوانيس', sw: ['#1a2a18', '#ffb066'] },
+        { id: 'moon',    name: 'قمر أزرق',     sw: ['#12202a', '#9fc0e8'] },
+        { id: 'plum',    name: 'بنفسجي',       sw: ['#241a2e', '#b9a6e0'] },
+        { id: 'olive',   name: 'زيتوني',       sw: ['#242a18', '#a8b478'] },
+        { id: 'char',    name: 'فحمي',         sw: ['#1e2022', '#b8b2a8'] }
+      ],
+      marble: [
+        { id: 'default', name: 'ذهب',          sw: ['#fdfcf8', '#c9a24a'] },
+        { id: 'ivory',   name: 'عاجي',         sw: ['#fdfbf6', '#d9c9a8'] },
+        { id: 'charcoal',name: 'فحم وذهب',     sw: ['#f4f3f0', '#b08d3f'] },
+        { id: 'rose',    name: 'وردي وذهب',    sw: ['#fdf9f7', '#d9a0a0'] },
+        { id: 'green',   name: 'أخضر وذهب',    sw: ['#fafbf7', '#8a9a6a'] },
+        { id: 'champ',   name: 'شمبانيا',      sw: ['#fdfbf4', '#cbb083'] }
+      ],
+      roses: [
+        { id: 'default', name: 'قرمزي',        sw: ['#2a0f12', '#c8324f'] },
+        { id: 'wine',    name: 'نبيتي',        sw: ['#2a0a14', '#8a1f3a'] },
+        { id: 'goldrose',name: 'ذهبي وردي',    sw: ['#2a1c10', '#d9a86a'] },
+        { id: 'forest',  name: 'غابة',         sw: ['#14201a', '#7d9a76'] },
+        { id: 'noir',    name: 'نوار',         sw: ['#1a1a1c', '#a8a0a0'] },
+        { id: 'plumrose',name: 'خمري',         sw: ['#2a1224', '#7a2a4a'] }
       ]
     };
-    var WORLDS = ['lantern', 'paper', 'floral'];
+    var WORLDS = ['lantern', 'paper', 'floral', 'sea', 'garden', 'marble', 'roses'];
     function qp(k) { var m = String(location.search || '').match(new RegExp('[?&]' + k + '=([a-z0-9_-]+)')); return m ? m[1] : ''; }
     function has(k) { return new RegExp('[?&]' + k + '(=|&|$)').test(location.search); }
 
@@ -97,6 +129,6 @@
       if (document.body) showBar(true);
       else document.addEventListener('DOMContentLoaded', function () { showBar(true); });
     }
-    ['w-paper-bg.webp', 'w-floral-bg.webp'].forEach(function (f) { var i = new Image(); i.src = f; });
+    ['w-paper-bg.webp', 'w-floral-bg.webp', 'w-sea-bg.webp', 'w-garden-bg.webp', 'w-marble-bg.webp', 'w-roses-bg.webp'].forEach(function (f) { var i = new Image(); i.src = f; });
   } catch (e) {}
 })();
