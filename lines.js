@@ -6,3 +6,12 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function next(){if(!q.length){q=shuffle(L.filter(function(x){return x!==first&&x!==t.textContent}))}return q.pop()}
 h.addEventListener('click',function(){taps++;if(taps===1){first=t.textContent;return}t.textContent=next()});
 }catch(e){}})();
+
+/* Lift the letter's max-height cap when its opening transition finishes. */
+(function(){try{
+  var wrap=document.querySelector('.letter-wrap'),paper=wrap&&wrap.querySelector('.paper');
+  if(!wrap||!paper)return;
+  paper.addEventListener('transitionend',function(e){
+    if(e.target===paper&&e.propertyName==='max-height'&&wrap.classList.contains('open'))paper.style.maxHeight='none';
+  });
+}catch(e){}})();
