@@ -4,7 +4,7 @@
    The three files that carry the artwork (hero0.js, hero.js, memimg.js) are
    cache-first: a returning visitor never re-downloads them. Bump CACHE when
    any of those files change so the new copy reaches everyone. */
-const CACHE = 'bh-shell-v13';
+const CACHE = 'bh-shell-v14';
 const ART = ['hero0.js', 'hero.js', 'memimg.js'];
 const SHELL = [
   './',
@@ -87,7 +87,7 @@ self.addEventListener('fetch', (event) => {
 
   // Refresh the letter styles and transition handler through versioned asset URLs.
   if (file === 'mem.css' && url.searchParams.get('v') === '2') {
-    url.searchParams.set('v', '4');
+    url.searchParams.set('v', '5');
     event.respondWith(fetch(new Request(url.href, req)));
     return;
   }
