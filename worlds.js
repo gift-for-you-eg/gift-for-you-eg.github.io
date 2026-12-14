@@ -73,6 +73,36 @@
     var valid = PAL[cur.world].map(function (x) { return x.id; });
     cur.pal = valid.indexOf(p) >= 0 ? p : '';
 
+    /* خلفيات العوالم: ملف صغير لكل عالم (data URI). بيتحمّل مرة واحدة بس، وواحد في المرة.
+       loadBg = للعالم اللي بيتطبق، prefetch = تحميل من غير ما يلمس الخلفية المعروضة. */
+    var bgQ = Promise.resolve(), bgDone = {};
+    function ensureBg(world) {
+      if (!world || world === 'lantern') return Promise.resolve();
+      if (window.WBG && window.WBG[world]) return Promise.resolve();
+      if (bgDone[world]) return Promise.resolve();
+      bgQ = bgQ.then(function () {
+        if (window.WBG && window.WBG[world]) return;
+        return new Promise(function (res) {
+          var s = document.createElement('script');
+          s.src = 'wbg-' + world + '.js?v=1';
+          s.async = true;
+          s.onload = s.onerror = function () { bgDone[world] = 1; res(); };
+          document.head.appendChild(s);
+        });
+      });
+      return bgQ;
+    }
+    function loadBg(world) {
+      window.__wbgWant = world || '';
+      if (!world || world === 'lantern') { document.documentElement.style.removeProperty('--w-bg'); return; }
+      if (window.WBG && window.WBG[world]) { document.documentElement.style.setProperty('--w-bg', window.WBG[world]); return; }
+      ensureBg(world).then(function () {
+        if (window.__wbgWant === world && window.WBG && window.WBG[world]) {
+          document.documentElement.style.setProperty('--w-bg', window.WBG[world]);
+        }
+      });
+    }
+
     function apply(world, pal) {
       picked = true;
       if (WORLDS.indexOf(world) < 0) world = 'lantern';
@@ -82,6 +112,7 @@
       var de = document.documentElement;
       de.setAttribute('data-world', world);
       if (pal) de.setAttribute('data-pal', pal); else de.removeAttribute('data-pal');
+      loadBg(world);
       try {
         localStorage.setItem('bh_world', world);
         localStorage.setItem('bh_pal', pal);
@@ -120,7 +151,9 @@
       get: function () { return { world: cur.world, pal: cur.pal }; },
       /* اللي بيتحفظ في الهدية: فاضي لو محدش اختار، عشان الهدية تفضل بشكل الموقع الحالي */
       payload: function () { return picked ? { world: cur.world, pal: cur.pal } : { world: '', pal: '' }; },
-      showBar: showBar
+      showBar: showBar,
+      bg: loadBg,
+      prefetch: ensureBg
     };
 
     if (picked) apply(cur.world, cur.pal);
@@ -129,6 +162,6 @@
       if (document.body) showBar(true);
       else document.addEventListener('DOMContentLoaded', function () { showBar(true); });
     }
-    ['w-paper-bg.webp', 'w-floral-bg.webp', 'w-sea-bg.webp', 'w-garden-bg.webp', 'w-marble-bg.webp', 'w-roses-bg.webp'].forEach(function (f) { var i = new Image(); i.src = f; });
+    /* الخلفيات بقت ملفات wbg-*.js بتتحمّل عند الحاجة (loadBg) */
   } catch (e) {}
 })();
