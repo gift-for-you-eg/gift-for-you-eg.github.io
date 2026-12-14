@@ -146,3 +146,11 @@
 /* polish: keep the scroll cue centered under the date line */
 .hero>.scroll-cue{position:relative!important;left:0!important;margin:16px auto 0;width:max-content;animation:cue2 2.4s ease-in-out infinite;color:rgba(249,215,198,.85)}
 @keyframes cue2{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
+
+
+/* Letter card: wider reading measure and tighter, ruled-paper rhythm. */
+.lw2.letter-wrap .envbox{max-width:340px}
+.lw2.letter-wrap .paper{max-width:min(100%,340px);background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(150,110,70,.12) 25px 26px),linear-gradient(180deg,#f8ecd6,#f1dfbf 70%,#e9d3ad);background-position:0 2px}
+.lw2.letter-wrap .paper p{font-size:17px;line-height:26px;margin:0 0 26px;letter-spacing:0}
+.lw2.letter-wrap .paper p:first-child{font-size:19px;line-height:26px;font-weight:700}
+.lw2.letter-wrap .paper p:last-of-type{margin-bottom:0}
