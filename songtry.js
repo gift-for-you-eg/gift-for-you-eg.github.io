@@ -20,8 +20,10 @@
     '.stpicked.on{display:block}';
   try{ var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); }catch(e){}
 
+  function ar(v){ return String(v).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function fmt(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60), r=s%60;
     return m+':'+(r<10?'0':'')+r; }
+  function fmtAr(s){ return ar(fmt(s)); }
 
   function loadApi(){
     if(window.YT&&window.YT.Player) return Promise.resolve();
@@ -59,7 +61,7 @@
     var el=document.getElementById('fStart');
     if(el){ el.value=sec?fmt(sec):''; el.dispatchEvent(new Event('input',{bubbles:true})); }
     var p=document.getElementById('stPicked');
-    if(p){ p.textContent=sec?('هتبدأ من '+fmt(sec)):''; p.classList.toggle('on',!!sec); }
+    if(p){ p.textContent=sec?('هتبدأ من '+fmtAr(sec)):''; p.classList.toggle('on',!!sec); }
   }
 
   function bind(){
