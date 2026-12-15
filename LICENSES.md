@@ -25,7 +25,7 @@ used in the picker.
 | ليلة نجوم | sc-love-1.webp | Valentine | Ivan Georgiev | https://www.pexels.com/photo/stunning-starry-night-sky-with-countless-stars-33971618/ | Pexels Free |
 | ورد أحمر | sc-love-2.webp | Valentine | Julia Çarı | https://www.pexels.com/photo/captivating-bouquet-of-red-roses-on-piano-keys-37038187/ | Pexels Free |
 | عشاء وشمعة | sc-love-3.webp | Valentine | Nadin Sh | https://www.pexels.com/photo/elegant-romantic-dinner-setup-with-candlelight-34429971/ | Pexels Free |
-| فوانيس السما | sc-mom-1.webp | Mother's Day | Brandon James | https://www.pexels.com/photo/10935233/ | Pexels Free |
+| فوانيس السما | sc-mom-1.webp | Mother's Day | mahe haroutinian | https://www.pexels.com/photo/3748176/ | Pexels Free |
 | وردة حمرا | sc-mom-2.webp | Mother's Day | Jeffry Surianto | https://www.pexels.com/photo/11193865/ | Pexels Free |
 | غروب في الحقل | sc-mom-3.webp | Mother's Day | Daniel & Hannah Snipes | https://www.pexels.com/photo/warm-mother-and-daughter-sunset-portrait-outdoors-30221672/ | Pexels Free |
 
