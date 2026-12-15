@@ -27,7 +27,7 @@ used in the picker.
 | عشاء وشمعة | sc-love-3.webp | Valentine | Nadin Sh | https://www.pexels.com/photo/elegant-romantic-dinner-setup-with-candlelight-34429971/ | Pexels Free |
 | فوانيس السما | sc-mom-1.webp | Mother's Day | mahe haroutinian | https://www.pexels.com/photo/3748176/ | Pexels Free |
 | وردة حمرا | sc-mom-2.webp | Mother's Day | Jeffry Surianto | https://www.pexels.com/photo/11193865/ | Pexels Free |
-| غروب في الحقل | sc-mom-3.webp | Mother's Day | Daniel & Hannah Snipes | https://www.pexels.com/photo/warm-mother-and-daughter-sunset-portrait-outdoors-30221672/ | Pexels Free |
+| غروب في الحقل | sc-mom-3.webp | Mother's Day | Alexander Mass | https://www.pexels.com/photo/moody-wildflower-meadow-at-dusk-32589848/ | Pexels Free |
 
 The 4-second loop for the first Valentine scene (`sc-love-1.webm`,
 `sc-love-1.mp4`) is made from that same photo with a slow zoom in and out, so it
