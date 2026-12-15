@@ -246,6 +246,8 @@
     decorateMyGifts();
   }
 
+  window.FolToken=tokenOf; window.FolDerive=derive;
+
   function boot(){
     watchMyGifts();
     var tok=tokenOf(location.href);
