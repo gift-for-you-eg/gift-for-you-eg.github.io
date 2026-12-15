@@ -7,7 +7,7 @@
   try {
     var SC = {
       valentine: [
-        { id: 'love-1', name: 'لمسة إيد', kind: 'motes', img: 'sc-love-1.webp',
+        { id: 'love-1', name: 'ليلة نجوم', kind: 'twinkle', img: 'sc-love-1.webp',
           video: { webm: 'sc-love-1.webm', mp4: 'sc-love-1.mp4' } },
         { id: 'love-2', name: 'ورد أحمر', kind: 'petals', img: 'sc-love-2.webp' },
         { id: 'love-3', name: 'عشاء وشمعة', kind: 'haze', img: 'sc-love-3.webp' }
@@ -176,6 +176,8 @@
         '-webkit-mask-image:linear-gradient(#000 82%,transparent)!important;mask-image:linear-gradient(#000 82%,transparent)!important}';
       var hero = document.querySelector('#site .hero');
       if (!hero) return;
+      var old = hero.querySelector('.sc-vid');
+      if (old && !sc.video) { try { old.pause(); } catch (e) {} if (old.parentNode) old.parentNode.removeChild(old); }
       if (sc.video) addVideo(hero, sc);
       if (!hero.querySelector('.sc-anim')) {
         var d = document.createElement('div');
