@@ -592,7 +592,7 @@ document.getElementById('bigHeart').addEventListener('click',()=>{
 const $=id=>document.getElementById(id);
 function ytId(u){ u=(u||'').trim(); const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)||u.match(/^([A-Za-z0-9_-]{11})$/); return m?m[1]:''; }
 const setupEl=$('setup');
-let items=[]; const MAXP=6;
+let items=[]; const MAXP=10;
 const DEF_CAPS=['أول مرة','أحلى يوم','ضحكتك','أول خروجة','حاجة بحبها','وكل اللي جاي'];
 
 const IC={
@@ -618,7 +618,7 @@ function buildSlots(){
     box.appendChild(w);
   });
   const add=document.createElement('label'); add.className='addph'+(items.length>=MAXP?' full':'');
-  add.innerHTML=IC.cam+'<span>'+(items.length>=MAXP?'وصلت للحد (6 صور)':(items.length?'إضافة صورة':'إضافة أول صورة'))+'</span><input type="file" accept="image/*" multiple>';
+  add.innerHTML=IC.cam+'<span>'+(items.length>=MAXP?'وصلت للحد (10 صور)':(items.length?'إضافة صورة':'إضافة أول صورة'))+'</span><input type="file" accept="image/*" multiple>';
   const f=add.querySelector('input');
   f.addEventListener('change',async()=>{
     const fs=[...f.files].slice(0,MAXP-items.length);
@@ -632,7 +632,7 @@ function shrink(file){
   return new Promise((res,rej)=>{
     const url=URL.createObjectURL(file), img=new Image();
     img.onload=()=>{
-      const M=720, r=Math.min(1,M/Math.max(img.width,img.height));
+      const M=820, r=Math.min(1,M/Math.max(img.width,img.height));
       const w=Math.round(img.width*r), h=Math.round(img.height*r);
       const c=document.createElement('canvas'); c.width=w; c.height=h;
       c.getContext('2d').drawImage(img,0,0,w,h);
@@ -894,7 +894,7 @@ const OPEN_MAP=(function(){ const m={}; for(let i=0;i<OPEN_ALPHA.length;i++) m[O
 function openIdFor(id){ id=String(id||''); let s=''; for(let i=0;i<id.length;i++){ const ch=OPEN_MAP[id[i]]; s+=ch||OPEN_ALPHA[(i*7+11)%OPEN_ALPHA.length]; } return s; }
 function fsId(){ const a=new Uint8Array(24); crypto.getRandomValues(a); const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<a.length;i++) s+=c[a[i]%c.length]; return s; }
 const STORES=[
-  { tag:'f', max:190000,
+  { tag:'f', max:620000,
     put:async t=>{
       const id=fsId();
       const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t}}})});
@@ -906,7 +906,7 @@ const STORES=[
       try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
     } }
 ];
-let SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين) — xvoice.js بيرفعها لـ165000 لما الهدية يبقى فيها صوت
+let SHORT_MAX=620000;   // سقف حجم الهدية المشفرة (حروف) — مستند Firestore بيقبل لحد ~1,048,487 بايت، فـ620 ألف مساحة آمنة لـ10 صور + صوت
 
 function u8b64(b){ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64u8(t){ t=String(t||'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const bin=atob(t); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
@@ -940,7 +940,7 @@ async function fetchText(url,opts,ms){
   const o=Object.assign({},opts||{});
   let ctl=null, timer=null;
   if(window.AbortController){ ctl=new AbortController(); o.signal=ctl.signal; }
-  timer=setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, ms||14000);
+  timer=setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, ms||30000);
   try{
     const r=await fetch(url,o);
     if(!r.ok) throw new Error('h'+r.status);
@@ -1069,10 +1069,10 @@ function tiny(src,M,q){
 async function payloadFor(withPh,M,q){
   const d=Object.assign({},CFG); delete d.song;
   d.yt=CFG.yt||'';
-  d.photos=await Promise.all((CFG.photos||[]).map(async p=>({src: withPh? await tiny(p.src,M,q):'', caption:p.caption||'', date:p.date||''})));
+  d.photos=await Promise.all((CFG.photos||[]).map(async (p,i)=>({src: withPh? await tiny(p.src, i===0?Math.round(M*1.3):M, q):'', caption:p.caption||'', date:p.date||''})));
   return d;
 }
-const PHOTO_STEPS=[[260,.55],[220,.5],[190,.45],[170,.4],[140,.35],[120,.3]];
+const PHOTO_STEPS=[[640,.6],[600,.58],[560,.56],[520,.54],[480,.52],[440,.5],[400,.46],[360,.44],[320,.4],[280,.38],[240,.5],[200,.42],[170,.35]];
 
 async function shortLink(withPh){
   let sealed=null, lastErr=null;
