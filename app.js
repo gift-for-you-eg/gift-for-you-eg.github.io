@@ -466,7 +466,7 @@ function spCard(){
   if(b) b.addEventListener('click',function(){
     const card=document.getElementById('spCard'); if(!card) return;
     const f=document.createElement('iframe');
-    f.src=src; f.width='100%'; f.height=/(^|\.)music\.apple\.com/.test(src)?'175':'152';
+    f.src=src; f.width='100%'; f.height=/(^|\.)music\.apple\.com/.test(src)?'175':'352';
     f.style.cssText='border:0;border-radius:14px;display:block';
     f.loading='lazy'; f.title='الأغنية';
     f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
