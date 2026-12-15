@@ -214,6 +214,9 @@
     var ed = XG.XED;
     if (!ed) return;
     try { closeMyGifts(); } catch (e) { }
+    /* صفحة البداية (#hhLand) لو مفتوحة بتحجب فورم التعديل، فبنقفلها */
+    try { var landEl = el('hhLand'); if (landEl) landEl.classList.remove('on'); } catch (e) { }
+    try { document.body.style.overflow = ''; } catch (e) { }
     var sm = el('shareModal'); if (sm) sm.classList.remove('show');
 
     var site = el('site');
