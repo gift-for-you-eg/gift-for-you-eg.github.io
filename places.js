@@ -24,6 +24,7 @@
     '.plchip span{flex:1;text-align:right;line-height:1.7}'+
     '.plchip button{border:0;background:transparent;color:#ffb3bd;font:700 12px system-ui;cursor:pointer}'+
     '.plnote{margin:8px 0 0;font-size:11.5px;color:rgba(255,243,240,.6);line-height:1.8}'+
+    '.plcpriv{margin:5px 0 0;font-size:11.5px;color:rgba(255,243,240,.66);line-height:1.85}'+
     '.mapsec{margin:6px 16px 24px;padding:0}'+
     '.mapsec .mp-t{text-align:center;font:800 17px/1.5 system-ui,Segoe UI,Tahoma,sans-serif;color:#fff3f0;margin:0 0 4px}'+
     '.mapsec .mp-s{text-align:center;font-size:12px;color:rgba(255,243,240,.62);margin:0 0 12px}'+
@@ -53,6 +54,7 @@
       '<div class="plres" id="plcRes"></div>'+
       '<div class="plchips" id="plcChips"></div>'+
       '<p class="plnote" id="plcNote">بنبحث من خريطة OpenStreetMap. لو مضفتش مكان، مفيش خريطة بتظهر في الهدية.</p>'+
+      '<p class="plcpriv">يفضّل اسم مكان عام (مدينة أو كافيه)، مش عنوان بيتك. البحث بيتبعت لخريطة OpenStreetMap.</p>'+
       '</div>';
     return f;
   }
