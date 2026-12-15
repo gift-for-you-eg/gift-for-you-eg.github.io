@@ -63,7 +63,17 @@
     }).join('');
   }
 
+  var lastSearch=0, cooling=false;
+
   async function search(){
+    var now=Date.now();
+    if(cooling) return;
+    if(now-lastSearch<1200){
+      var nn=document.getElementById('plcNote');
+      if(nn) nn.textContent='استنى ثانية بين كل بحث والتاني.';
+      return;
+    }
+    lastSearch=now;
     var q=document.getElementById('plcQ'), res=document.getElementById('plcRes'), go=document.getElementById('plcGo'),
         note=document.getElementById('plcNote');
     var term=String((q&&q.value)||'').trim();
@@ -74,6 +84,14 @@
     if(note) note.textContent='بندوّر…';
     try{
       var r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ar&q='+encodeURIComponent(term),{headers:{'Accept':'application/json'}});
+      if(r.status===429){
+        cooling=true;
+        if(note) note.textContent='بحث كتير في وقت قصير. استنى ١٠ ثواني وجرّب تاني.';
+        if(go) go.disabled=true;
+        setTimeout(function(){ cooling=false; if(go) go.disabled=false;
+          var n2=document.getElementById('plcNote'); if(n2) n2.textContent='تقدر تدوّر تاني دلوقتي.'; },10000);
+        return;
+      }
       if(!r.ok) throw new Error('h'+r.status);
       var list=await r.json();
       if(!Array.isArray(list)||!list.length){ if(note) note.textContent='مفيش نتايج. جرّب اسم تاني أو أقرب.'; if(go) go.disabled=false; return; }
@@ -149,7 +167,7 @@
     sec.innerHTML='<h2 class="mp-t">أماكن لحظاتنا</h2><p class="mp-s">'+(places.length===1?'مكان واحد':(places.length===2?'مكانين':places.length+' أماكن'))+'</p>'+
       '<div class="mpbox"><button type="button" class="mpplay" id="mpGo">اعرض الخريطة</button>'+
       '<ul class="mplist">'+places.map(function(p){ return '<li>'+esc(p.n)+'</li>'; }).join('')+'</ul>'+
-      '<div class="mpattr" id="mpAttr" style="display:none">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div></div>';
+      '</div>';
     var anchor=document.querySelector('.gallery')||document.querySelector('.letter-wrap');
     if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(sec,anchor.nextSibling); else document.body.appendChild(sec);
     var btn=document.getElementById('mpGo');
@@ -161,8 +179,7 @@
     var LF=null;
     try{ LF=await loadLeaflet(); }catch(e){ return; }
     if(!LF) return;
-    box.innerHTML='<div class="mpmap" id="mpMap"></div>'+
-      '<div class="mpattr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>';
+    box.innerHTML='<div class="mpmap" id="mpMap"></div>';
     try{
       var map=LF.map('mpMap',{scrollWheelZoom:false,zoomControl:true});
       LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
