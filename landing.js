@@ -236,4 +236,4 @@ body:has(#hhLand.on) .up-bar{display:none!important}
   if(setup&&window.MutationObserver) new MutationObserver(check).observe(setup,{attributes:true,attributeFilter:['class']});
   check();
 })();
-;(function(){try{var s=document.createElement('script');s.src='up1.js?v=6';document.body.appendChild(s);}catch(e){}})();
+;(function(){try{var s=document.createElement('script');s.src='up1.js?v=7';document.body.appendChild(s);}catch(e){}})();
