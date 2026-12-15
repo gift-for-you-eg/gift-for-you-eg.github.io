@@ -370,7 +370,7 @@
       cm: (typeof CM_SEL !== 'undefined' && CM_SEL) ? CM_SEL : 'since',
       letter: letter, photos: photos,
       outroText: val('fOutro'), surprise: val('fSurprise'), yt: ytId(val('fSong')),
-      th: base0.th || '', w: base0.w || '', pal: base0.pal || '',
+      th: base0.th || '', w: base0.w || '', pal: base0.pal || '', sc: base0.sc || '',
       fe: (function () {
         try {
           var ft = val('fFuture'), fd = (el('fFutureD') || {}).value || '';
@@ -727,6 +727,7 @@
       CFG = normalize(o);
       try { if (window.Worlds && CFG.w) Worlds.set(CFG.w, CFG.pal || ''); } catch (e) { }
       try { if (window.SeasonTheme && window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(o.th || ''); } catch (e) { }
+      try { if (window.Scenes) window.Scenes.apply(o.sc || ''); } catch (e) { }
       var lk = el('lock'), wasBusy = false;
       try { wasBusy = !!entered; } catch (e) { }
       if (lk && !lk.classList.contains('hidden') && !wasBusy) {
