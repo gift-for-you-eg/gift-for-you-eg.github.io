@@ -40,7 +40,11 @@
 /* مع المشهد: تعتيم تحت النص + تخفيف طبقة الموسم */
 /* طبقة تعتيم خفيفة تحت نص الهيرو: بتظهر بس لما يكون فيه مشهد مختار */
 html[data-scene] .site .hero .sc-anim::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,5,9,.74) 0%,rgba(10,5,9,.5) 26%,rgba(10,5,9,.16) 52%,rgba(10,5,9,.5) 88%,rgba(10,5,9,.66) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 12%,rgba(0,0,0,.72) 20%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.5) 58%,rgba(0,0,0,0) 74%)}
+html[data-scene] .site .hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  color:#fff8f0!important;-webkit-text-fill-color:#fff8f0!important;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.8)) drop-shadow(0 0 24px rgba(0,0,0,.6))!important}
+html[data-scene] .site .hero .to,html[data-scene] .site .hero .from{color:#f6e7dc!important;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.55)}
 /* مع المشهد: طبقة العالم/الموسم تبقى خفيفة عشان الصورة تبان */
 html[data-scene] .site .hero .bgimg.bg_hero::after{background:linear-gradient(180deg,rgba(10,5,9,.18),rgba(10,5,9,.34))!important;opacity:.55!important}
 html[data-scene] .site .hero .sc-vid{filter:saturate(1.06) contrast(1.03)}
