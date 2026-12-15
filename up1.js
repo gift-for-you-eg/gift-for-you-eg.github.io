@@ -203,7 +203,8 @@ body:has(.setup.show) .up-bar{display:block}\
  function curUrl(){ var u=$('shareUrl'); return (u&&u.value)||''; }
  wa.addEventListener('click',function(){
  var u=curUrl(); if(!u){ var inf=$('shareInfo'); if(inf) inf.textContent='استنى ثانية لحد ما اللينك يجهز.'; return; }
- var msg='عملتلك هدية صغيرة على النت ❤️\nافتحها من هنا:\n'+u+'\n\n(الباسورد هبعتهولك في رسالة لوحدها)';
+ var msg='عملتلك هدية صغيرة على النت ❤️\nافتحها من هنا:\n'+u;
+ try{ if(localStorage.getItem('giftsite_v1_pw')) msg+='\n\n(الباسورد هبعتهولك في رسالة لوحدها)'; }catch(e){}
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
  });
  tr.addEventListener('click',function(){ var u=curUrl(); if(u) window.open(u,'_blank'); });
