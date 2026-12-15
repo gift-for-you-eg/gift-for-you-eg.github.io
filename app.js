@@ -20,14 +20,101 @@ function hashPw(p){ // تشفير بسيط (مش حماية قوية، مجرد 
   h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
 }
+/* ============ كلام المناسبة: الكلمات اللي بتتغير مع عالم المناسبة ============
+   الهدايا القديمة (من غير w) بتاخد OCC_BASE بالظبط زي النهاردة. */
+var OCC_BASE={
+  to:'اسم الشخص',toPh:'مثلا: سارة',toErr:'اكتب اسم حبيبك أو حبيبتك.',
+  letter:'رسالتك',letterPh:'اكتب رسالتك بكلامك إنت. مثال:\nمن أول يوم عرفتك فيه والدنيا بقت أحلى...',
+  starters:[
+    ['لو رجع بيا الزمن لأول يوم...','لو رجع بيا الزمن لأول يوم عرفتك فيه...'],
+    ['أول مرة شفتك...','أول مرة شفتك...'],
+    ['أكتر حاجة بحبها فيكي...','أكتر حاجة بحبها فيكي...'],
+    ['مكنتش أعرف إن...','مكنتش أعرف إن...'],
+    ['كل يوم بصحى فيه وأنا...','كل يوم بصحى فيه وأنا...'],
+    ['لو سألوني عن أحلى حاجة...','لو سألوني عن أحلى حاجة حصلتلي في حياتي...']
+  ],
+  surpriseLbl:'رسالة المفاجأة',surprisePh:'بحبك يا أغلى من عمري',
+  surpriseNote:'القلب الكبير في آخر الصفحة، لما حبيبك يدوس عليه بتظهر الجملة دي.',
+  surprise:'بحبك يا أغلى من عمري',outro:'وكل ده نقطة صغيرة في بحر حبي ليكي',since:'من يوم',
+  photos:'صور الذكريات',mem:'ذكرياتنا الحلوة',sub:'كل صورة فيها حكاية',
+  song:'أغنيتنا',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+  lead:'هدية رومانسية بلينك وباسورد من الموبايل',preview:'اسم حبيبك هنا',brand:'هدية رومانسية بباسورد',
+  dateLbl:'تاريخ ووقت العداد',dateLblLeft:'التاريخ اللي بيتعدّ له'
+};
+var OCC={
+  mother:{
+    to:'اسم مامتك',toPh:'مثلا: أمي',toErr:'اكتب اسم مامتك.',
+    letter:'رسالة لعيد الأم',letterPh:'اكتب لمامتك بكلامك إنت. مثال:\nكل سنة وانتي طيبة يا أغلى واحدة في الدنيا...',
+    starters:[['كل سنة وانتي طيبة يا ماما...','كل سنة وانتي طيبة يا ماما...'],['أغلى حاجة في الدنيا إنك أمي...','أغلى حاجة في الدنيا إنك أمي...'],['مش هقدر أوفيكي حقك...','مش هقدر أوفيكي حقك...'],['أحلى حاجة في يومي إنك بتكلميني...','أحلى حاجة في يومي إنك بتكلميني...'],['ربنا يخليكي ليا...','ربنا يخليكي ليا...'],['لو رجع بيا الزمن هختارك تكوني أمي...','لو رجع بيا الزمن هختارك تكوني أمي...']],
+    surpriseLbl:'جملة المفاجأة',surprisePh:'كل سنة وانتي طيبة يا أمي',
+    surpriseNote:'القلب الكبير في آخر الصفحة، لما مامتك تدوس عليه بتظهر الجملة دي.',
+    surprise:'كل سنة وانتي طيبة يا أمي',outro:'وانتي أغلى حاجة في الدنيا',since:'من يوم',
+    photos:'صورك مع مامتك',mem:'صور مع مامتي',sub:'كل صورة فيها حكاية',
+    song:'أغنية لماما',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+    lead:'بلينك واحد وباسورد، من الموبايل في دقيقتين',preview:'اسم مامتك هنا',brand:'هدية لعيد الأم بباسورد'
+  },
+  ramadan:{
+    letter:'تهنئة رمضان',letterPh:'اكتب تهنئتك بكلامك إنت. مثال:\nكل سنة وانتي طيبة، رمضان كريم عليكي...',
+    starters:[['رمضان كريم عليك...','رمضان كريم عليك...'],['كل سنة وانتي طيبة...','كل سنة وانتي طيبة...'],['فوانيس رمضان منورة بوجودك...','فوانيس رمضان منورة بوجودك...'],['أحلى حاجة في رمضان إن...','أحلى حاجة في رمضان إن...'],['عايز أقولك في رمضان إن...','عايز أقولك في رمضان إن...'],['يا رب رمضان ده يكون أحلى من اللي فات...','يا رب رمضان ده يكون أحلى من اللي فات...']],
+    surprisePh:'كل سنة وانتي طيبة ورمضان كريم',surprise:'كل سنة وانتي طيبة ورمضان كريم',
+    surpriseNote:'القلب الكبير في آخر الصفحة، لما يدوس عليه بتظهر الجملة دي.',
+    outro:'ورمضان كريم عليك وعلى اللي بتحبهم',since:'من يوم',
+    photos:'صور رمضان',mem:'ذكريات رمضان',sub:'كل صورة فيها حكاية',
+    song:'أغنية رمضان',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+    lead:'بلينك واحد وباسورد، من الموبايل في دقيقتين',preview:'اسم الشخص هنا',brand:'هدية رمضان بباسورد',dateLblLeft:'آخر يوم في رمضان'
+  },
+  eid:{
+    letter:'تهنئة العيد',letterPh:'اكتب تهنئتك بكلامك إنت. مثال:\nكل سنة وانتي طيبة، عيد سعيد عليكي...',
+    starters:[['عيد سعيد عليك...','عيد سعيد عليك...'],['كل سنة وانتي طيبة...','كل سنة وانتي طيبة...'],['العيد من غيرك مش عيد...','العيد من غيرك مش عيد...'],['أحلى حاجة في العيد إن...','أحلى حاجة في العيد إن...'],['عايز أقولك في العيد إن...','عايز أقولك في العيد إن...'],['يا رب كل عيد وأنتي معايا...','يا رب كل عيد وأنتي معايا...']],
+    surprisePh:'كل سنة وانتي طيبة وعيد سعيد',surprise:'كل سنة وانتي طيبة وعيد سعيد',
+    surpriseNote:'القلب الكبير في آخر الصفحة، لما يدوس عليه بتظهر الجملة دي.',
+    outro:'وعيد سعيد عليك وعلى اللي بتحبهم',since:'من يوم',
+    photos:'صور العيد',mem:'ذكريات العيد',sub:'كل صورة فيها حكاية',
+    song:'أغنية العيد',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+    lead:'بلينك واحد وباسورد، من الموبايل في دقيقتين',preview:'اسم الشخص هنا',brand:'هدية العيد بباسورد',dateLblLeft:'يوم العيد'
+  },
+  graduation:{
+    to:'اسم المتخرج',toPh:'مثلا: محمد',toErr:'اكتب اسم المتخرج.',
+    letter:'رسالة تخرج',letterPh:'اكتب رسالة التخرج بكلامك إنت. مثال:\nمبروك التخرج، تعبت وشقيت والنهاردة كلنا فرحانين بيك...',
+    starters:[['مبروك التخرج يا...','مبروك التخرج يا...'],['تعبت كتير والنهاردة الحصاد...','تعبت كتير والنهاردة الحصاد...'],['أنا فخور بيك...','أنا فخور بيك...'],['البداية الحقيقية من النهاردة...','البداية الحقيقية من النهاردة...'],['فاكر أول يوم دخلت الكلية...','فاكر أول يوم دخلت الكلية...'],['ربنا يوفقك في اللي جاي...','ربنا يوفقك في اللي جاي...']],
+    surprisePh:'مبروك التخرج يا بطل',surprise:'مبروك التخرج يا بطل',
+    surpriseNote:'القلب الكبير في آخر الصفحة، لما المتخرج يدوس عليه بتظهر الجملة دي.',
+    outro:'وألف مبروك التخرج',since:'من يوم التخرج',
+    photos:'صور يوم التخرج',mem:'يوم التخرج',sub:'كل صورة فيها حكاية',
+    song:'أغنية التخرج',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+    lead:'بلينك واحد وباسورد، من الموبايل في دقيقتين',preview:'اسم المتخرج هنا',brand:'هدية تخرج بباسورد',dateLbl:'تاريخ التخرج'
+  },
+  newborn:{
+    to:'اسم البيبي',toPh:'مثلا: يوسف',toErr:'اكتب اسم البيبي.',
+    letter:'رسالة للمولود',letterPh:'اكتب رسالة للمولود بكلامك إنت. مثال:\nجيت الدنيا وخلت كل حاجة أحلى...',
+    starters:[['أهلا بيك في الدنيا يا...','أهلا بيك في الدنيا يا...'],['أول مرة شفتك فيها...','أول مرة شفتك فيها...'],['ربنا يحفظك ويخليك...','ربنا يحفظك ويخليك...'],['كل حاجة اتغيرت من يوم ما جيت...','كل حاجة اتغيرت من يوم ما جيت...'],['بكتبلك الكلام ده عشان لما تكبر...','بكتبلك الكلام ده عشان لما تكبر...'],['أحلى يوم في حياتي كان...','أحلى يوم في حياتي كان...']],
+    surprisePh:'ربنا يخليك ويحفظك',surprise:'ربنا يخليك ويحفظك',
+    surpriseNote:'القلب الكبير في آخر الصفحة، لما يدوس عليه بتظهر الجملة دي.',
+    outro:'وكل سنة وأنت أحلى حاجة في الدنيا',since:'من يوم ما اتولد',
+    photos:'صور البيبي',mem:'أول لحظات',sub:'كل صورة فيها حكاية',
+    song:'أغنية البيبي',songSub:'شغّل اللحن واسمعها وإنت بتقرا',
+    lead:'بلينك واحد وباسورد، من الموبايل في دقيقتين',preview:'اسم البيبي هنا',brand:'هدية مولود بباسورد',dateLbl:'تاريخ الميلاد'
+  }
+};
+var SEASON_W0=(function(){ try{ return (window.SeasonTheme&&window.SeasonTheme.w)||null; }catch(e){ return null; } })();
+var _occCache={};
+function occFor(w){
+  var k=String(w||'').toLowerCase();
+  if(_occCache[k]) return _occCache[k];
+  var o=OCC[k]||null, r={}, a;
+  for(a in OCC_BASE) r[a]=OCC_BASE[a];
+  if(!o&&SEASON_W0) o={to:SEASON_W0.lbl,toPh:SEASON_W0.ph,toErr:SEASON_W0.err};
+  if(o) for(a in o) r[a]=o[a];
+  _occCache[k]=r; return r;
+}
 function normalize(d){
   return {
     pwh:d.pwh, pwlen:d.pwlen, hint:d.hint||'', lockTitle:d.lockTitle||'في حاجة مستنياكي',
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
-    startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
+    startDate:d.startDate, sinceLabel:d.sinceLabel||occFor(d.w).since,
     cm:(d.cm==='left'||d.cm==='none')?d.cm:'since',
-    letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
-    outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||'', th:d.th||'',
+    letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||occFor(d.w).sub,
+    outroText:d.outroText||occFor(d.w).outro, surprise:d.surprise||occFor(d.w).surprise, song:'', yt:d.yt||'', th:d.th||'',
     w:d.w||'', pal:d.pal||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
   };
 }
@@ -165,6 +252,12 @@ function startSite(){
   document.getElementById('surpriseText').textContent = CFG.surprise || 'بحبك يا أغلى من عمري';
   document.getElementById('footName').textContent = 'اتعمل بحب • '+CFG.sigName;
   document.getElementById('gallerySub').textContent = CFG.gallerySub || "";
+  try{
+    const OC=occFor(CFG.w);
+    const mt=document.getElementById('memTitle'); if(mt) mt.textContent=OC.mem;
+    const st=document.getElementById('songTitle'); if(st) st.textContent=OC.song;
+    const ss=document.getElementById('songSub'); if(ss) ss.textContent=OC.songSub;
+  }catch(e){}
 
   // العداد: يتشغل الأول عشان يظهر مهما حصل
   try{
@@ -599,9 +692,9 @@ function cmDefaultFor(world, th){
   if(!k) return 'since';
   if(/love|hob|valentin|roman/.test(k)) return 'since';      /* عيد الحب / الرومانسي / مولود */
   if(/mother|mama|mom|eid-el-om|(^|-)om(-|$)/.test(k)) return 'none';  /* عيد الأم */
-  if(/eid|fitr|adha/.test(k)) return 'none';                 /* عيد الفطر / الأضحى */
+  if(/eid|fitr|adha/.test(k)) return 'left';                 /* عيد الفطر / الأضحى */
   if(/ramadan|ramdan|kareem/.test(k)) return 'left';         /* رمضان */
-  if(/grad|takhar/.test(k)) return 'left';                   /* تخرج */
+  if(/grad|takhar/.test(k)) return 'none';                   /* تخرج */
   return 'since';
 }
 function ensureDate(){
@@ -626,8 +719,8 @@ function cmTheme(){ try{ return (window.SeasonTheme&&SeasonTheme.active)||''; }c
 function paintCM(){
   const row=document.getElementById('cmRow'); if(!row) return;
   Array.prototype.forEach.call(row.querySelectorAll('.cmbtn'),function(b){ b.classList.toggle('sel', b.getAttribute('data-cm')===CM_SEL); });
-  const lbl=document.querySelector('label[for="fDay"]');
-  if(lbl) lbl.textContent=(CM_SEL==='left')?'التاريخ اللي بيتعدّ له':'تاريخ ووقت العداد';
+  const lbl=document.querySelector('label[for="fDay"]'), OC=occFor(cmWorld());
+  if(lbl) lbl.textContent=(CM_SEL==='left')?OC.dateLblLeft:OC.dateLbl;
   try{ updatePreview(); }catch(e){}
 }
 function setCM(m, touched){
@@ -650,9 +743,49 @@ function setCM(m, touched){
     new MutationObserver(function(){
       if(CM_TOUCHED) return;
       const d=cmDefaultFor(cmWorld(),cmTheme());
-      if(d!==CM_SEL){ CM_SEL=d; setCounterMode(d); paintCM(); }
+      if(d!==CM_SEL){ setCM(d,false); }
     }).observe(document.documentElement,{attributes:true,attributeFilter:['data-world']});
   }catch(e){}
+})();
+/* ---------- كلام المناسبة في الإعداد: بيتبع العالم من غير ما يمسح اللي اتكتب ---------- */
+var LAST_SINCE='من يوم';
+function applyOcc(){
+  var C=occFor(cmWorld());
+  var tx=function(id,v){ var e=document.getElementById(id); if(e&&v&&e.textContent!==v) e.textContent=v; };
+  var ph=function(id,v){ var e=document.getElementById(id); if(e&&v&&e.placeholder!==v) e.placeholder=v; };
+  var tx2=function(sel,v){ var e=document.querySelector(sel); if(e&&v&&e.textContent!==v) e.textContent=v; };
+  tx('lblTo',C.to); ph('fTo',C.toPh);
+  tx('lblLetter',C.letter); ph('fLetter',C.letterPh);
+  tx('lblSurprise',C.surpriseLbl); ph('fSurprise',C.surprisePh); tx('surpriseNote',C.surpriseNote);
+  tx('lblPhotos',C.photos); tx('leadline',C.lead); ph('fOutro',C.outro);
+  tx2('#setup .brandtag',C.brand);
+  var st=document.getElementById('starters');
+  if(st&&C.starters&&C.starters.length){
+    var btns=st.querySelectorAll('button[data-line]');
+    if(btns.length!==C.starters.length||(btns[0]&&btns[0].getAttribute('data-line')!==C.starters[0][1])){
+      while(btns.length){ btns[0].parentNode.removeChild(btns[0]); btns=st.querySelectorAll('button[data-line]'); }
+      C.starters.forEach(function(p){
+        var b=document.createElement('button'); b.type='button';
+        b.setAttribute('data-line',p[1]); b.textContent=p[0]; st.appendChild(b);
+      });
+    }
+  }
+  var fs=document.getElementById('fSince');
+  if(fs){ var v=String(fs.value||'').trim(); if(!v||v===LAST_SINCE){ if(fs.value!==C.since){ fs.value=C.since; try{ fs.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} } } }
+  LAST_SINCE=C.since;
+  /* كلام المعاينة الحية + رسايل الخطوات بتقرا من SeasonTheme.w */
+  try{ if(window.SeasonTheme) window.SeasonTheme.w={lbl:C.to,ph:C.toPh,prev:C.preview,err:C.toErr}; }catch(e){}
+  try{
+    var pv=document.querySelector('.up-lv .to');
+    if(pv){ var tov=(document.getElementById('fTo')||{}).value||''; pv.textContent=tov?('إلى '+tov.trim()):C.preview; }
+  }catch(e){}
+  try{ paintCM(); }catch(e){}
+}
+(function(){
+  function run(){ try{ applyOcc(); }catch(e){} }
+  try{ new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-world']}); }catch(e){}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  window.addEventListener('load',run);
 })();
 function setDateValue(iso){
   buildDateSelects();
@@ -700,7 +833,8 @@ $('saveBtn').addEventListener('click',()=>{
         date=getDateValue(), letter=$('fLetter').value.split('\n').map(x=>x.trim()).filter(Boolean);
   const editing=MODE==='own' && !!localStorage.getItem(LS_KEY);
   const old=editing?JSON.parse(localStorage.getItem(LS_KEY)):null;
-  if(!to) return showErr('اكتب اسم حبيبك أو حبيبتك.');
+  const OC=occFor((function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})());
+  if(!to) return showErr(OC.toErr);
   if(!from) return showErr('اكتب اسمك.');
   if(pw.length<4 && !(old && !pw)) return showErr('الباسورد لازم يكون من 4 لـ 6 أرقام.');
   { const hV=$('fHint').value.trim(); if(pw && hV && hV.replace(/\D/g,'').indexOf(pw)>=0) return showErr('التلميح فيه الباسورد نفسه. خليه تلميح من غير الأرقام.'); }
@@ -710,9 +844,9 @@ $('saveBtn').addEventListener('click',()=>{
   const d={
     pwh: pw? hashPw(pw) : old.pwh, pwlen: pw? pw.length : old.pwlen,
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
-    startDate:(date||todayISO())+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
+    startDate:(date||todayISO())+'T00:00:00', sinceLabel:$('fSince').value.trim()||OC.since,
     cm:CM_SEL||'since',
-    letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value),
+    letter, photos, outroText:$('fOutro').value.trim()||OC.outro, surprise:$('fSurprise').value.trim()||OC.surprise, yt:ytId($('fSong').value),
     th:(window.SeasonTheme&&window.SeasonTheme.active)||'default',
     w:(function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})(),
     pal:(function(){try{return window.Worlds?Worlds.payload().pal:'';}catch(_){return '';}})(),
