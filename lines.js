@@ -19,7 +19,7 @@ h.addEventListener('click',function(){taps++;if(taps===1){first=t.textContent;re
 /* تحميل إضافات الموقع: أقسام جاهزة، QR، عدّاد، وتعديل الهدية.
    ملفات صغيرة كل واحد لوحده، ولو واحد منهم وقع الباقي بيفضل شغال. */
 (function(){try{
-  ['xsec.js?v=1','xqr.js?v=1','xedit.js?v=1','xui.js?v=1','xvoice.js?v=3','xdreams.js?v=1','xpick.js?v=3','social.js?v=1','qr-gift.js?v=1'].forEach(function(src){
+  ['xsec.js?v=1','xqr.js?v=1','xui.js?v=2','xvoice.js?v=3','xdreams.js?v=1','xpick.js?v=3','social.js?v=1','qr-gift.js?v=1'].forEach(function(src){
     var t=document.createElement('script'); t.src=src; t.async=false; document.body.appendChild(t);
   });
 }catch(e){}})();
