@@ -48,14 +48,8 @@
     else mbox.appendChild(edit);
     edit.addEventListener('click', function () {
       var link = (el('shareUrl') || {}).value || '';
-      var L = XG.parseLink ? XG.parseLink(link) : null;
-      if (!L) return;
-      var d = null; try { d = JSON.parse(localStorage.getItem('giftsite_v1')); } catch (e) { }
-      if (!d) return;
-      var pw = ''; try { pw = localStorage.getItem('giftsite_v1_pw') || ''; } catch (e) { }
-      XG.XED = { url: link, key: L.key, base: L.base, pwh: d.pwh, pwlen: d.pwlen, pw: pw, done: false };
-      var sm = el('shareModal'); if (sm) sm.classList.remove('show');
-      try { XG.beginEditForm(d); } catch (e) { }
+      if (!link) return;
+      if (XG.startEdit) { XG.startEdit(link); return; }
     });
   }
 
