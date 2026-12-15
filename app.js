@@ -899,7 +899,7 @@ const STORES=[
       try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
     } }
 ];
-const SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين)
+let SHORT_MAX=100000;   // أكبر حجم يقبله المخزنين مع بعض (عشان اللينك يبقى عنده نسختين) — xvoice.js بيرفعها لـ165000 لما الهدية يبقى فيها صوت
 
 function u8b64(b){ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64u8(t){ t=String(t||'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const bin=atob(t); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
