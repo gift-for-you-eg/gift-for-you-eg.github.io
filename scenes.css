@@ -1,0 +1,44 @@
+/* مشاهد المناسبة: كروت الاختيار + طبقة الحركة فوق الهدية.
+   الحركة كلها CSS على عناصر SVG صغيرة، وبتحترم prefers-reduced-motion. */
+
+/* ---------- كروت الاختيار في شاشة الإعداد ---------- */
+#sckBox{margin:4px 0 16px}
+#sckBox.sc-off{display:none!important}
+#sckBox .opt{font-weight:400;font-size:11.5px;color:var(--muted)}
+.sck{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:8px}
+.sck button{position:relative;padding:0;box-sizing:border-box;border:1.5px solid rgba(244,185,164,.35);border-radius:16px;overflow:hidden;
+  background:#160d1a;cursor:pointer;aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+.sck button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+.sck button i{position:absolute;inset:0;background:linear-gradient(180deg,#2a0d12,#d4536a)}
+.sck button b{position:relative;z-index:2;display:block;width:100%;padding:7px 4px;font:600 11.5px var(--font-ui,"Cairo",sans-serif);
+  color:#fff6ee;background:linear-gradient(180deg,rgba(12,7,10,0),rgba(12,7,10,.8))}
+.sck button.sel{border-color:#f7c6ad;box-shadow:0 0 0 2px rgba(247,198,173,.35),0 10px 22px -14px rgba(0,0,0,.9)}
+
+/* ---------- طبقة الحركة فوق الهيرو ---------- */
+.site .hero .sc-anim{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.site .hero .sc-anim svg{position:absolute;inset:0;width:100%;height:100%}
+.site .hero .sc-anim circle{opacity:0;animation-duration:var(--dur,7s);animation-delay:var(--d,0s);animation-iteration-count:infinite;animation-timing-function:linear}
+.site .hero .sc-anim .u{animation-name:scUp}
+.site .hero .sc-anim .d{animation-name:scDown}
+.site .hero .sc-anim .h{animation-name:scHaze;opacity:.5}
+.site .hero .sc-anim .w{animation-name:scMote}
+.site .hero .sc-anim .t{animation-name:scTwinkle;animation-timing-function:ease-in-out}
+.site .hero .sc-anim .f{animation-name:scWander;animation-timing-function:ease-in-out}
+
+@keyframes scUp{0%{opacity:0;transform:translate(0,18px) scale(.6)}12%{opacity:.95}70%{opacity:.75}100%{opacity:0;transform:translate(var(--x,0),-130px) scale(1.05)}}
+@keyframes scDown{0%{opacity:0;transform:translate(0,-24px) rotate(0)}12%{opacity:.9}80%{opacity:.75}100%{opacity:0;transform:translate(var(--x,0),150px) rotate(140deg)}}
+@keyframes scHaze{0%{opacity:0;transform:translate(0,30px) scale(.9)}30%{opacity:.5}75%{opacity:.35}100%{opacity:0;transform:translate(var(--x,0),-90px) scale(1.15)}}
+@keyframes scMote{0%{opacity:0;transform:translate(0,0)}20%{opacity:.85}70%{opacity:.6}100%{opacity:0;transform:translate(var(--x,0),-110px)}}
+@keyframes scTwinkle{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.4)}}
+@keyframes scWander{0%{opacity:0;transform:translate(0,0)}25%{opacity:.95}50%{opacity:.5;transform:translate(var(--x,0),-30px)}75%{opacity:.9}100%{opacity:0;transform:translate(0,-70px)}}
+
+/* فيديو المشهد الأول (4 ثواني متكررة) — بيشتغل مكان صورة الخلفية */
+.site .hero > .sc-vid{position:absolute!important;left:50%;top:0;width:100vw;height:100%;margin-left:-50vw;z-index:0!important;
+  object-fit:cover;object-position:50% 46%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+
+/* تقليل الحركة: مفيش حركة خالص */
+@media (prefers-reduced-motion:reduce){
+  .site .hero .sc-anim{display:none}
+  .sck button{transition:none}
+}
