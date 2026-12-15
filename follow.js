@@ -130,6 +130,12 @@
     }catch(e){ return ''; }
   }
   function nfmt(n){ try{ return Number(n).toLocaleString('ar-EG',{useGrouping:false}); }catch(e){ return String(n); } }
+  function times(n){
+    if(n===1) return 'مرة واحدة';
+    if(n===2) return 'مرتين';
+    if(n>=3&&n<=10) return nfmt(n)+' مرات';
+    return nfmt(n)+' مرة';
+  }
 
   /* ---------- ناحية اللي بيستلم: عدّ الفتحات + الردّ ---------- */
   async function markOpen(tok){
@@ -210,7 +216,7 @@
       }
     }catch(e){ line.textContent='مش عارفين نجيب الفتحات دلوقتي.'; return; }
     var txt='';
-    if(count) txt='اتفتحت '+nfmt(count)+' مرة'+(last?(' • آخر مرة '+fmt(last)):'');
+    if(count) txt='اتفتحت '+times(count)+(last?(' • آخر مرة '+fmt(last)):'');
     else txt='لسه ما اتفتحتش من الرابط.';
     line.innerHTML='<span class="gfol-o">'+txt+'</span>';
     try{
