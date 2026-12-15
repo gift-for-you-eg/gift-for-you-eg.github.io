@@ -30,6 +30,28 @@
   /* ---------- أدوات صغيرة ---------- */
   function two(n) { return n < 10 ? ('0' + n) : ('' + n); }
   function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + two(s % 60); }
+  /* تسجيل MediaRecorder بيطلع WebM من غير مدة في الميتاداتا، فالمشغل بيقول 0:00
+     ومش بيقدر يتقدم/يتأخر. الحل المعتاد: نطلب منه يقفز لآخر حاجة، أول ما يعرف
+     المدة الحقيقية نرجّعه لأول الصفر — وبعدها الطول بيظهر والتقديم بيشتغل. */
+  function fixDur(a) {
+    if (!a) return;
+    var done = false, probing = false, t = null;
+    function real() { return isFinite(a.duration) && a.duration > 0; }
+    function back() { try { a.currentTime = 0; } catch (e) { } }
+    function stop() { if (t) { clearTimeout(t); t = null; } }
+    function probe() {
+      if (done) return;
+      if (real()) { done = true; stop(); return; }
+      if (probing) return;
+      probing = true;
+      try { a.currentTime = 1e7; } catch (e) { }
+      t = setTimeout(function () { if (!done) back(); }, 2500);
+    }
+    a.addEventListener('loadedmetadata', function () { if (real()) { done = true; stop(); } else probe(); });
+    a.addEventListener('durationchange', function () { if (real()) { done = true; stop(); if (probing) back(); } });
+    a.addEventListener('timeupdate', function () { if (!done && real()) { done = true; stop(); if (probing) back(); } });
+    if (a.readyState >= 1) probe();
+  }
   function setErr(m) { var e = el('xvErr'); if (e) e.textContent = m || ''; }
   function setLeft(m) { var e = el('xvLeft'); if (e) e.textContent = m || ''; }
   function canRecord() {
@@ -136,7 +158,7 @@
     var secs = Math.min(Date.now() - t0, MAX_MS);
     chunks = []; total = 0; rec = null; stopTimers(); releaseStream();
     var recBtn = el('xvRec'); if (recBtn) recBtn.disabled = false;
-    paint(0); label(false, !!cur);
+    paint(secs); label(false, !!cur);   /* الوقت المسجَّل / الحد الأقصى (0:06 / 0:30) */
     if (!blob.size) { setErr('التسجيل طلع فاضي. جرّب تاني.'); return; }
     var fr = new FileReader();
     fr.onload = function () {
@@ -147,7 +169,7 @@
         ? 'وقفنا التسجيل عند الحد الأقصى للمساحة (المتصفح ده بيسجل بحجم أكبر). الصوت اتحفظ — تقدر تسجله تاني أقصر.'
         : '');
       capStop = false;
-      paint(0); label(false, true); showPrev();
+      paint(secs); label(false, true); showPrev();
       try { if (typeof CFG === 'object' && CFG) CFG.voice = cur; } catch (e) { }
       var l = el('xvLen');
       if (l) l.textContent = 'مدة التسجيل: ' + fmt(secs) + ' • حجمه ' + Math.round(u.length / 1024) + ' كيلو';
@@ -166,7 +188,7 @@
       a.controls = true; a.preload = 'metadata'; a.setAttribute('playsinline', '');
       a.setAttribute('aria-label', 'تسجيلك الصوتي');
       a.src = cur;
-      box.appendChild(a); box.hidden = false;
+      box.appendChild(a); box.hidden = false; fixDur(a);
       if (del) del.hidden = false;
       label(false, true);
     } else {
@@ -187,6 +209,8 @@
       '#xVoiceBox .xvleft{font-size:12px;color:#f3a3a9;margin:6px 0 0;text-align:center;min-height:0}' +
       '#xVoiceBox .xvlen{font-size:12px;color:rgba(246,201,204,.7);margin:6px 0 0;text-align:center}' +
       '#xVoiceBox .xvrec[disabled]{opacity:.6}' +
+      /* الوقت المسجَّل / الحد الأقصى: أرقام لاتينية في صفحة عربية، فبنعزلها */
+      '#xVoiceBox .xvtime{direction:ltr;unicode-bidi:isolate;display:inline-block}' +
       /* الهدايا من غير عالم: الخلفية فاتحة، فالكارت والكلام بيبقوا فاتحين وغامقين عشان يتقروا */
       'html:not([data-world]) #xvoice .xvcard{background:linear-gradient(180deg,#fffdfa,#fdf2ee);border-color:rgba(226,170,160,.55);box-shadow:0 18px 40px -30px rgba(120,70,70,.5)}' +
       'html:not([data-world]) #xvoice h2{color:#7c3d55}' +
@@ -255,6 +279,7 @@
       var n = host.querySelector('.xvno'); if (n) n.hidden = false;
     });
     var slot = host.querySelector('.xvaudio'); if (slot) slot.appendChild(a);
+    fixDur(a);
     try { if (typeof observeReveals === 'function') observeReveals(); } catch (e) { }
   }
 
