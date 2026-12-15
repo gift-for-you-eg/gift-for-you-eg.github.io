@@ -520,6 +520,181 @@
     }
   }
 
+
+  /* ============================================================
+     كود احتياطي: مفتاح التعديل بيتنقل بين الأجهزة
+     كل هدية ليها مفتاح خاص بيها متخزن في «هداياي» على المتصفح اللي
+     عملها. الكود بيلف على هدايا الجهاز ده ويطلّع لينك كل هدية مع
+     مفتاحها في نص واحد، فلما يتلصق على جهاز جديد التعديل يرجع شغال
+     على نفس اللينك. الكود ده = مفتاح هداياك: اللي معاه يعدّلها.
+     الصيغة: BHB1.لينك*مفتاح*اسم*باسورد~لينك*مفتاح*اسم*باسورد
+     ============================================================ */
+  var BK_TAG = 'BHB1';
+
+  /* من المفتاح الخاص (d) بنحسب المفتاح العام (x, y) — منحنى P-256.
+     الكود بيبقى أقصر من غير ما نشيل المفتاح العام جواه. */
+  var EC = null;
+  function ecInit() {
+    if (EC) return EC;
+    if (typeof BigInt !== 'function') return null;
+    try {
+      EC = {
+        p: BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff'),
+        a: BigInt('0xffffffff00000001000000000000000000000000fffffffffffffffffffffffc'),
+        gx: BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
+        gy: BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')
+      };
+    } catch (e) { EC = null; }
+    return EC;
+  }
+  function ecMod(x, m) { var r = x % m; return r < 0n ? r + m : r; }
+  function ecPow(b, e, m) { b = ecMod(b, m); var r = 1n; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  function ecInv(x, m) { return ecPow(x, m - 2n, m); }
+  function ecDbl(E, P) {
+    if (!P || P[1] === 0n) return null;
+    var l = ecMod((3n * P[0] * P[0] + E.a) * ecInv(2n * P[1], E.p), E.p);
+    var x = ecMod(l * l - 2n * P[0], E.p);
+    return [x, ecMod(l * (P[0] - x) - P[1], E.p)];
+  }
+  function ecAdd(E, P, Q) {
+    if (!P) return Q;
+    if (!Q) return P;
+    if (P[0] === Q[0]) {
+      if (ecMod(P[1] + Q[1], E.p) === 0n) return null;
+      return ecDbl(E, P);
+    }
+    var l = ecMod((Q[1] - P[1]) * ecInv(ecMod(Q[0] - P[0], E.p), E.p), E.p);
+    var x = ecMod(l * l - P[0] - Q[0], E.p);
+    return [x, ecMod(l * (P[0] - x) - P[1], E.p)];
+  }
+  function ecMul(E, k, P) {
+    var R = null;
+    while (k > 0n) { if (k & 1n) R = ecAdd(E, R, P); P = ecDbl(E, P); k >>= 1n; }
+    return R;
+  }
+  function ecBig(u8) { var x = 0n, i; for (i = 0; i < u8.length; i++) x = (x << 8n) | BigInt(u8[i]); return x; }
+  function ecBytes(x) { var o = new Uint8Array(32), i; for (i = 31; i >= 0; i--) { o[i] = Number(x & 255n); x >>= 8n; } return o; }
+  function pubFromD(dB64) {
+    var E = ecInit(); if (!E) return null;
+    var Q = ecMul(E, ecBig(b64u8(dB64)), [E.gx, E.gy]);
+    if (!Q) return null;
+    return { x: u8b64(ecBytes(Q[0])), y: u8b64(ecBytes(Q[1])) };
+  }
+
+  /* ---------- الكود نفسه ---------- */
+  function bkEnc(s) { return encodeURIComponent(String(s == null ? '' : s)).replace(/~/g, '%7E').replace(/\*/g, '%2A'); }
+  function bkDec(s) { try { return decodeURIComponent(String(s || '')); } catch (e) { return ''; } }
+
+  function bkBuild() {
+    var list = recs(), out = [], i, r, d, j;
+    for (i = 0; i < list.length; i++) {
+      r = list[i];
+      if (!r || !r.link || !parseLink(r.link)) continue;
+      d = '';
+      if (r.ek) { try { j = JSON.parse(r.ek); if (j && j.d) d = String(j.d); } catch (e) { } }
+      out.push([String(r.link), d || '-', bkEnc(r.name || ''), String(r.pw || '')].join('*'));
+    }
+    return out.length ? BK_TAG + '.' + out.join('~') : '';
+  }
+
+  function bkParse(code) {
+    var t = String(code || '').replace(/\s+/g, '');
+    if (t.slice(0, BK_TAG.length + 1) !== BK_TAG + '.') return null;
+    var parts = t.slice(BK_TAG.length + 1).split('~'), out = [], i, f, d;
+    for (i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      f = parts[i].split('*');
+      if (f.length < 2) continue;
+      if (!parseLink(f[0])) continue;
+      d = (f[1] && f[1] !== '-' && /^[A-Za-z0-9_-]{40,50}$/.test(f[1])) ? f[1] : '';
+      out.push({ link: f[0], d: d, name: bkDec(f[2]), pw: String(f[3] || '').replace(/\D/g, '').slice(0, 8) });
+    }
+    return out.length ? out : null;
+  }
+
+  /* الاسترجاع: بنضيف الهدايا (أو بنكمّل اللي موجود) ونحط مفتاحها */
+  async function bkApply(code) {
+    var items = bkParse(code);
+    if (!items) throw new Error('bad');
+    var list = recs(), n = 0, i, j, it, L, rec, L2, pub, jwk;
+    for (i = 0; i < items.length; i++) {
+      it = items[i]; L = parseLink(it.link);
+      rec = null;
+      for (j = 0; j < list.length; j++) {
+        if (!list[j]) continue;
+        if (list[j].link === it.link) { rec = list[j]; break; }
+        L2 = list[j].link ? parseLink(list[j].link) : null;
+        if (L2 && L2.base === L.base) { rec = list[j]; break; }
+      }
+      jwk = '';
+      if (it.d) {
+        pub = pubFromD(it.d);
+        if (!pub) throw new Error('old');
+        jwk = JSON.stringify({ kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y, d: it.d, ext: true, key_ops: ['sign'] });
+      }
+      if (!rec) {
+        rec = { id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '', date: '', link: '', pw: '', at: Date.now() };
+        list.unshift(rec);
+      }
+      rec.link = it.link;
+      if (it.name && !rec.name) rec.name = it.name.slice(0, 40);
+      if (it.pw && !rec.pw) rec.pw = it.pw;
+      if (jwk) rec.ek = jwk;
+      rec.at = Date.now();
+      n++;
+    }
+    recSave(list);
+    return n;
+  }
+
+  /* ---------- واجهة الكود جوه «هداياي» ---------- */
+  function bkShow(id, on) {
+    var b = el(id);
+    if (!b) return;
+    if (on) b.removeAttribute('hidden'); else b.setAttribute('hidden', '');
+  }
+  function bkInit() {
+    var mkB = el('bkpMake'), cpB = el('bkpCopy'), opB = el('bkpOpen'), goB = el('bkpGo');
+    if (!mkB) return;
+    mkB.addEventListener('click', function () {
+      var code = bkBuild();
+      if (!code) { toast('لسه مفيش هدايا متسجلة على الجهاز ده. الكود بيتعمل بعد ما تعمل هدية وتفتح «ابعت الهدية».'); return; }
+      var ta = el('bkpCode');
+      if (ta) ta.value = code;
+      bkShow('bkpMakeBox', true); bkShow('bkpInBox', false);
+      if (ta) { try { ta.focus(); ta.select(); } catch (e) { } }
+    });
+    if (cpB) cpB.addEventListener('click', function () {
+      var ta = el('bkpCode'), v = ta ? ta.value : '';
+      if (!v) return;
+      copyText(v).then(function () { flash(cpB, 'اتنسخ ✓'); })
+        .catch(function () { try { ta.focus(); ta.select(); document.execCommand('copy'); flash(cpB, 'اتنسخ ✓'); } catch (e) { flash(cpB, 'جرّب تاني'); } });
+    });
+    if (opB) opB.addEventListener('click', function () {
+      var box = el('bkpInBox'), open = box && box.hasAttribute('hidden');
+      bkShow('bkpInBox', !!open);
+      if (open) { try { el('bkpIn').focus(); } catch (e) { } }
+    });
+    if (goB) goB.addEventListener('click', async function () {
+      var ta = el('bkpIn'), code = ta ? String(ta.value || '') : '';
+      if (!code.replace(/\s+/g, '')) { toast('الصق الكود الأول.'); return; }
+      if (!bkParse(code)) { toast('الكود ده مش مظبوط. اتأكد إنك نسخته كله من غير ما تنقص حاجة.'); return; }
+      goB.disabled = true;
+      try {
+        var n = await bkApply(code);
+        try { paintMyGifts(); } catch (e) { }
+        try { addEditButtons(); } catch (e) { }
+        if (ta) ta.value = '';
+        bkShow('bkpInBox', false);
+        toast('تمام. رجعت تعدّل ' + (n === 1 ? 'هديتك' : 'هداياك') + ' (' + n + ') من الجهاز ده.');
+      } catch (e) {
+        var msg = String((e && e.message) || '');
+        if (/old/.test(msg)) toast('المتصفح ده قديم شوية ومش قادر يسترجع الكود. جرّب من كروم أو سفاري حديث.');
+        else toast('مش قادرين نسترجع الكود ده. اتأكد إنك نسخته كله وجرّب تاني.');
+      } finally { goB.disabled = false; }
+    });
+  }
+
   XG.parseLink = parseLink;
   XG.probeOverlays = latestVersion;
   XG.overlayBody = readOverlay;
@@ -602,6 +777,8 @@
       var _paint = paintMyGifts;
       paintMyGifts = function () { var r = _paint.apply(null, arguments); try { addEditButtons(); } catch (e) { } return r; };
     } catch (e) { }
+
+    try { bkInit(); } catch (e) { }
 
     var ce = el('cancelEdit');
     if (ce) ce.addEventListener('click', function () { setTimeout(function () { endEditForm(); }, 0); });
