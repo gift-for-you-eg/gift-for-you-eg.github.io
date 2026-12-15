@@ -732,8 +732,9 @@
 .midcard small{display:block;margin-top:8px;font-size:11px;color:rgba(246,201,204,.6)}
 @media (prefers-reduced-motion:reduce){.midcard{transition:none;transform:none}}
 </style>
-<link rel="stylesheet" href="worlds.css?v=2">
-<script src="worlds.js?v=2"></script>
+<link rel="stylesheet" href="worlds.css?v=3">
+<link rel="stylesheet" href="counter-modes.css?v=1">
+<script src="worlds.js?v=3"></script>
 </head>
 <body>
 
@@ -788,6 +789,7 @@
 
   <div class="fld">
     <label for="fDay">تاريخ ووقت العداد</label>
+    <div class="cmrow" id="cmRow"><button type="button" class="cmbtn sel" data-cm="since">من يوم</button><button type="button" class="cmbtn" data-cm="left">فاضل</button><button type="button" class="cmbtn" data-cm="none">من غير عداد</button></div>
     <div class="daterow gl ic-cal">
       <select id="fDay" aria-label="اليوم"><option value="">يوم</option></select>
       <select id="fMonth" aria-label="الشهر"><option value="">شهر</option></select>
@@ -1151,8 +1153,8 @@
 <p>لأ، الهدية بتفضل مفتوحة على طول من غير تاريخ انتهاء، واللينك بيفضل شغال.</p>
 </section>
 
-<script src="app.js?v=9"></script>
-<script src="giftimg.js?v=1"></script>
+<script src="app.js?v=10"></script>
+<script src="giftimg.js?v=2"></script>
 <script src="hero0.js?v=1"></script>
 <style>
 /* letter2: tap-to-open envelope (rollback = revert this commit) */
@@ -1383,7 +1385,7 @@ if(w.classList.contains('open')) armed();
 else if(window.MutationObserver){ var mo=new MutationObserver(function(){ if(w.classList.contains('open')){ mo.disconnect(); armed(); } }); mo.observe(w,{attributes:true,attributeFilter:['class']}); }
 }catch(e){}})();
 </script>
-<script src="lines.js?v=1"></script>
+<script src="lines.js?v=2"></script>
 <script src="landing.js?v=20"></script>
 <script src="opened.js?v=1"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
