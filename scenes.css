@@ -37,8 +37,16 @@
   object-fit:cover;object-position:50% 46%;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 
+/* مع المشهد: تعتيم تحت النص + تخفيف طبقة الموسم */
+/* طبقة تعتيم خفيفة تحت نص الهيرو: بتظهر بس لما يكون فيه مشهد مختار */
+html[data-scene] .site .hero .sc-anim::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,5,9,.74) 0%,rgba(10,5,9,.5) 26%,rgba(10,5,9,.16) 52%,rgba(10,5,9,.5) 88%,rgba(10,5,9,.66) 100%)}
+/* مع المشهد: طبقة العالم/الموسم تبقى خفيفة عشان الصورة تبان */
+html[data-scene] .site .hero .bgimg.bg_hero::after{background:linear-gradient(180deg,rgba(10,5,9,.18),rgba(10,5,9,.34))!important;opacity:.55!important}
+html[data-scene] .site .hero .sc-vid{filter:saturate(1.06) contrast(1.03)}
+
 /* تقليل الحركة: مفيش حركة خالص */
 @media (prefers-reduced-motion:reduce){
-  .site .hero .sc-anim{display:none}
+  .site .hero .sc-anim circle{animation:none!important;opacity:0!important}
   .sck button{transition:none}
 }
