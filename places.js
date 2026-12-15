@@ -7,7 +7,8 @@
    ============================================================ */
 (function(){
   var MAXP=3;
-  var CSS='.plcbox{border:1px solid rgba(232,160,168,.3);border-radius:16px;padding:14px;background:rgba(255,255,255,.05)}'+
+  var CSS='.plcwrap{margin-top:14px}'+'.plcwrap>label{display:block;font-size:15px;font-weight:600;color:#f9d7c6;margin:0 2px 7px}'+
+    '.plcwrap .opt{font-size:11.5px;font-weight:400;color:rgba(246,201,204,.66)}'+'.plcbox{border:1px solid rgba(232,160,168,.3);border-radius:16px;padding:14px;background:rgba(255,255,255,.05)}'+
     '.plcrow{display:flex;gap:8px}'+
     '.plcrow input{flex:1;min-width:0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);'+
     'color:#fff3f0;font:400 14px/1.6 system-ui,Segoe UI,Tahoma,sans-serif;padding:10px 12px;direction:rtl}'+
@@ -44,7 +45,7 @@
 
   function field(){
     var f=document.createElement('div');
-    f.className='fld'; f.id='plcFld';
+    f.className='plcwrap'; f.id='plcFld';
     f.innerHTML='<label>أماكن لحظاتكم <span class="opt">(اختياري، لحد ٣)</span></label>'+
       '<div class="plcbox">'+
       '<div class="plcrow"><input type="text" id="plcQ" placeholder="اسم المكان أو المدينة" autocomplete="off">'+
@@ -114,7 +115,7 @@
     var host=anchor&&anchor.closest? anchor.closest('.fld') : null;
     if(!host||document.getElementById('plcFld')) return;
     var f=field();
-    host.parentNode.insertBefore(f, host.nextSibling);
+    host.appendChild(f);
     var go=document.getElementById('plcGo'), q=document.getElementById('plcQ');
     if(go) go.addEventListener('click',search);
     if(q) q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); search(); } });
