@@ -836,13 +836,15 @@ $('saveBtn').addEventListener('click',()=>{
   const OC=occFor((function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})());
   if(!to) return showErr(OC.toErr);
   if(!from) return showErr('اكتب اسمك.');
-  if(pw.length<4 && !(old && !pw)) return showErr('الباسورد لازم يكون من 4 لـ 6 أرقام.');
+  /* الباسورد اختياري: من 4 لـ 6 أرقام لو اتكتب، أو الخانة فاضية = هدية بتفتح على طول. */
+  if(pw.length && (pw.length<4 || pw.length>6)) return showErr('الباسورد من 4 لـ 6 أرقام، أو سيب الخانة فاضية لو مش عايز باسورد.');
+  const keepPw = !pw && editing && !!(old&&old.pwh);   /* تعديل هدية ليها باسورد وسايب الخانة فاضية = الباسورد زي ما هو */
   { const hV=$('fHint').value.trim(); if(pw && hV && hV.replace(/\D/g,'').indexOf(pw)>=0) return showErr('التلميح فيه الباسورد نفسه. خليه تلميح من غير الأرقام.'); }
   if(!date && CM_SEL!=='none') return showErr('اختار يوم وشهر وسنة العداد.');
   if(!letter.length) return showErr('اكتب الرسالة.');
   const photos=items.filter(it=>it.src||it.caption).map(it=>({src:it.src||'',caption:it.caption||'',date:it.date||''}));
   const d={
-    pwh: pw? hashPw(pw) : old.pwh, pwlen: pw? pw.length : old.pwlen,
+    pwh: pw? hashPw(pw) : (keepPw? old.pwh : ''), pwlen: pw? pw.length : (keepPw? (old.pwlen||0) : 0),
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
     startDate:(date||todayISO())+'T00:00:00', sinceLabel:$('fSince').value.trim()||OC.since,
     cm:CM_SEL||'since',
@@ -852,10 +854,15 @@ $('saveBtn').addEventListener('click',()=>{
     pal:(function(){try{return window.Worlds?Worlds.payload().pal:'';}catch(_){return '';}})(),
     fe:(function(){try{var ft=$('fFuture').value.trim(),fd=$('fFutureD').value;return (ft&&fd)?{t:ft,d:fd}:null;}catch(_){return null;}})()
   };
-  try{ if(pw) localStorage.setItem(LS_KEY+'_pw',pw); localStorage.setItem(LS_KEY,JSON.stringify(d)); }
+  const effPw = pw || (keepPw ? (localStorage.getItem(LS_KEY+'_pw')||'') : '');
+  try{
+    if(pw) localStorage.setItem(LS_KEY+'_pw',pw);
+    else if(!effPw) localStorage.removeItem(LS_KEY+'_pw');
+    localStorage.setItem(LS_KEY,JSON.stringify(d));
+  }
   catch(e){ return showErr('الصور كبيرة على الموبايل. شيل صورة أو اتنين وجرّب تاني.'); }
   history.replaceState(null,'',location.pathname);
-  try{ myGiftRecord({ id: MYG_CUR, name: to, date: date, pw: pw || localStorage.getItem(LS_KEY+'_pw') || '' }); }catch(e){}
+  try{ myGiftRecord({ id: MYG_CUR, name: to, date: date, pw: effPw }); }catch(e){}
   CFG=normalize(d); MODE='own'; SHARED=false; setupEl.classList.remove('show');
   try{ setTimeout(function(){ if(MODE==='own') refreshShare(); }, 60); }catch(e){}
   if(unlocked) startSite(); else initLock(); window.scrollTo(0,0);
@@ -984,6 +991,71 @@ function tokenDecode(t){
   if(!o||typeof o!=='object'||!o.p) throw new Error('badtoken');
   return {v:o.v||0, m:o.m||'e', k:o.k||'', o:String(o.o||''), p:(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; })};
 }
+/* ---------- اللينك الأقصر: k1_ — حزمة بايتات بدل JSON جوه base64 ----------
+   نفس المعلومة (مفتاح الهدية + مكانها) بتيجي 38 بايت بدل ~150 حرف.
+   اللينكات القديمة (h1_) بتفضل شغالة زي ما هي، والفك هنا بيقرا الجديد بس. */
+const K1_ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+const K1_TAGS=['f'];
+function pack6(s){                      /* حروف معرّف الهدية (6 بت للحرف) → بايتات */
+  s=String(s||'');
+  const out=new Uint8Array(Math.ceil(s.length*6/8));
+  let acc=0,bits=0,oi=0;
+  for(let i=0;i<s.length;i++){
+    let v=K1_ALPHA.indexOf(s[i]); if(v<0) v=0;
+    acc=((acc<<6)|v)&0xFFFFFF; bits+=6;
+    if(bits>=8){ bits-=8; out[oi++]=(acc>>bits)&255; }
+  }
+  if(bits>0) out[oi++]=(acc<<(8-bits))&255;
+  return out.slice(0,oi);
+}
+function unpack6(bytes,n){              /* بايتات → حروف المعرّف */
+  let s='',acc=0,bits=0;
+  for(let i=0;i<bytes.length;i++){
+    acc=((acc<<8)|bytes[i])&0xFFFFFF; bits+=8;
+    while(bits>=6&&s.length<n){ bits-=6; const v=(acc>>bits)&63; s+=K1_ALPHA[v<55?v:0]; }
+    if(s.length>=n) break;
+  }
+  return s;
+}
+function tokenEncodeShort(o){
+  const pairs=(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; });
+  const oid=String(o.o||'');
+  const key=b64u8(o.k);
+  if(key.length!==16) throw new Error('badkey');
+  for(let i=0;i<pairs.length;i++){ if(pairs[i][1].length!==24) throw new Error('badid'); }
+  if(oid&&oid.length!==24) throw new Error('badoid');
+  const b=new Uint8Array(2+key.length+1+pairs.length*19+(oid?18:0));
+  let i=0;
+  b[i++]=1;                              /* نسخة الصيغة */
+  b[i++]=(oid?1:0);                      /* علامات */
+  b.set(key,i); i+=key.length;
+  b[i++]=pairs.length;
+  pairs.forEach(function(pr){
+    const t=K1_TAGS.indexOf(pr[0]); b[i++]=(t<0?0:t);
+    b.set(pack6(pr[1]),i); i+=18;
+  });
+  if(oid){ b.set(pack6(oid),i); i+=18; }
+  return 'k1_'+u8b64(b.slice(0,i));
+}
+function tokenDecodeShort(t){
+  const b=b64u8(String(t||'').replace(/^k1_/,''));
+  if(b.length<4) throw new Error('badtoken');
+  let i=0;
+  if(b[i++]!==1) throw new Error('badtoken');
+  const flags=b[i++];
+  const key=b.slice(i,i+16); i+=16;
+  if(key.length!==16) throw new Error('badtoken');
+  const n=b[i++], pairs=[];
+  if(!n) throw new Error('nopairs');
+  for(let k=0;k<n;k++){
+    if(i+19>b.length) throw new Error('badtoken');
+    const tag=K1_TAGS[b[i++]]||'f';
+    pairs.push([tag,unpack6(b.slice(i,i+18),24)]); i+=18;
+  }
+  let oid='';
+  if(flags&1){ oid=unpack6(b.slice(i,i+18),24); }
+  return {v:4, m:'e', k:u8b64(key), o:oid, p:pairs};
+}
 
 function tiny(src,M,q){
   return new Promise(res=>{ if(!src) return res('');
@@ -1020,7 +1092,9 @@ async function shortLink(withPh){
   const gid=String((pairs[0]&&pairs[0][1])||'');
   const oid=(gid&&!__IS_TEST)?openIdFor(gid):'';
   try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
-  const tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid});
+  let tok;
+  try{ tok=tokenEncodeShort({k:sealed.key,p:pairs,o:oid}); }
+  catch(e){ tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid}); }
   return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
 }
 
@@ -1031,6 +1105,9 @@ async function refreshShare(){
   const pwEl=$('pwVal'), cpw=$('copyPwBtn');
   if(pwEl) pwEl.textContent=pw||'••••';
   if(cpw) cpw.style.display=pw?'':'none';
+  /* هدية من غير باسورد: نخفي خانة الباسورد ورسالته وملاحظة «ابعته لوحده» */
+  const sm=$('shareModal');
+  if(sm) sm.classList.toggle('nopw',!pw);
   inp.value=''; setShareOk(false); $('shareRetry').style.display='none'; info.textContent='بنجهز اللينك…';
   try{
     const r=await shortLink(withPh);
@@ -1206,7 +1283,8 @@ $('copyPwBtn').addEventListener('click',function(){
 });
 $('copyLinkMsg').addEventListener('click',function(){
   var u=giftUrl(); if(!u){ flash(this,'استنى اللينك يجهز'); return; }
-  var m='عملتلك هدية صغيرة على النت ❤️\nافتحها من هنا:\n'+u+'\n\n(الباسورد هبعتهولك في رسالة لوحدها)';
+  var m='عملتلك هدية صغيرة على النت ❤️\nافتحها من هنا:\n'+u;
+  if(pwNow()) m+='\n\n(الباسورد هبعتهولك في رسالة لوحدها)';
   copyText(m).then(function(){ flash($('copyLinkMsg'),'اتنسخت ✓'); }).catch(function(){ flash($('copyLinkMsg'),'جرّب تاني'); });
 });
 $('copyPwMsg').addEventListener('click',function(){
@@ -1269,7 +1347,7 @@ async function loadToken(t){
 
 function payloadish(c){
   c=String(c||'');
-  return /^h1_/.test(c)||/^(e|g)\./.test(c)||/^[A-Za-z0-9+/=_-]{40,}$/.test(c);
+  return /^h1_/.test(c)||/^k1_/.test(c)||/^(e|g)\./.test(c)||/^[A-Za-z0-9+/=_-]{40,}$/.test(c);
 }
 function payloadCandidates(){
   const seen={}, out=[];
@@ -1285,6 +1363,8 @@ function payloadCandidates(){
   let m;
   const reTok=/h1_([A-Za-z0-9_-]{8,})/g;
   while((m=reTok.exec(href))) add('h1_'+m[1]);
+  const reTok2=/k1_([A-Za-z0-9_-]{8,})/g;
+  while((m=reTok2.exec(href))) add('k1_'+m[1]);
   const reShort=/[?&#](?:s|t)(?:=|%3D)((?:e|g)\.[A-Za-z0-9._-]{4,})/i;
   if((m=reShort.exec(href))) add(m[1]);
   const reEncShort=/%23(?:s|t)(?:=|%3D)((?:e|g)\.[A-Za-z0-9._-]{4,})/i;
@@ -1297,6 +1377,7 @@ async function resolveCandidate(cand){
   c=c.replace(/^#+/,'').split('&')[0].split('?')[0];
   c=c.replace(/[)\].,;:'"»]+$/,'');
   if(/^h1_/.test(c)){ LASTTOK=tokenDecode(c); return await loadToken(LASTTOK); }
+  if(/^k1_/.test(c)){ LASTTOK=tokenDecodeShort(c); return await loadToken(LASTTOK); }
   if(/^(e|g)\./.test(c)) throw new Error('oldlink');
   if(/^[A-Za-z0-9+/=_-]{40,}$/.test(c)){
     throw new Error('oldlink');
@@ -1328,9 +1409,17 @@ function loadFail(kind){
           CFG=normalize(d); SHARED=true; MODE='shared';
           try{ if(window.Worlds&&CFG.w) Worlds.set(CFG.w, CFG.pal||''); }catch(_){}
           try{ GIFTKEY=(LASTTOK&&LASTTOK.k)||''; GIFTLINK=String(location.href||'').split('#')[0]; }catch(_){}
+          try{ window.__hbOid=String((LASTTOK&&LASTTOK.o)||''); }catch(_){}
           try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(d.th||''); }catch(_){}
           hideLoad();
           if(giftWasUnlocked()){ unlock(); return; }
+          if(!CFG.pwh){
+            /* هدية من غير باسورد: بتفتح على طول. بنستنى لحظة عشان باقي الملفات
+               (ومعاها علامة «اتفتحت») تكون اتحملت قبل الفتح. */
+            var go=function(){ setTimeout(function(){ try{ unlock(); }catch(e){} }, 30); };
+            if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+            return;
+          }
           initLock(); return;
         }
       }catch(e){ err=e; }
