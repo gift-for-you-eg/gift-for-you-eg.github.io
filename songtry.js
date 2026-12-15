@@ -7,7 +7,8 @@
 (function(){
   var player=null, apiP=null, hostId='stHost';
 
-  var CSS='.stbox{margin-top:10px}'+
+  var CSS='.stwrap{margin-top:16px}'+'.stwrap>label{display:block;font-size:15px;font-weight:600;color:#f9d7c6;margin:0 2px 7px}'+
+    '.stwrap .opt{font-size:11.5px;font-weight:400;color:rgba(246,201,204,.66)}'+'.stbox{margin-top:10px}'+
     '.strow{display:flex;gap:8px;flex-wrap:wrap}'+
     '.strow button{font:700 13.5px/1.2 system-ui,Segoe UI,Tahoma,sans-serif;border:1px solid rgba(232,160,168,.5);'+
     'border-radius:12px;background:rgba(232,160,168,.16);color:#fff3f0;padding:10px 14px;cursor:pointer}'+
@@ -45,7 +46,7 @@
 
   function field(){
     var f=document.createElement('div');
-    f.className='fld'; f.id='stFld';
+    f.className='stwrap'; f.id='stFld';
     f.innerHTML='<label>جرّب الأغنية واختار بدايتها <span class="opt">(اختياري)</span></label>'+
       '<div class="stbox"><div class="strow">'+
       '<button type="button" class="prim" id="stTry">▶ جرّب الأغنية</button>'+
@@ -69,7 +70,7 @@
     var host=anchor&&anchor.closest? anchor.closest('.fld') : null;
     if(!host||document.getElementById('stFld')) return;
     var f=field();
-    host.parentNode.insertBefore(f, host.nextSibling);
+    host.appendChild(f);
     var tryB=document.getElementById('stTry'), pickB=document.getElementById('stPick'),
         clrB=document.getElementById('stClear'), frame=document.getElementById('stFrame');
     var startVal=String((document.getElementById('fStart')||{}).value||'').trim();
