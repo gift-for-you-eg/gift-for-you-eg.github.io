@@ -894,7 +894,7 @@ const OPEN_MAP=(function(){ const m={}; for(let i=0;i<OPEN_ALPHA.length;i++) m[O
 function openIdFor(id){ id=String(id||''); let s=''; for(let i=0;i<id.length;i++){ const ch=OPEN_MAP[id[i]]; s+=ch||OPEN_ALPHA[(i*7+11)%OPEN_ALPHA.length]; } return s; }
 function fsId(){ const a=new Uint8Array(24); crypto.getRandomValues(a); const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<a.length;i++) s+=c[a[i]%c.length]; return s; }
 const STORES=[
-  { tag:'f', max:620000,
+  { tag:'f', max:190000,
     put:async t=>{
       const id=fsId();
       const r=await fetch(FS_BASE+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:t}}})});
@@ -906,7 +906,8 @@ const STORES=[
       try{ const j=JSON.parse(t); return (j&&j.fields&&j.fields.t&&j.fields.t.stringValue)||''; }catch(e){ return ''; }
     } }
 ];
-let SHORT_MAX=620000;   // سقف حجم الهدية المشفرة (حروف) — مستند Firestore بيقبل لحد ~1,048,487 بايت، فـ620 ألف مساحة آمنة لـ10 صور + صوت
+let SHORT_MAX=190000;   // سقف حجم الهدية المشفرة — قواعد Firestore بترفض t.size() >= 200000
+const HARD_CAP=190000;  // أقصى سقف مسموح، أي سكربت تاني ميرفعوش
 
 function u8b64(b){ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64u8(t){ t=String(t||'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const bin=atob(t); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
@@ -1075,27 +1076,42 @@ async function payloadFor(withPh,M,q){
 const PHOTO_STEPS=[[640,.6],[600,.58],[560,.56],[520,.54],[480,.52],[440,.5],[400,.46],[360,.44],[320,.4],[280,.38],[240,.5],[200,.42],[170,.35]];
 
 async function shortLink(withPh){
-  let sealed=null, lastErr=null;
-  for(let i=0;i<PHOTO_STEPS.length;i++){
-    const d=await payloadFor(withPh,PHOTO_STEPS[i][0],PHOTO_STEPS[i][1]);
-    sealed=await sealPayload(d);
-    if(sealed.body.length<=SHORT_MAX) break;
+  let sealed=null, lastErr=null, startStep=0;
+  const cap=Math.min(SHORT_MAX,HARD_CAP);
+  for(let attempt=0; attempt<3; attempt++){
+    let fits=false;
+    for(let i=startStep;i<PHOTO_STEPS.length;i++){
+      const d=await payloadFor(withPh,PHOTO_STEPS[i][0],PHOTO_STEPS[i][1]);
+      sealed=await sealPayload(d);
+      startStep=i;
+      if(sealed.body.length<=cap){ fits=true; break; }
+    }
+    if(!fits){ const e=new Error('toobig'); e.size=true; throw e; }
+    const pairs=[];
+    lastErr=null;
+    for(let i=0;i<STORES.length;i++){
+      const st=STORES[i];
+      if(sealed.body.length>st.max) continue;
+      try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
+    }
+    if(pairs.length){
+      if(!__IS_TEST && !window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
+      const gid=String((pairs[0]&&pairs[0][1])||'');
+      const oid=(gid&&!__IS_TEST)?openIdFor(gid):'';
+      try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
+      let tok;
+      try{ tok=tokenEncodeShort({k:sealed.key,p:pairs,o:oid}); }
+      catch(e){ tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid}); }
+      return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
+    }
+    const msg=String((lastErr&&lastErr.message)||'');
+    if(!/fs40[0-9]/.test(msg)) break;
+    startStep++;
+    if(startStep>=PHOTO_STEPS.length) break;
   }
-  const pairs=[];
-  for(let i=0;i<STORES.length;i++){
-    const st=STORES[i];
-    if(sealed.body.length>st.max) continue;
-    try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
-  }
-  if(!pairs.length) throw (lastErr||new Error('nostore'));
-  if(!__IS_TEST && !window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
-  const gid=String((pairs[0]&&pairs[0][1])||'');
-  const oid=(gid&&!__IS_TEST)?openIdFor(gid):'';
-  try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
-  let tok;
-  try{ tok=tokenEncodeShort({k:sealed.key,p:pairs,o:oid}); }
-  catch(e){ tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid}); }
-  return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
+  const err=lastErr||new Error('nostore');
+  if(/fs40[0-9]/.test(String(err.message||''))) err.size=true;
+  throw err;
 }
 
 let shareSeq=0;
@@ -1105,21 +1121,24 @@ async function refreshShare(){
   const pwEl=$('pwVal'), cpw=$('copyPwBtn');
   if(pwEl) pwEl.textContent=pw||'••••';
   if(cpw) cpw.style.display=pw?'':'none';
-  /* هدية من غير باسورد: نخفي خانة الباسورد ورسالته وملاحظة «ابعته لوحده» */
   const sm=$('shareModal');
   if(sm) sm.classList.toggle('nopw',!pw);
   inp.value=''; setShareOk(false); $('shareRetry').style.display='none'; info.textContent='بنجهز اللينك…';
   try{
     const r=await shortLink(withPh);
-    if(seq!==shareSeq) return;
+    if(seq!==shareSeq) return false;
     inp.value=r.url; setShareOk(true); try{ var rb=$('remindBox'); if(rb&&!rb.hasAttribute('hidden')) paintRemind(); }catch(_){}
     try{ if(MODE==='own'){ if(!MYG_CUR) myGiftRecord({ name: (CFG&&CFG.herName)||'', date: String((CFG&&CFG.startDate)||'').slice(0,10), pw: pwNow() }); myGiftRecord({ id: MYG_CUR, link: r.url }); } }catch(_){}
     info.textContent='لينك قصير للواتساب • طوله '+r.url.length+' حرف';
+    return true;
   }catch(e){
-    if(seq!==shareSeq) return;
+    if(seq!==shareSeq) return false;
     inp.value=''; setShareOk(false);
-    info.textContent='مش قادرين نجهز اللينك دلوقتي. اتأكد من النت وجرّب تاني.';
+    info.textContent=(e&&e.size)
+      ? 'الهدية كبيرة على التخزين. قلّل عدد الصور أو جرّب صور أصغر.'
+      : 'مش عارفين نحفظ الهدية دلوقتي. جرّب تاني بعد شوية.';
     $('shareRetry').style.display='block';
+    return false;
   }
 }
 function setShareOk(ok){
@@ -1129,9 +1148,23 @@ function setShareOk(ok){
 }
 $('shareRetry').addEventListener('click',refreshShare);
 $('withPhotos').addEventListener('change',refreshShare);
-$('shareBtn').addEventListener('click',()=>{
-  $('shareModal').classList.add('show'); refreshShare();
-  if(navigator.share) $('nativeShare').style.display='block';
+function shareToast(msg){
+  let t=document.getElementById('shareToast');
+  if(!t){
+    t=document.createElement('div'); t.id='shareToast';
+    t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:92vw;background:#3a2140;color:#fff;border:1px solid rgba(255,190,150,.55);border-radius:14px;padding:12px 16px;font:600 14px/1.7 system-ui,Segoe UI,Tahoma,sans-serif;z-index:99999;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);direction:rtl';
+    document.body.appendChild(t);
+  }
+  t.textContent=msg||''; t.style.display='block';
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display='none'; },7000);
+}
+$('shareBtn').addEventListener('click',async ()=>{
+  const b=$('shareBtn'); if(b.dataset.busy) return;
+  b.dataset.busy='1'; const oldTxt=b.textContent; b.textContent='بنجهز اللينك…';
+  const ok=await refreshShare();
+  b.dataset.busy=''; b.textContent=oldTxt;
+  if(ok){ $('shareModal').classList.add('show'); if(navigator.share) $('nativeShare').style.display='block'; }
+  else { shareToast($('shareInfo').textContent); }
 });
 $('nativeShare').addEventListener('click',()=>{ navigator.share({title:'باسورد الحب',url:$('shareUrl').value}).catch(()=>{}); });
 $('copyBtn').addEventListener('click',async()=>{
