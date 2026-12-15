@@ -7,7 +7,7 @@
   try {
     var SC = {
       valentine: [
-        { id: 'love-1', name: 'شرر وحب', kind: 'sparks', img: 'sc-love-1.webp',
+        { id: 'love-1', name: 'لمسة إيد', kind: 'motes', img: 'sc-love-1.webp',
           video: { webm: 'sc-love-1.webm', mp4: 'sc-love-1.mp4' } },
         { id: 'love-2', name: 'ورد أحمر', kind: 'petals', img: 'sc-love-2.webp' },
         { id: 'love-3', name: 'عشاء وشمعة', kind: 'haze', img: 'sc-love-3.webp' }
