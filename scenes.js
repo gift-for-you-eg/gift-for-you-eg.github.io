@@ -13,8 +13,8 @@
         { id: 'love-3', name: 'عشاء وشمعة', kind: 'haze', img: 'sc-love-3.webp' }
       ],
       mother: [
-        { id: 'mom-1', name: 'حضن دافي', kind: 'motes', img: 'sc-mom-1.webp' },
-        { id: 'mom-2', name: 'إيد في إيد', kind: 'twinkle', img: 'sc-mom-2.webp' },
+        { id: 'mom-1', name: 'فوانيس السما', kind: 'fireflies', img: 'sc-mom-1.webp' },
+        { id: 'mom-2', name: 'وردة حمرا', kind: 'petals', img: 'sc-mom-2.webp' },
         { id: 'mom-3', name: 'غروب في الحقل', kind: 'fireflies', img: 'sc-mom-3.webp' }
       ]
     };
