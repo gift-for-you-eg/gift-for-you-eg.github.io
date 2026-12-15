@@ -53,7 +53,7 @@
       '<button type="button" id="plcGo">دوّر</button></div>'+
       '<div class="plres" id="plcRes"></div>'+
       '<div class="plchips" id="plcChips"></div>'+
-      '<p class="plnote" id="plcNote">بنبحث من خريطة OpenStreetMap. لو مضفتش مكان، مفيش خريطة بتظهر في الهدية.</p>'+
+      '<p class="plnote" id="plcNote">لو مضفتش مكان، مفيش خريطة بتظهر في الهدية.</p>'+
       '<p class="plcpriv">يفضّل اسم مكان عام (مدينة أو كافيه)، مش عنوان بيتك. البحث بيتبعت لخريطة OpenStreetMap.</p>'+
       '</div>';
     return f;
