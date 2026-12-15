@@ -865,7 +865,7 @@ $('saveBtn').addEventListener('click',()=>{
   try{ myGiftRecord({ id: MYG_CUR, name: to, date: date, pw: effPw }); }catch(e){}
   CFG=normalize(d); MODE='own'; SHARED=false; setupEl.classList.remove('show');
   try{ setTimeout(function(){ if(MODE==='own') refreshShare(); }, 60); }catch(e){}
-  if(unlocked) startSite(); else initLock(); window.scrollTo(0,0);
+  if(unlocked) startSite(); else if(!CFG.pwh) unlock(); else initLock(); window.scrollTo(0,0);  /* هدية من غير باسورد: تفتح على طول زي اللينك المنشور */
 });
 $('cancelEdit').addEventListener('click',()=>{ setupEl.classList.remove('show'); window.scrollTo(0,0); });
 
