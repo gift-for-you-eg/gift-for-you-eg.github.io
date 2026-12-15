@@ -775,11 +775,11 @@
     <use href="#heartShape" x="86" y="58" width="9" height="8" fill="#e8a0a8" opacity=".9"/>
   </svg>
   <h1>باسورد الحب</h1>
-  <p class="leadline">هدية رومانسية بلينك وباسورد من الموبايل</p>
+  <p class="leadline" id="leadline">هدية رومانسية بلينك وباسورد من الموبايل</p>
   <div class="divider"><i></i><svg class="hrt"><use href="#heartShape"/></svg><i></i></div>
 
   <div class="fld">
-    <label for="fTo">اسم الشخص</label>
+    <label for="fTo" id="lblTo">اسم الشخص</label>
     <div class="gl ic-user"><input type="text" id="fTo" maxlength="30" placeholder="مثلا: سارة" autocomplete="off"></div>
   </div>
   <div class="fld">
@@ -799,7 +799,7 @@
   </div>
 
   <div class="fld">
-    <label for="fLetter">رسالتك</label>
+    <label for="fLetter" id="lblLetter">رسالتك</label>
     <div class="gl ic-pen big"><textarea id="fLetter" placeholder="اكتب رسالتك بكلامك إنت. مثال:&#10;من أول يوم عرفتك فيه والدنيا بقت أحلى..."></textarea></div>
     <p class="note">كل سطر بيطلع فقرة.</p>
     <div class="starters" id="starters">
@@ -814,9 +814,9 @@
   </div>
 
   <div class="fld">
-    <label for="fSurprise">رسالة المفاجأة <span class="opt">(بتظهر لما تدوس على القلب)</span></label>
+    <label for="fSurprise"><span id="lblSurprise">رسالة المفاجأة</span> <span class="opt">(بتظهر لما تدوس على القلب)</span></label>
     <div class="gl ic-heart"><input type="text" id="fSurprise" maxlength="90" placeholder="بحبك يا أغلى من عمري" autocomplete="off"></div>
-    <p class="note">القلب الكبير في آخر الصفحة، لما حبيبك يدوس عليه بتظهر الجملة دي.</p>
+    <p class="note" id="surpriseNote">القلب الكبير في آخر الصفحة، لما حبيبك يدوس عليه بتظهر الجملة دي.</p>
   </div>
 
   <details class="more" id="futureBox">
@@ -831,7 +831,7 @@
   </details>
 
   <div class="fld">
-    <label>صور الذكريات <span class="opt">(اختياري، لحد 6. الأولى هتظهر كبيرة)</span></label>
+    <label><span id="lblPhotos">صور الذكريات</span> <span class="opt">(اختياري، لحد 6. الأولى هتظهر كبيرة)</span></label>
     <div class="pslots" id="pslots"></div>
     <p class="note">الصور بتصغر تلقائي. استخدم الأسهم لترتيب الصور. من غير صور بيظهر قلب مكانها.</p>
   </div>
@@ -1051,8 +1051,8 @@
 
   <section class="songsec" id="songsec">
     <div class="sec-title reveal">
-      <h2>أغنيتنا</h2>
-      <p>شغّل اللحن واسمعها وإنت بتقرا</p>
+      <h2 id="songTitle">أغنيتنا</h2>
+      <p id="songSub">شغّل اللحن واسمعها وإنت بتقرا</p>
     </div>
     <div class="vwrap reveal">
       <svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true">
@@ -1153,7 +1153,7 @@
 <p>لأ، الهدية بتفضل مفتوحة على طول من غير تاريخ انتهاء، واللينك بيفضل شغال.</p>
 </section>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script src="giftimg.js?v=2"></script>
 <script src="hero0.js?v=1"></script>
 <style>
@@ -1385,7 +1385,7 @@ if(w.classList.contains('open')) armed();
 else if(window.MutationObserver){ var mo=new MutationObserver(function(){ if(w.classList.contains('open')){ mo.disconnect(); armed(); } }); mo.observe(w,{attributes:true,attributeFilter:['class']}); }
 }catch(e){}})();
 </script>
-<script src="lines.js?v=2"></script>
+<script src="lines.js?v=3"></script>
 <script src="landing.js?v=20"></script>
 <script src="opened.js?v=1"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
