@@ -12,14 +12,37 @@
   /* علامة «اتفتحت» بتتكتب مرة واحدة، ومعرّفها مشتق من معرّف الهدية نفسها،
      فمفيش تكرار ولا عدّاد مزيف: المحاولة التانية بترجع «موجودة» ومش بتغير حاجة. */
   function oidFromUrl(){
-    var m=/h1_([A-Za-z0-9_-]{8,})/.exec(String(location.href||''));
-    if(!m) return '';
-    try{
-      var t=m[1].replace(/-/g,'+').replace(/_/g,'/');
-      while(t.length%4) t+='=';
-      var o=JSON.parse(decodeURIComponent(escape(atob(t))));
-      return String((o&&o.o)||'');
-    }catch(e){ return ''; }
+    try{ if(window.__hbOid) return String(window.__hbOid); }catch(e){}
+    var href=String(location.href||'');
+    var m=/h1_([A-Za-z0-9_-]{8,})/.exec(href);
+    if(m){
+      try{
+        var t=m[1].replace(/-/g,'+').replace(/_/g,'/');
+        while(t.length%4) t+='=';
+        var o=JSON.parse(decodeURIComponent(escape(atob(t))));
+        return String((o&&o.o)||'');
+      }catch(e){}
+    }
+    /* اللينك الجديد k1_: معرّف الهدية محزوم في بايتات */
+    var k=/k1_([A-Za-z0-9_-]{8,})/.exec(href);
+    if(k){
+      try{
+        var s=k[1].replace(/-/g,'+').replace(/_/g,'/');
+        while(s.length%4) s+='=';
+        var bin=atob(s), b=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
+        if(b[1]&1){
+          var A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+          var n=b[18], off=19+n*19, oid='', acc=0, bits=0;
+          for(var j=off;j<off+18&&j<b.length;j++){
+            acc=((acc<<8)|b[j])&0xFFFFFF; bits+=8;
+            while(bits>=6&&oid.length<24){ bits-=6; var v=(acc>>bits)&63; oid+=A[v<55?v:0]; }
+          }
+          return oid;
+        }
+      }catch(e){}
+    }
+    return '';
   }
 
   function fmt(iso){
@@ -74,13 +97,15 @@
 
   /* ---------- ناحية اللي بيفتح الهدية ---------- */
   var shareOid=oidFromUrl();
-  if(shareOid){
-    var prev=window.unlock;
-    if(typeof prev==='function'){
-      window.unlock=function(){ try{ prev.apply(this,arguments); }catch(e){} markOpened(shareOid); };
-    }else{
-      markOpened(shareOid);
-    }
+  var prevUnlock=window.unlock;
+  if(typeof prevUnlock==='function'){
+    window.unlock=function(){
+      try{ prevUnlock.apply(this,arguments); }catch(e){}
+      var o=shareOid||oidFromUrl();
+      if(o) markOpened(o);
+    };
+  }else if(shareOid){
+    markOpened(shareOid);
   }
 
   /* ---------- ناحية صاحب الهدية: شاشة «هديتك جاهزة» ---------- */
