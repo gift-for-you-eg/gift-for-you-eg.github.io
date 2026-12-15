@@ -439,39 +439,31 @@ function playingTip(){
 function spCard(){
   const url=String((CFG&&CFG.sp)||''); if(!url) return;
   if(document.getElementById('spSec')) return;
-  let src='';
+  let host='', emb='';
   try{ const u=new URL(url);
-    if(/(^|\.)spotify\.com$/.test(u.hostname)) src='https://open.spotify.com/embed'+u.pathname;
-    else if(/(^|\.)music\.apple\.com$/.test(u.hostname)) src='https://embed.music.apple.com'+u.pathname+u.search;
+    if(/(^|\.)spotify\.com$/.test(u.hostname)){ host='سبوتيفاي'; emb='https://open.spotify.com/embed'+u.pathname; }
+    else if(/(^|\.)music\.apple\.com$/.test(u.hostname)){ host='أبل ميوزك'; emb='https://embed.music.apple.com'+u.pathname+u.search; }
   }catch(e){ return; }
-  if(!src) return;
+  if(!host) return;
   try{
     const st=document.createElement('style');
     st.textContent='.spsec{margin:6px 16px 24px;padding:0}.spsec .sp-t{text-align:center;font:800 17px/1.5 system-ui,Segoe UI,Tahoma,sans-serif;color:#fff3f0;margin:0 0 4px}'+
       '.spsec .sp-s{text-align:center;font-size:12px;color:rgba(255,243,240,.62);margin:0 0 12px}'+
       '.spcard{border:1px solid rgba(232,160,168,.34);border-radius:18px;padding:16px;background:rgba(0,0,0,.26);text-align:center}'+
-      '.spcard .sp-play{font:800 15px/1.2 system-ui,Segoe UI,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 20px;'+
-      'background:linear-gradient(180deg,#f0a0aa,#d4707f);color:#2a1020;cursor:pointer}'+
+      '.spcard .sp-open{display:inline-block;text-decoration:none;font:800 15px/1.2 system-ui,Segoe UI,Tahoma,sans-serif;border-radius:14px;padding:13px 20px;'+
+      'background:linear-gradient(180deg,#f0a0aa,#d4707f);color:#2a1020}'+
       '.spcard .sp-note{display:block;margin-top:9px;font-size:11px;color:rgba(255,243,240,.55);line-height:1.8}';
     document.head.appendChild(st);
   }catch(e){}
   const sec=document.createElement('section');
   sec.className='spsec'; sec.id='spSec';
-  sec.innerHTML='<h2 class="sp-t">الأغنية</h2><p class="sp-s">دوس تشغيل</p>'+
-    '<div class="spcard" id="spCard"><button type="button" class="sp-play" id="spPlay">▶ شغّل الأغنية</button>'+
-    '<span class="sp-note">على سبوتيفاي وأبل ميوزك اللي مش مشترك بيسمع ٣٠ ثانية بس.</span></div>';
+  sec.innerHTML='<h2 class="sp-t">الأغنية</h2><p class="sp-s">'+host+'</p>'+
+    '<div class="spcard" id="spCard">'+
+    '<a class="sp-open" id="spOpen" href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">افتح الأغنية على '+host+'</a>'+
+    '<span class="sp-note">اللي مش مشترك على '+host+' بيسمع ٣٠ ثانية بس.</span></div>';
   const anchor=document.querySelector('.songsec')||document.querySelector('.gallery');
   if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(sec,anchor.nextSibling); else document.body.appendChild(sec);
-  const b=document.getElementById('spPlay');
-  if(b) b.addEventListener('click',function(){
-    const card=document.getElementById('spCard'); if(!card) return;
-    const f=document.createElement('iframe');
-    f.src=src; f.width='100%'; f.height=/(^|\.)music\.apple\.com/.test(src)?'175':'352';
-    f.style.cssText='border:0;border-radius:14px;display:block';
-    f.loading='lazy'; f.title='الأغنية';
-    f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-    card.innerHTML=''; card.style.padding='0'; card.style.border='0'; card.style.background='transparent'; card.appendChild(f);
-  });
+  window.__spEmb=emb;
 }
 function setupMusic(){
   if(CFG.song){ audio.src=CFG.song; }
