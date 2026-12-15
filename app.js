@@ -939,6 +939,17 @@ async function openPayload(keyStr, text){
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+/* ---------- تشفير بايتات الفيديو بنفس مفتاح الهدية ---------- */
+async function sealBytesWithKey(bytes,keyStr){
+  if(!(window.crypto&&crypto.subtle)) throw new Error('nocrypto');
+  const key=await crypto.subtle.importKey('raw',b64u8(keyStr),{name:'AES-GCM'},false,['encrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,bytes));
+  const all=new Uint8Array(iv.length+ct.length); all.set(iv,0); all.set(ct,iv.length);
+  return 'v1:'+u8b64(all);
+}
+const VIDEO_MAX=180000;   /* سقف مستند الفيديو: تحت 199,999 بهامش */
+
 /* ---------- قراءة من المخازن: بالتوازي، وبأول نسخة سليمة ---------- */
 async function fetchText(url,opts,ms){
   const o=Object.assign({},opts||{});
@@ -1024,14 +1035,16 @@ function unpack6(bytes,n){              /* بايتات → حروف المعر�
 function tokenEncodeShort(o){
   const pairs=(o.p||[]).map(function(x){ return [String(x[0]),String(x[1])]; });
   const oid=String(o.o||'');
+  const vid=String(o.vid||'');
   const key=b64u8(o.k);
   if(key.length!==16) throw new Error('badkey');
   for(let i=0;i<pairs.length;i++){ if(pairs[i][1].length!==24) throw new Error('badid'); }
   if(oid&&oid.length!==24) throw new Error('badoid');
-  const b=new Uint8Array(2+key.length+1+pairs.length*19+(oid?18:0));
+  if(vid&&vid.length!==24) throw new Error('badvid');
+  const b=new Uint8Array(2+key.length+1+pairs.length*19+(oid?18:0)+(vid?18:0));
   let i=0;
   b[i++]=1;                              /* نسخة الصيغة */
-  b[i++]=(oid?1:0);                      /* علامات */
+  b[i++]=((oid?1:0)|(vid?2:0));          /* علامات: ١ = معرّف الهدية، ٢ = معرّف الفيديو */
   b.set(key,i); i+=key.length;
   b[i++]=pairs.length;
   pairs.forEach(function(pr){
@@ -1039,6 +1052,7 @@ function tokenEncodeShort(o){
     b.set(pack6(pr[1]),i); i+=18;
   });
   if(oid){ b.set(pack6(oid),i); i+=18; }
+  if(vid){ b.set(pack6(vid),i); i+=18; }
   return 'k1_'+u8b64(b.slice(0,i));
 }
 function tokenDecodeShort(t){
@@ -1056,9 +1070,10 @@ function tokenDecodeShort(t){
     const tag=K1_TAGS[b[i++]]||'f';
     pairs.push([tag,unpack6(b.slice(i,i+18),24)]); i+=18;
   }
-  let oid='';
-  if(flags&1){ oid=unpack6(b.slice(i,i+18),24); }
-  return {v:4, m:'e', k:u8b64(key), o:oid, p:pairs};
+  let oid='', vid='';
+  if(flags&1){ oid=unpack6(b.slice(i,i+18),24); i+=18; }
+  if(flags&2){ vid=unpack6(b.slice(i,i+18),24); }
+  return {v:4, m:'e', k:u8b64(key), o:oid, p:pairs, vid:vid};
 }
 
 function tiny(src,M,q){
@@ -1098,14 +1113,28 @@ async function shortLink(withPh){
       try{ pairs.push([st.tag, await st.put(sealed.body)]); }catch(e){ lastErr=e; }
     }
     if(pairs.length){
+      let vid='';
+      window.__vidErr='';
+      let vbytes=null;
+      try{ vbytes=(window.GVideo&&GVideo.bytesForSeal)? await GVideo.bytesForSeal() : null; }catch(e){ vbytes=null; }
+      if(vbytes){
+        try{
+          const vtext=await sealBytesWithKey(vbytes,sealed.key);
+          if(vtext.length>VIDEO_MAX) throw new Error('vbig');
+          const vidId=fsId();
+          const vr=await fetch(FS_BASE+'?documentId='+vidId,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:vtext}}})});
+          if(!vr.ok) throw new Error('fs'+vr.status);
+          vid=vidId;
+        }catch(e){ window.__vidErr=String((e&&e.message)||'v'); }
+      }
       if(!__IS_TEST && !window.__gcounted){ window.__gcounted=1; try{ fetch('https://firestore.googleapis.com/v1/projects/hekayet-hobna/databases/(default)/documents:commit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({writes:[{transform:{document:'projects/hekayet-hobna/databases/(default)/documents/gstat/count',fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})}).catch(function(){}); }catch(e){} }
       const gid=String((pairs[0]&&pairs[0][1])||'');
       const oid=(gid&&!__IS_TEST)?openIdFor(gid):'';
       try{ if(oid){ localStorage.setItem(LS_KEY+'_oid',oid); localStorage.setItem(LS_KEY+'_oidname',(CFG&&CFG.herName)||''); localStorage.setItem(LS_KEY+'_oidat',String(Date.now())); } }catch(e){}
       let tok;
-      try{ tok=tokenEncodeShort({k:sealed.key,p:pairs,o:oid}); }
-      catch(e){ tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid}); }
-      return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length};
+      try{ tok=tokenEncodeShort({k:sealed.key,p:pairs,o:oid,vid:vid}); }
+      catch(e){ tok=tokenEncode({v:4,m:'e',k:sealed.key,p:pairs,o:oid,vid:vid}); }
+      return {url:shareBase()+'?s='+tok, size:sealed.body.length, stores:pairs.length, vid:vid};
     }
     const msg=String((lastErr&&lastErr.message)||'');
     if(!/fs40[0-9]/.test(msg)) break;
@@ -1133,6 +1162,15 @@ async function refreshShare(){
     inp.value=r.url; setShareOk(true); try{ var rb=$('remindBox'); if(rb&&!rb.hasAttribute('hidden')) paintRemind(); }catch(_){}
     try{ if(MODE==='own'){ if(!MYG_CUR) myGiftRecord({ name: (CFG&&CFG.herName)||'', date: String((CFG&&CFG.startDate)||'').slice(0,10), pw: pwNow() }); myGiftRecord({ id: MYG_CUR, link: r.url }); } }catch(_){}
     info.textContent='لينك قصير للواتساب • طوله '+r.url.length+' حرف';
+    try{
+      var vw=document.getElementById('vidWarn');
+      if(!vw){ vw=document.createElement('p'); vw.id='vidWarn';
+        vw.style.cssText='margin:8px 0 0;font-size:12px;line-height:1.9;color:#ffc9a8;text-align:center';
+        (sm||document.body).appendChild(vw); }
+      var vLost=(window.GVideo&&GVideo.has&&GVideo.has()&&!r.vid);
+      vw.textContent=vLost?('الفيديو مش اتحفظ مع الهدية'+(window.__vidErr?(' ('+window.__vidErr+')'):'')+'. جرّب تاني أو كمّل من غيره.'):'';
+      vw.style.display=vw.textContent?'block':'none';
+    }catch(_){}
     return true;
   }catch(e){
     if(seq!==shareSeq) return false;
