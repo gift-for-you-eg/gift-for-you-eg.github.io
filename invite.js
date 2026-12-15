@@ -19,9 +19,18 @@
     try{ if(window.FolToken) return window.FolToken(href); }catch(e){}
     return null;
   }
+  /* معرّف مشتق خاص بالدعوة. مش بنستخدم FolDerive بتاع follow.js لأن عنده
+     نفس المساحة للفتحات ('o')، فأي نوع تاني كان هيتصادم معاها. هنا الصيغة
+     مختلفة (قلب الحروف + خطوات مختلفة) فمستحيل تقريبًا تتقاطع مع 'o' أو 'r'. */
+  var AB='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
   function derive(gid,kind,k){
-    try{ if(window.FolDerive) return window.FolDerive(gid,kind,k); }catch(e){}
-    return '';
+    gid=String(gid||''); if(!gid) return '';
+    var b=(kind==='v')?3:19, step=(kind==='v')?23:29, out='';
+    for(var i=0;i<24;i++){
+      var idx=AB.indexOf(gid.charAt(23-i)); if(idx<0) idx=0;
+      out+=AB[((idx+b+k*step+i*5)%AB.length+AB.length)%AB.length];
+    }
+    return out;
   }
 
   /* ---------- ستايل: أهدى من كارت الردّ، مفيش زرار لامع ---------- */
