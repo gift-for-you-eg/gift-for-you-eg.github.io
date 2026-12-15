@@ -4,7 +4,7 @@
    The three files that carry the artwork (hero0.js, hero.js, memimg.js) are
    cache-first: a returning visitor never re-downloads them. Bump CACHE when
    any of those files change so the new copy reaches everyone. */
-const CACHE = 'bh-shell-v31';
+const CACHE = 'bh-shell-v32';
 const ART = ['hero0.js', 'hero.js', 'memimg.js'];
 const SHELL = [
   './',
@@ -31,8 +31,8 @@ const SHELL = [
   'wbg-graduation.js?v=1',
   'wbg-newborn.js?v=1',
   'worlds.js?v=3',
-  'scenes.css?v=1',
-  'scenes.js?v=1',
+  'scenes.css?v=2',
+  'scenes.js?v=2',
   'xpick.js?v=3',
   'lines.js?v=6',
   'opened.js?v=2',
