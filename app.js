@@ -470,7 +470,7 @@ function spCard(){
     f.style.cssText='border:0;border-radius:14px;display:block';
     f.loading='lazy'; f.title='الأغنية';
     f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
-    card.innerHTML=''; card.appendChild(f);
+    card.innerHTML=''; card.style.padding='0'; card.style.border='0'; card.style.background='transparent'; card.appendChild(f);
   });
 }
 function setupMusic(){
