@@ -22,11 +22,11 @@ used in the picker.
 
 | Scene | File | Occasion | Photographer | Source | Licence |
 | --- | --- | --- | --- | --- | --- |
-| شرر وحب | sc-love-1.webp | Valentine | Mary Nikitina | https://www.pexels.com/photo/crop-romantic-couple-with-burning-sparklers-kissing-with-closed-eyes-7828582/ | Pexels Free |
+| ليلة نجوم | sc-love-1.webp | Valentine | Ivan Georgiev | https://www.pexels.com/photo/stunning-starry-night-sky-with-countless-stars-33971618/ | Pexels Free |
 | ورد أحمر | sc-love-2.webp | Valentine | Julia Çarı | https://www.pexels.com/photo/captivating-bouquet-of-red-roses-on-piano-keys-37038187/ | Pexels Free |
 | عشاء وشمعة | sc-love-3.webp | Valentine | Nadin Sh | https://www.pexels.com/photo/elegant-romantic-dinner-setup-with-candlelight-34429971/ | Pexels Free |
-| حضن دافي | sc-mom-1.webp | Mother's Day | Galina Yarovaya | https://www.pexels.com/photo/close-up-photo-of-a-mother-and-child-hugging-each-other-8677442/ | Pexels Free |
-| إيد في إيد | sc-mom-2.webp | Mother's Day | Arina Krasnikova | https://www.pexels.com/photo/close-up-shot-of-parent-holding-her-child-s-hands-6338765/ | Pexels Free |
+| فوانيس السما | sc-mom-1.webp | Mother's Day | Brandon James | https://www.pexels.com/photo/10935233/ | Pexels Free |
+| وردة حمرا | sc-mom-2.webp | Mother's Day | Jeffry Surianto | https://www.pexels.com/photo/11193865/ | Pexels Free |
 | غروب في الحقل | sc-mom-3.webp | Mother's Day | Daniel & Hannah Snipes | https://www.pexels.com/photo/warm-mother-and-daughter-sunset-portrait-outdoors-30221672/ | Pexels Free |
 
 The 4-second loop for the first Valentine scene (`sc-love-1.webm`,
