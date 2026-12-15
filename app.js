@@ -114,7 +114,7 @@ function normalize(d){
     startDate:d.startDate, sinceLabel:d.sinceLabel||occFor(d.w).since,
     cm:(d.cm==='left'||d.cm==='none')?d.cm:'since',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||occFor(d.w).sub,
-    outroText:d.outroText||occFor(d.w).outro, surprise:d.surprise||occFor(d.w).surprise, song:'', yt:d.yt||'', th:d.th||'',
+    outroText:d.outroText||occFor(d.w).outro, surprise:d.surprise||occFor(d.w).surprise, song:'', yt:d.yt||'', yst:Math.max(0,Math.min(3600,parseInt(d.yst,10)||0)), sp:String(d.sp||''), th:d.th||'',
     w:d.w||'', pal:d.pal||'', sc:d.sc||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
   };
 }
@@ -418,11 +418,11 @@ function prepareYT(id){
         height:'200', width:'240', videoId:id,
         playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,loop:1,playlist:id,rel:0,modestbranding:1,iv_load_policy:3,fs:0},
         events:{
-          onReady:function(){ ytReady=true; if(playing){ try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){} } },
+          onReady:function(){ ytReady=true; if(playing){ try{ ytPlayer.setVolume(85); if(CFG&&CFG.yst) ytPlayer.seekTo(CFG.yst,true); ytPlayer.playVideo(); }catch(e){} } },
           onError:function(){ ytFailed=true; },
           onStateChange:function(e){
             if(e.data===1){ playing=true; musicBtn.classList.add('playing'); }
-            if(e.data===0){ try{ ytPlayer.seekTo(0); ytPlayer.playVideo(); }catch(_){} }
+            if(e.data===0){ try{ ytPlayer.seekTo((CFG&&CFG.yst)||0,true); ytPlayer.playVideo(); }catch(_){} }
           }
         }
       });
@@ -436,8 +436,46 @@ function playingTip(){
   t.classList.add('on');
   setTimeout(function(){ t.classList.remove('on'); },2600);
 }
+function spCard(){
+  const url=String((CFG&&CFG.sp)||''); if(!url) return;
+  if(document.getElementById('spSec')) return;
+  let src='';
+  try{ const u=new URL(url);
+    if(/(^|\.)spotify\.com$/.test(u.hostname)) src='https://open.spotify.com/embed'+u.pathname;
+    else if(/(^|\.)music\.apple\.com$/.test(u.hostname)) src='https://embed.music.apple.com'+u.pathname+u.search;
+  }catch(e){ return; }
+  if(!src) return;
+  try{
+    const st=document.createElement('style');
+    st.textContent='.spsec{margin:6px 16px 24px;padding:0}.spsec .sp-t{text-align:center;font:800 17px/1.5 system-ui,Segoe UI,Tahoma,sans-serif;color:#fff3f0;margin:0 0 4px}'+
+      '.spsec .sp-s{text-align:center;font-size:12px;color:rgba(255,243,240,.62);margin:0 0 12px}'+
+      '.spcard{border:1px solid rgba(232,160,168,.34);border-radius:18px;padding:16px;background:rgba(0,0,0,.26);text-align:center}'+
+      '.spcard .sp-play{font:800 15px/1.2 system-ui,Segoe UI,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 20px;'+
+      'background:linear-gradient(180deg,#f0a0aa,#d4707f);color:#2a1020;cursor:pointer}'+
+      '.spcard .sp-note{display:block;margin-top:9px;font-size:11px;color:rgba(255,243,240,.55);line-height:1.8}';
+    document.head.appendChild(st);
+  }catch(e){}
+  const sec=document.createElement('section');
+  sec.className='spsec'; sec.id='spSec';
+  sec.innerHTML='<h2 class="sp-t">الأغنية</h2><p class="sp-s">دوس تشغيل</p>'+
+    '<div class="spcard" id="spCard"><button type="button" class="sp-play" id="spPlay">▶ شغّل الأغنية</button>'+
+    '<span class="sp-note">على سبوتيفاي وأبل ميوزك اللي مش مشترك بيسمع ٣٠ ثانية بس.</span></div>';
+  const anchor=document.querySelector('.songsec')||document.querySelector('.gallery');
+  if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(sec,anchor.nextSibling); else document.body.appendChild(sec);
+  const b=document.getElementById('spPlay');
+  if(b) b.addEventListener('click',function(){
+    const card=document.getElementById('spCard'); if(!card) return;
+    const f=document.createElement('iframe');
+    f.src=src; f.width='100%'; f.height=/(^|\.)music\.apple\.com/.test(src)?'175':'152';
+    f.style.cssText='border:0;border-radius:14px;display:block';
+    f.loading='lazy'; f.title='الأغنية';
+    f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+    card.innerHTML=''; card.appendChild(f);
+  });
+}
 function setupMusic(){
   if(CFG.song){ audio.src=CFG.song; }
+  try{ spCard(); }catch(e){}
   musicBtn.classList.add('show');
   musicBtn.addEventListener('click',toggleMusic);
   if(CFG.yt){ prepareYT(CFG.yt); }   /* نجهزه بدري عشان أول دوسة تشغله على طول */
@@ -446,14 +484,14 @@ async function toggleMusic(){
   if(playing){ stopMusic(); return; }
   if(CFG.yt && !ytFailed){
     if(ytPlayer && ytReady){
-      try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){ ytFailed=true; }
+      try{ ytPlayer.setVolume(85); if(CFG.yst) ytPlayer.seekTo(CFG.yst,true); ytPlayer.playVideo(); }catch(e){ ytFailed=true; }
       if(!ytFailed){ playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip(); return; }
     }else{
       prepareYT(CFG.yt);
       playing=true; musicBtn.classList.add('playing'); hideTip(); playingTip();
       setTimeout(function(){
         if(playing && ytPlayer && ytReady && !ytFailed){
-          try{ ytPlayer.setVolume(85); ytPlayer.playVideo(); }catch(e){}
+          try{ ytPlayer.setVolume(85); if(CFG.yst) ytPlayer.seekTo(CFG.yst,true); ytPlayer.playVideo(); }catch(e){}
         }
       },1200);
       return;
@@ -591,6 +629,15 @@ document.getElementById('bigHeart').addEventListener('click',()=>{
 /* ================= الإعداد والحفظ والمشاركة ================= */
 const $=id=>document.getElementById(id);
 function ytId(u){ u=(u||'').trim(); const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)||u.match(/^([A-Za-z0-9_-]{11})$/); return m?m[1]:''; }
+function ytStart(v){ v=String(v||'').trim(); if(!v) return 0;
+  const mm=/^(\d{1,2}):(\d{1,2})$/.exec(v); if(mm) return Math.min(3600,(+mm[1])*60+(+mm[2]));
+  const n=parseInt(v.replace(/\D/g,''),10); return isFinite(n)?Math.min(3600,Math.max(0,n)):0; }
+function spLink(u){ u=String(u||'').trim(); if(!u) return '';
+  if(!/^https?:\/\//i.test(u)) u='https://'+u;
+  try{ const x=new URL(u);
+    if(!/(^|\.)spotify\.com$/.test(x.hostname)&&!/(^|\.)music\.apple\.com$/.test(x.hostname)) return '';
+    return x.href;
+  }catch(e){ return ''; } }
 const setupEl=$('setup');
 let items=[]; const MAXP=10;
 const DEF_CAPS=['أول مرة','أحلى يوم','ضحكتك','أول خروجة','حاجة بحبها','وكل اللي جاي'];
@@ -811,7 +858,7 @@ function fillForm(d){
   $('fTo').value=d.herName||''; $('fFrom').value=(d.sigName||'');
   $('fHint').value=d.hint||''; setDateValue(d.startDate||'');
   $('fSince').value=d.sinceLabel||'من يوم'; $('fLetter').value=(d.letter||[]).join('\n');
-  $('fOutro').value=d.outroText||''; $('fSurprise').value=d.surprise||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):'';
+  $('fOutro').value=d.outroText||''; $('fSurprise').value=d.surprise||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):''; if($('fStart')) $('fStart').value=d.yst?String(d.yst):''; if($('fSp')) $('fSp').value=d.sp||'';
   try{ $('fFuture').value=(d.fe&&d.fe.t)||''; $('fFutureD').value=(d.fe&&d.fe.d)||''; }catch(_){}
   items=(d.photos||[]).slice(0,MAXP).map(p=>({src:p.src||'',caption:p.caption||'',date:p.date||''}));
   try{ if(window.Scenes) Scenes.set(d.sc||''); }catch(_){}
@@ -849,7 +896,7 @@ $('saveBtn').addEventListener('click',()=>{
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
     startDate:(date||todayISO())+'T00:00:00', sinceLabel:$('fSince').value.trim()||OC.since,
     cm:CM_SEL||'since',
-    letter, photos, outroText:$('fOutro').value.trim()||OC.outro, surprise:$('fSurprise').value.trim()||OC.surprise, yt:ytId($('fSong').value),
+    letter, photos, outroText:$('fOutro').value.trim()||OC.outro, surprise:$('fSurprise').value.trim()||OC.surprise, yt:ytId($('fSong').value), yst:ytStart($('fStart')?$('fStart').value:''), sp:spLink($('fSp')?$('fSp').value:''),
     th:(window.SeasonTheme&&window.SeasonTheme.active)||'default',
     w:(function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})(),
     pal:(function(){try{return window.Worlds?Worlds.payload().pal:'';}catch(_){return '';}})(),
