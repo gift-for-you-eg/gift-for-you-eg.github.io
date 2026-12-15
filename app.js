@@ -115,7 +115,7 @@ function normalize(d){
     cm:(d.cm==='left'||d.cm==='none')?d.cm:'since',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||occFor(d.w).sub,
     outroText:d.outroText||occFor(d.w).outro, surprise:d.surprise||occFor(d.w).surprise, song:'', yt:d.yt||'', th:d.th||'',
-    w:d.w||'', pal:d.pal||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
+    w:d.w||'', pal:d.pal||'', sc:d.sc||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
   };
 }
 /* ================= نهاية الحاجات اللي بتتغير ================= */
@@ -814,6 +814,7 @@ function fillForm(d){
   $('fOutro').value=d.outroText||''; $('fSurprise').value=d.surprise||''; $('fSong').value=d.yt?('https://youtu.be/'+d.yt):'';
   try{ $('fFuture').value=(d.fe&&d.fe.t)||''; $('fFutureD').value=(d.fe&&d.fe.d)||''; }catch(_){}
   items=(d.photos||[]).slice(0,MAXP).map(p=>({src:p.src||'',caption:p.caption||'',date:p.date||''}));
+  try{ if(window.Scenes) Scenes.set(d.sc||''); }catch(_){}
 }
 function showSetup(edit){
   setupEl.classList.add('show'); lockEl.classList.add('hidden');
@@ -852,6 +853,7 @@ $('saveBtn').addEventListener('click',()=>{
     th:(window.SeasonTheme&&window.SeasonTheme.active)||'default',
     w:(function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})(),
     pal:(function(){try{return window.Worlds?Worlds.payload().pal:'';}catch(_){return '';}})(),
+    sc:(function(){try{return window.Scenes?Scenes.payload():'';}catch(_){return '';}})(),
     fe:(function(){try{var ft=$('fFuture').value.trim(),fd=$('fFutureD').value;return (ft&&fd)?{t:ft,d:fd}:null;}catch(_){return null;}})()
   };
   const effPw = pw || (keepPw ? (localStorage.getItem(LS_KEY+'_pw')||'') : '');
@@ -864,6 +866,7 @@ $('saveBtn').addEventListener('click',()=>{
   history.replaceState(null,'',location.pathname);
   try{ myGiftRecord({ id: MYG_CUR, name: to, date: date, pw: effPw }); }catch(e){}
   CFG=normalize(d); MODE='own'; SHARED=false; setupEl.classList.remove('show');
+  try{ if(window.Scenes) Scenes.apply(CFG.sc); }catch(_){}
   try{ setTimeout(function(){ if(MODE==='own') refreshShare(); }, 60); }catch(e){}
   if(unlocked) startSite(); else if(!CFG.pwh) unlock(); else initLock(); window.scrollTo(0,0);  /* هدية من غير باسورد: تفتح على طول زي اللينك المنشور */
 });
@@ -1444,6 +1447,7 @@ function loadFail(kind){
           try{ GIFTKEY=(LASTTOK&&LASTTOK.k)||''; GIFTLINK=String(location.href||'').split('#')[0]; }catch(_){}
           try{ window.__hbOid=String((LASTTOK&&LASTTOK.o)||''); }catch(_){}
           try{ if(window.SeasonTheme&&window.SeasonTheme.applyGift) window.SeasonTheme.applyGift(d.th||''); }catch(_){}
+          try{ if(window.Scenes) Scenes.apply(d.sc||''); }catch(_){}
           hideLoad();
           if(giftWasUnlocked()){ unlock(); return; }
           if(!CFG.pwh){
