@@ -42,6 +42,34 @@
     return d;
   }
 
+  function counterMode() {
+    var c = cfg();
+    var m = c && c.cm;
+    return (m === 'left' || m === 'none') ? m : 'since';
+  }
+
+  function pad2(n) { n = parseInt(n, 10) || 0; return (n < 10 ? '0' : '') + n; }
+
+  /* العداد التنازلي: فاضل كام يوم/ساعة/دقيقة/ثانية على التاريخ */
+  function leftNow() {
+    var c = cfg();
+    var d = { d: 0, h: 0, mi: 0, se: 0 };
+    try {
+      if (c && c.startDate) {
+        var ms = new Date(c.startDate).getTime() - Date.now();
+        if (!isNaN(ms) && ms > 0) {
+          var s = Math.floor(ms / 1000);
+          d = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), mi: Math.floor(s % 3600 / 60), se: s % 60 };
+        }
+      }
+    } catch (e) { }
+    if (!d.d && !d.h && !d.mi && !d.se) {
+      var el = function (id) { var e = document.getElementById(id); return e ? parseInt(e.textContent, 10) || 0 : 0; };
+      d = { d: el('cD'), h: el('cH'), mi: el('cMin'), se: el('cS') };
+    }
+    return d;
+  }
+
   function sinceText() {
     var el = document.getElementById('sinceLine');
     return el ? String(el.textContent || '').trim() : '';
@@ -211,54 +239,64 @@
     ctx.fill();
     ctx.restore();
 
-    // العداد
-    var t = counterNow();
-    var cells = [[t.y, 'سنة'], [t.mo, 'شهر'], [t.d, 'يوم']];
+    // العداد: من يوم / فاضل / من غير عداد
+    var cmode = counterMode();
     var panelX = 90, panelW = W - 180, panelY = 660, panelH = 250;
-    ctx.save();
-    var pg = ctx.createLinearGradient(panelX, panelY, panelX + panelW, panelY + panelH);
-    pg.addColorStop(0, 'rgba(255,255,255,.085)');
-    pg.addColorStop(1, 'rgba(255,255,255,.03)');
-    ctx.fillStyle = pg;
-    roundRect(ctx, panelX, panelY, panelW, panelH, 34);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(244,185,164,.24)';
-    ctx.lineWidth = 1.5;
-    roundRect(ctx, panelX, panelY, panelW, panelH, 34);
-    ctx.stroke();
-    ctx.restore();
+    if (cmode !== 'none') {
+      var cells;
+      if (cmode === 'left') {
+        var lf = leftNow();
+        /* نفس ترتيب الهيرو (RTL): يوم على اليمين، وبعده ساعة/دقيقة/ثانية */
+        cells = [[pad2(lf.se), 'ثانية'], [pad2(lf.mi), 'دقيقة'], [pad2(lf.h), 'ساعة'], [lf.d, 'يوم']];
+      } else {
+        var t = counterNow();
+        cells = [[t.y, 'سنة'], [t.mo, 'شهر'], [t.d, 'يوم']];
+      }
+      ctx.save();
+      var pg = ctx.createLinearGradient(panelX, panelY, panelX + panelW, panelY + panelH);
+      pg.addColorStop(0, 'rgba(255,255,255,.085)');
+      pg.addColorStop(1, 'rgba(255,255,255,.03)');
+      ctx.fillStyle = pg;
+      roundRect(ctx, panelX, panelY, panelW, panelH, 34);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244,185,164,.24)';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, panelX, panelY, panelW, panelH, 34);
+      ctx.stroke();
+      ctx.restore();
 
-    var colW = panelW / 3;
-    for (var i = 0; i < 3; i++) {
-      var cx = panelX + colW * i + colW / 2;
-      ctx.fillStyle = COL.cream;
-      ctx.font = '800 86px ' + FONT_UI;
-      ctx.fillText(String(cells[i][0]), cx, panelY + 104);
-      ctx.fillStyle = 'rgba(246,201,204,.66)';
-      ctx.font = '600 30px ' + FONT_UI;
-      ctx.fillText(cells[i][1], cx, panelY + 190);
-    }
-    // فواصل رقيقة بين الخانات
-    ctx.save();
-    ctx.strokeStyle = 'rgba(244,185,164,.18)';
-    ctx.lineWidth = 1;
-    for (var j = 1; j < 3; j++) {
-      var lx = panelX + colW * j;
-      ctx.beginPath(); ctx.moveTo(lx, panelY + 46); ctx.lineTo(lx, panelY + panelH - 46); ctx.stroke();
-    }
-    ctx.restore();
+      var n = cells.length, colW = panelW / n;
+      for (var i = 0; i < n; i++) {
+        var cx = panelX + colW * i + colW / 2;
+        ctx.fillStyle = COL.cream;
+        ctx.font = (n > 3 ? '800 72px ' : '800 86px ') + FONT_UI;
+        ctx.fillText(String(cells[i][0]), cx, panelY + 104);
+        ctx.fillStyle = 'rgba(246,201,204,.66)';
+        ctx.font = (n > 3 ? '600 27px ' : '600 30px ') + FONT_UI;
+        ctx.fillText(cells[i][1], cx, panelY + 190);
+      }
+      // فواصل رقيقة بين الخانات
+      ctx.save();
+      ctx.strokeStyle = 'rgba(244,185,164,.18)';
+      ctx.lineWidth = 1;
+      for (var j = 1; j < n; j++) {
+        var lx = panelX + colW * j;
+        ctx.beginPath(); ctx.moveTo(lx, panelY + 46); ctx.lineTo(lx, panelY + panelH - 46); ctx.stroke();
+      }
+      ctx.restore();
 
-    // سطر البداية
-    var since = sinceText().replace(/([0-9]+)/g, '‏$1‏');
-    if (since) {
-      ctx.fillStyle = 'rgba(246,201,204,.6)';
-      ctx.font = '400 28px ' + FONT_UI;
-      ctx.fillText(since, W / 2, panelY + panelH + 54);
+      // سطر البداية / «فاضل لحد»
+      var since = sinceText().replace(/([0-9]+)/g, '‏$1‏');
+      if (since) {
+        ctx.fillStyle = 'rgba(246,201,204,.6)';
+        ctx.font = '400 28px ' + FONT_UI;
+        ctx.fillText(since, W / 2, panelY + panelH + 54);
+      }
     }
 
     // أول سطر من الرسالة (متوسّط في المساحة الفاضية)
     var msg = firstLine();
-    var areaTop = 1120, areaBottom = 1560;
+    var areaTop = (cmode === 'none') ? 800 : 1120, areaBottom = (cmode === 'none') ? 1520 : 1560;
     if (msg) {
       ctx.font = '400 52px ' + FONT_SERIF;
       var lines = wrapText(ctx, msg, W - 250, 3);

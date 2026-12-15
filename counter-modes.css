@@ -1,0 +1,41 @@
+/* ============================================================
+   أوضاع العداد — ملف مستقل، بيتحمّل بعد worlds.css
+   since = «من يوم» تصاعدي (الافتراضي) | left = «فاضل» تنازلي | none = من غير عداد
+   كل الستايل هنا بس؛ المنطق في app.js
+   ============================================================ */
+
+/* ---------- أزرار الوضع في شاشة الإعداد ---------- */
+.cmrow{display:flex;gap:6px;margin:0 0 9px}
+.cmrow .cmbtn{
+  flex:1 1 0;min-width:0;padding:8px 2px;border-radius:999px;
+  font-family:inherit;font-size:12.5px;line-height:1.5;cursor:pointer;
+  color:inherit;background:transparent;border:1px solid currentColor;opacity:.55;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .18s ease, background .18s ease;
+}
+.cmrow .cmbtn.sel{opacity:1;font-weight:700;background:rgba(240,165,143,.18);box-shadow:inset 0 0 0 1px currentColor}
+
+/* ---------- من غير عداد: العداد وسطره بيتشالوا من غير ما يسيبوا فراغ ---------- */
+html[data-cm="none"] .hero .counter,
+html[data-cm="none"] .hero .since{display:none}
+html[data-cm="none"] .hero{justify-content:center;padding-top:96px}
+html[data-cm="none"] .fld .daterow{display:none}
+/* المعاينة الحية في الإعداد بتكتب «من يوم …» — بنشيلها في الوضعين التانيين
+   لأن معاينة التاريخ تحت خانة التاريخ بتقول الكلام الصح */
+html[data-cm="left"] .up-lv .cnt,
+html[data-cm="none"] .up-lv .cnt{display:none}
+
+/* ---------- فاضل: 4 خلايا بس (يوم / ساعة / دقيقة / ثانية) ---------- */
+html[data-cm="left"] .counter{grid-template-columns:repeat(4,1fr);max-width:400px}
+html[data-cm="left"] .counter>.cell:nth-child(2),
+html[data-cm="left"] .counter>.cell:nth-child(3){display:none}
+
+/* «الكلمة قبل التاريخ» مالهاش معنى في «فاضل» ولا في «من غير عداد» */
+html[data-cm="left"] .moreIn label[for="fSince"],
+html[data-cm="left"] .moreIn label[for="fSince"] + .gl,
+html[data-cm="none"] .moreIn label[for="fSince"],
+html[data-cm="none"] .moreIn label[for="fSince"] + .gl{display:none}
+
+/* مسافة بين سطر «من يوم … / فاضل لحد …» وسهم «كمّل لتحت» */
+html[data-cm="since"] .hero .since,
+html[data-cm="left"] .hero .since{margin-bottom:30px}

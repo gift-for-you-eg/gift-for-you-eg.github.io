@@ -25,6 +25,7 @@ function normalize(d){
     pwh:d.pwh, pwlen:d.pwlen, hint:d.hint||'', lockTitle:d.lockTitle||'في حاجة مستنياكي',
     herName:d.herName, fromLine:d.fromLine, sigName:d.sigName,
     startDate:d.startDate, sinceLabel:d.sinceLabel||'من يوم',
+    cm:(d.cm==='left'||d.cm==='none')?d.cm:'since',
     letter:d.letter||[], photos:d.photos||[], gallerySub:d.gallerySub||'كل صورة فيها حكاية',
     outroText:d.outroText||'وكل ده نقطة صغيرة في بحر حبي ليكي', surprise:d.surprise||'بحبك يا أغلى من عمري', song:'', yt:d.yt||'', th:d.th||'',
     w:d.w||'', pal:d.pal||'', fe:(d.fe&&d.fe.t&&d.fe.d)?{t:String(d.fe.t),d:String(d.fe.d)}:null
@@ -167,11 +168,15 @@ function startSite(){
 
   // العداد: يتشغل الأول عشان يظهر مهما حصل
   try{
-    let sd=new Date(CFG.startDate);
-    if(isNaN(sd)){ CFG.startDate=new Date().toISOString(); sd=new Date(CFG.startDate); }
-    const fmt=sd.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
-    document.getElementById('sinceLine').textContent = fmt ? ((CFG.sinceLabel||'من يوم')+" "+fmt) : "";
-    tickCounter(); setInterval(tickCounter,1000);
+    setCounterMode(CFG.cm);
+    if(CFG.cm!=='none'){
+      let sd=new Date(CFG.startDate);
+      if(isNaN(sd)){ CFG.startDate=new Date().toISOString(); sd=new Date(CFG.startDate); }
+      const fmt=sd.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+      const lbl=(CFG.cm==='left')?'فاضل لحد':(CFG.sinceLabel||'من يوم');
+      document.getElementById('sinceLine').textContent = fmt ? (lbl+" "+fmt) : "";
+      tickCounter(); setInterval(tickCounter,1000);
+    }
   }catch(e){}
 
   try{
@@ -235,9 +240,31 @@ function breakdown(startDate, now){
   }
   return {y:y,mo:mo,d:d,h:h,mi:mi,se:se};
 }
+/* أوضاع العداد: since «من يوم» / left «فاضل» / none «من غير عداد» */
+function setCounterMode(m){
+  try{ document.documentElement.setAttribute('data-cm',(m==='left'||m==='none')?m:'since'); }catch(e){}
+}
+function leftBreakdown(target, now){
+  now=now||new Date();
+  let ms=new Date(target).getTime()-now.getTime();
+  if(isNaN(ms)||ms<0) ms=0;
+  const s=Math.floor(ms/1000);
+  return {d:Math.floor(s/86400), h:Math.floor(s%86400/3600), mi:Math.floor(s%3600/60), se:s%60};
+}
 function tickCounter(){
-  const t=breakdown(CFG.startDate);
+  const mode=(CFG&&CFG.cm)||'since';
+  if(mode==='none') return;
   const set=(id,v)=>{const el=document.getElementById(id); if(el&&el.textContent!==String(v)) el.textContent=v;};
+  if(mode==='left'){
+    const l=leftBreakdown(CFG.startDate);
+    set('cD',l.d); set('cH',String(l.h).padStart(2,'0')); set('cMin',String(l.mi).padStart(2,'0')); set('cS',String(l.se).padStart(2,'0'));
+    const sl=document.getElementById('sinceLine');
+    if(sl && !l.d && !l.h && !l.mi && !l.se && sl.getAttribute('data-arrived')!=='1'){
+      sl.setAttribute('data-arrived','1'); sl.textContent='اليوم ده وصل';
+    }
+    return;
+  }
+  const t=breakdown(CFG.startDate);
   set('cY',t.y); set('cM',t.mo); set('cD',t.d);
   set('cH',String(t.h).padStart(2,'0')); set('cMin',String(t.mi).padStart(2,'0')); set('cS',String(t.se).padStart(2,'0'));
 }
@@ -529,7 +556,7 @@ function buildDateSelects(){
   if(mS.options.length<=1){
     MONTHS_AR.forEach((n,i)=>{ const o=document.createElement('option'); o.value=String(i+1); o.textContent=n; mS.appendChild(o); });
     const thisYear=new Date().getFullYear();
-    for(let y=thisYear;y>=1990;y--){ const o=document.createElement('option'); o.value=String(y); o.textContent=String(y); yS.appendChild(o); }
+    for(let y=thisYear+8;y>=1990;y--){ const o=document.createElement('option'); o.value=String(y); o.textContent=String(y); yS.appendChild(o); }
     mS.addEventListener('change',()=>{fillDays();updatePreview();});
     yS.addEventListener('change',()=>{fillDays();updatePreview();});
     dS.addEventListener('change',updatePreview);
@@ -549,12 +576,84 @@ function fillDays(){
 }
 function updatePreview(){
   const el=$('dPreview'); if(!el) return;
+  if(CM_SEL==='none'){ el.textContent='من غير عداد: مش هيظهر عدّاد في الهدية خالص.'; return; }
   const v=getDateValue();
-  if(!v){ el.textContent='اختار اليوم والشهر والسنة عشان تشوف شكل العداد.'; return; }
-  const t=breakdown(v+'T00:00:00');
+  if(!v){ el.textContent=(CM_SEL==='left')?'اختار التاريخ اللي فاضل عليه عشان تشوف شكل العداد.':'اختار اليوم والشهر والسنة عشان تشوف شكل العداد.'; return; }
   const fmt=new Date(v+'T00:00:00').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  if(CM_SEL==='left'){
+    const l=leftBreakdown(v+'T00:00:00');
+    el.innerHTML = (l.d*86400+l.h*3600+l.mi*60+l.se)>0
+      ? ('العداد هيفضل ينقص لحد <b>'+fmt+'</b>، وفاضل دلوقتي <b>'+l.d+' يوم · '+l.h+' ساعة · '+l.mi+' دقيقة</b>')
+      : ('التاريخ <b>'+fmt+'</b> عدّى خلاص، اختار تاريخ في المستقبل.');
+    return;
+  }
+  const t=breakdown(v+'T00:00:00');
   el.innerHTML='العداد هيبدأ من <b>'+fmt+'</b> وهيظهر: <b>'+t.y+' سنة · '+t.mo+' شهر · '+t.d+' يوم</b> + الساعة والدقيقة والثانية';
 }
+
+/* ---------- وضع العداد في الإعداد ---------- */
+let CM_SEL='', CM_TOUCHED=false;
+function todayISO(){ const n=new Date(), p=x=>String(x).padStart(2,'0'); return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate()); }
+function cmDefaultFor(world, th){
+  const k=String(world||'').toLowerCase()||String(th||'').toLowerCase();
+  if(!k) return 'since';
+  if(/love|hob|valentin|roman/.test(k)) return 'since';      /* عيد الحب / الرومانسي / مولود */
+  if(/mother|mama|mom|eid-el-om|(^|-)om(-|$)/.test(k)) return 'none';  /* عيد الأم */
+  if(/eid|fitr|adha/.test(k)) return 'none';                 /* عيد الفطر / الأضحى */
+  if(/ramadan|ramdan|kareem/.test(k)) return 'left';         /* رمضان */
+  if(/grad|takhar/.test(k)) return 'left';                   /* تخرج */
+  return 'since';
+}
+function ensureDate(){
+  try{
+    if(getDateValue()) return;
+    const n=new Date();
+    $('fYear').value=String(n.getFullYear());
+    $('fMonth').value=String(n.getMonth()+1);
+    fillDays();
+    $('fDay').value=String(n.getDate());
+  }catch(e){}
+}
+const CM_LS='giftsite_cm_v1';
+function cmLoad(){ try{ const o=JSON.parse(localStorage.getItem(CM_LS)||'null'); return (o&&(o.cm==='left'||o.cm==='none'||o.cm==='since'))?o:null; }catch(e){ return null; } }
+function cmSave(){ try{ localStorage.setItem(CM_LS,JSON.stringify({cm:CM_SEL,t:CM_TOUCHED?1:0})); }catch(e){} }
+function draftAlive(){ try{ const o=JSON.parse(localStorage.getItem('giftsite_draft_v1')||'null'); return !!(o&&(o.to||o.letter)); }catch(e){ return false; } }
+function cmWorld(){
+  try{ const a=document.documentElement.getAttribute('data-world'); if(a) return a; }catch(e){}
+  try{ return (window.Worlds&&Worlds.payload)?(Worlds.payload().world||''):''; }catch(e){ return ''; }
+}
+function cmTheme(){ try{ return (window.SeasonTheme&&SeasonTheme.active)||''; }catch(e){ return ''; } }
+function paintCM(){
+  const row=document.getElementById('cmRow'); if(!row) return;
+  Array.prototype.forEach.call(row.querySelectorAll('.cmbtn'),function(b){ b.classList.toggle('sel', b.getAttribute('data-cm')===CM_SEL); });
+  const lbl=document.querySelector('label[for="fDay"]');
+  if(lbl) lbl.textContent=(CM_SEL==='left')?'التاريخ اللي بيتعدّ له':'تاريخ ووقت العداد';
+  try{ updatePreview(); }catch(e){}
+}
+function setCM(m, touched){
+  CM_SEL=(m==='left'||m==='none')?m:'since';
+  if(touched) CM_TOUCHED=true;
+  setCounterMode(CM_SEL);
+  if(CM_SEL==='none') ensureDate();
+  cmSave();
+  paintCM();
+}
+(function(){
+  const row=document.getElementById('cmRow'); if(!row) return;
+  row.addEventListener('click',function(e){
+    const b=e.target&&e.target.closest?e.target.closest('.cmbtn'):null;
+    if(!b) return;
+    setCM(b.getAttribute('data-cm'),true);
+  });
+  /* لو المرسل غيّر العالم ومختارش وضع بنفسه، الوضع الافتراضي بيتبع العالم */
+  try{
+    new MutationObserver(function(){
+      if(CM_TOUCHED) return;
+      const d=cmDefaultFor(cmWorld(),cmTheme());
+      if(d!==CM_SEL){ CM_SEL=d; setCounterMode(d); paintCM(); }
+    }).observe(document.documentElement,{attributes:true,attributeFilter:['data-world']});
+  }catch(e){}
+})();
 function setDateValue(iso){
   buildDateSelects();
   const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');
@@ -575,6 +674,7 @@ function showErr(m){
   return m;
 }
 function fillForm(d){
+  CM_TOUCHED=!!d.cm; setCM(d.cm||cmDefaultFor(d.w||'', d.th||''));
   $('fTo').value=d.herName||''; $('fFrom').value=(d.sigName||'');
   $('fHint').value=d.hint||''; setDateValue(d.startDate||'');
   $('fSince').value=d.sinceLabel||'من يوم'; $('fLetter').value=(d.letter||[]).join('\n');
@@ -585,6 +685,10 @@ function fillForm(d){
 function showSetup(edit){
   setupEl.classList.add('show'); lockEl.classList.add('hidden');
   buildDateSelects();
+  if(!CM_TOUCHED){
+    const sv=draftAlive()?cmLoad():null;
+    setCM(sv?sv.cm:cmDefaultFor(cmWorld(), cmTheme()), sv?!!sv.t:false);
+  }
   updatePreview();
   buildSlots();
   if(edit) $('cancelEdit').style.display='block';
@@ -600,13 +704,14 @@ $('saveBtn').addEventListener('click',()=>{
   if(!from) return showErr('اكتب اسمك.');
   if(pw.length<4 && !(old && !pw)) return showErr('الباسورد لازم يكون من 4 لـ 6 أرقام.');
   { const hV=$('fHint').value.trim(); if(pw && hV && hV.replace(/\D/g,'').indexOf(pw)>=0) return showErr('التلميح فيه الباسورد نفسه. خليه تلميح من غير الأرقام.'); }
-  if(!date) return showErr('اختار يوم وشهر وسنة العداد.');
+  if(!date && CM_SEL!=='none') return showErr('اختار يوم وشهر وسنة العداد.');
   if(!letter.length) return showErr('اكتب الرسالة.');
   const photos=items.filter(it=>it.src||it.caption).map(it=>({src:it.src||'',caption:it.caption||'',date:it.date||''}));
   const d={
     pwh: pw? hashPw(pw) : old.pwh, pwlen: pw? pw.length : old.pwlen,
     hint:$('fHint').value.trim(), herName:to, fromLine:'من '+from, sigName:from,
-    startDate:date+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
+    startDate:(date||todayISO())+'T00:00:00', sinceLabel:$('fSince').value.trim()||'من يوم',
+    cm:CM_SEL||'since',
     letter, photos, outroText:$('fOutro').value.trim(), surprise:$('fSurprise').value.trim()||'بحبك يا أغلى من عمري', yt:ytId($('fSong').value),
     th:(window.SeasonTheme&&window.SeasonTheme.active)||'default',
     w:(function(){try{return window.Worlds?Worlds.payload().world:'';}catch(_){return '';}})(),

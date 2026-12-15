@@ -97,9 +97,57 @@
         { id: 'mint',    name: 'نعناع',       sw: ['#f2f8ef', '#4f8f6a'] },
         { id: 'wine',    name: 'خمري',        sw: ['#fbeeea', '#a8495a'] },
         { id: 'espresso',name: 'إسبريسو',     sw: ['#241a12', '#e0a95e'] }
+      ],
+      mother: [
+        { id: 'default', name: 'وردي', sw: ['#fdeef0', '#c2557a'] },
+        { id: 'beige', name: 'بيج', sw: ['#fbf1e6', '#b07a4e'] },
+        { id: 'cream', name: 'كريمي', sw: ['#fffaf3', '#b5895f'] },
+        { id: 'wine', name: 'نبيتي', sw: ['#2a1017', '#e08aa4'] },
+        { id: 'sage', name: 'أخضر ورد', sw: ['#f3f7ef', '#5b8f6a'] },
+        { id: 'gold', name: 'ذهبي', sw: ['#fdf6e6', '#b58a2e'] }
+      ],
+      love: [
+        { id: 'default', name: 'نبيتي', sw: ['#2a0d12', '#d4536a'] },
+        { id: 'red', name: 'أحمر', sw: ['#2e0a0c', '#e04a4a'] },
+        { id: 'champagne', name: 'شمبانيا', sw: ['#2a2118', '#d9b48a'] },
+        { id: 'blush', name: 'وردي فاتح', sw: ['#fdf0f2', '#b8455e'] },
+        { id: 'noir', name: 'أسود وذهبي', sw: ['#171314', '#d9b45e'] },
+        { id: 'cream', name: 'كريمي', sw: ['#fdf7ef', '#a85a44'] }
+      ],
+      ramadan: [
+        { id: 'default', name: 'أزرق ليلي', sw: ['#0b1430', '#e0b45e'] },
+        { id: 'gold', name: 'ذهبي', sw: ['#1a1206', '#e8c072'] },
+        { id: 'green', name: 'أخضر', sw: ['#08170f', '#6fc08f'] },
+        { id: 'violet', name: 'بنفسجي', sw: ['#150a24', '#b98ce0'] },
+        { id: 'turquoise', name: 'تركواز', sw: ['#04191c', '#5fc8c8'] },
+        { id: 'copper', name: 'نحاسي', sw: ['#1d1008', '#d98b52'] }
+      ],
+      eid: [
+        { id: 'default', name: 'فستقي', sw: ['#0d2018', '#7fd0a0'] },
+        { id: 'orange', name: 'برتقالي', sw: ['#241206', '#f0a05a'] },
+        { id: 'turquoise', name: 'تركواز', sw: ['#04202a', '#6fd0d8'] },
+        { id: 'yellow', name: 'أصفر', sw: ['#241d06', '#f0d45e'] },
+        { id: 'pink', name: 'وردي', sw: ['#24101a', '#f08ab0'] },
+        { id: 'gold', name: 'ذهبي', sw: ['#241a06', '#e8c072'] }
+      ],
+      graduation: [
+        { id: 'default', name: 'ذهبي', sw: ['#faf3e3', '#b8872e'] },
+        { id: 'navy', name: 'كحلي', sw: ['#0f1a2c', '#8fb0e0'] },
+        { id: 'noir', name: 'أسود وذهبي', sw: ['#17120a', '#d9b45e'] },
+        { id: 'olive', name: 'أخضر زيتي', sw: ['#f4f4ea', '#6d7d4e'] },
+        { id: 'wine', name: 'نبيتي', sw: ['#fbf0ee', '#a8495a'] },
+        { id: 'cream', name: 'كريمي', sw: ['#fdfaf3', '#b08a4e'] }
+      ],
+      newborn: [
+        { id: 'default', name: 'أزرق', sw: ['#eef4fb', '#4a76b8'] },
+        { id: 'pink', name: 'وردي', sw: ['#fdeef2', '#c2567f'] },
+        { id: 'cream', name: 'كريمي', sw: ['#fdf8f0', '#b58f5f'] },
+        { id: 'teal', name: 'تركويت', sw: ['#eaf6f5', '#3f8f8a'] },
+        { id: 'lavender', name: 'لافندر', sw: ['#f2eefb', '#7a5fb0'] },
+        { id: 'gold', name: 'ذهبي', sw: ['#fdf6e4', '#b58a2e'] }
       ]
     };
-    var WORLDS = ['lantern', 'paper', 'floral', 'sea', 'garden', 'marble', 'roses', 'stars', 'rain', 'piano', 'roof', 'coffee'];
+    var WORLDS = ['lantern', 'paper', 'floral', 'sea', 'garden', 'marble', 'roses', 'stars', 'rain', 'piano', 'roof', 'coffee', 'mother', 'love', 'ramadan', 'eid', 'graduation', 'newborn'];
     function qp(k) { var m = String(location.search || '').match(new RegExp('[?&]' + k + '=([a-z0-9_-]+)')); return m ? m[1] : ''; }
     function has(k) { return new RegExp('[?&]' + k + '(=|&|$)').test(location.search); }
 
